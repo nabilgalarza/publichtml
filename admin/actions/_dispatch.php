@@ -3,6 +3,10 @@
  * Despacha POST actions del dashboard IMPROGYP.
  * Contexto: $pdo, $csrf_token, $env, sesión admin.
  */
+if (PHP_SAPI !== 'cli' && realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
+    http_response_code(403);
+    exit;
+}
 if (!defined('IMPROGYP_ROOT')) {
     define('IMPROGYP_ROOT', dirname(__DIR__, 2));
 }

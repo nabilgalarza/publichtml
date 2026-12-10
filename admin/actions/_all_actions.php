@@ -1,5 +1,9 @@
 <?php
 /** Todos los ifs de acciones POST (incluidos por dominio). */
+if (PHP_SAPI !== 'cli' && realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
+    http_response_code(403);
+    exit;
+}
 if (($_POST['action'] ?? '') === 'actualizar_masivo_csv' && isset($_FILES['archivo_csv'])) {
         require_once IMPROGYP_ROOT . '/lib/bulk_catalogo_helpers.php';
         set_time_limit(300); 
