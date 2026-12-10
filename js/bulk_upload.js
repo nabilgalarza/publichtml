@@ -17,20 +17,50 @@
         });
     }
 
+    function parseCsvLine(line, delim) {
+        const out = [];
+        let cur = '';
+        let inQ = false;
+        for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') {
+                if (inQ && line[i + 1] === '"') {
+                    cur += '"';
+                    i++;
+                } else {
+                    inQ = !inQ;
+                }
+                continue;
+            }
+            if (!inQ && ch === delim) {
+                out.push(cur);
+                cur = '';
+                continue;
+            }
+            cur += ch;
+        }
+        out.push(cur);
+        return out;
+    }
+
     function csvPareceTenerIds(texto) {
         const lineas = String(texto || '').split(/\r?\n/).filter(function (l) {
             return l.trim() !== '';
         });
         if (lineas.length < 2) return false;
         const delim = lineas[0].indexOf(';') >= 0 ? ';' : ',';
-        const headers = lineas[0].split(delim).map(function (h) {
+        const headers = parseCsvLine(lineas[0], delim).map(function (h) {
             return h.trim().toLowerCase().replace(/^\ufeff/, '');
         });
+        const tipoIdx = headers.indexOf('tipo');
+        if (tipoIdx >= 0) {
+            return false;
+        }
         const idIdx = headers.indexOf('id');
         if (idIdx < 0) return false;
         let conId = 0;
         for (let i = 1; i < lineas.length && i < 200; i++) {
-            const cols = lineas[i].split(delim);
+            const cols = parseCsvLine(lineas[i], delim);
             const idVal = parseInt(String(cols[idIdx] || '').replace(/[^\d]/g, ''), 10);
             if (idVal > 0) conId++;
         }

@@ -1,4 +1,13 @@
 <?php
+if (!defined('IMPROGYP_STATIC_EXPORT')) {
+    require_once __DIR__ . '/lib/origen_publico.php';
+    $improgyp_paginas = improgyp_origen_publico()['paginas'];
+    if ($improgyp_paginas !== '') {
+        $qs = (string) ($_SERVER['QUERY_STRING'] ?? '');
+        header('Location: ' . $improgyp_paginas . '/productos' . ($qs !== '' ? '?' . $qs : ''), true, 302);
+        exit;
+    }
+}
 $improgyp_page = 'tienda';
 require_once __DIR__ . '/core_init.php';
 include __DIR__ . '/components/head_store.php';

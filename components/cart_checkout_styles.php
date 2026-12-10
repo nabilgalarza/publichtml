@@ -4,10 +4,10 @@
         background: rgba(15, 23, 42, 0.6);
         backdrop-filter: blur(4px);
         z-index: 2000;
-        opacity: 0; pointer-events: none;
-        transition: opacity 0.3s ease;
+        opacity: 0; visibility: hidden; pointer-events: none;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
     }
-    .cart-drawer-overlay.show { opacity: 1; pointer-events: auto; }
+    .cart-drawer-overlay.show { opacity: 1; visibility: visible; pointer-events: auto; }
     .cart-drawer {
         position: absolute; top: 0; right: 0;
         width: 100%; max-width: 380px; height: 100%;

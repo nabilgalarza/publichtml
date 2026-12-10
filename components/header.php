@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/megamenu_config.php';
+require_once __DIR__ . '/../lib/origen_publico.php';
 if (!function_exists('improgyp_b2b_mostrar_en_tienda')) {
     require_once __DIR__ . '/../lib/b2b_config.php';
 }
@@ -229,6 +230,70 @@ $logo_href = 'index.php';
         outline: 2px solid #0E75AE;
         outline-offset: 2px;
     }
+    .nav-tools {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+    .nav-tool {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        color: #1B263B;
+        background: transparent;
+        border: 0;
+        border-radius: 10px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: color .18s ease, background-color .18s ease;
+    }
+    .nav-tool svg {
+        width: 22px;
+        height: 22px;
+        display: block;
+    }
+    .nav-tool:hover { color: #0E75AE; background: rgba(14, 117, 174, 0.08); }
+    .nav-tool--wish:hover { color: #e11d48; background: rgba(225, 29, 72, 0.08); }
+    .nav-tool.is-mega-open {
+        color: #0E75AE;
+        background: rgba(14, 117, 174, 0.08);
+        box-shadow: none;
+    }
+    .nav-tool:focus-visible {
+        outline: 2px solid #0E75AE;
+        outline-offset: 2px;
+    }
+    .nav-tool-badge {
+        position: absolute;
+        top: 1px;
+        right: 0;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: #1B263B;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 16px;
+        text-align: center;
+        letter-spacing: -0.02em;
+        box-shadow: 0 0 0 2px #fff;
+        pointer-events: none;
+    }
+    .nav-tool-badge--rose { background: #e11d48; }
+    @media (min-width: 768px) {
+        .nav-tools { gap: 0.65rem; }
+        .nav-tool { width: 42px; height: 42px; }
+        .nav-tool svg { width: 23px; height: 23px; }
+        .nav-tool-menu { display: none; }
+    }
 </style>
 <nav id="main-nav" class="fixed top-0 w-full z-40 bg-white/80 backdrop-blur-xl border-b border-slate-200/60 nav-transition" data-header-profile="<?= $is_catalog ? 'catalog' : 'default' ?>">
     <div class="relative max-w-[1240px] mx-auto px-3 md:px-6">
@@ -252,20 +317,36 @@ $logo_href = 'index.php';
         </div>
 
             <!-- Móvil: menú + compartir + deseos + carrito alineados a la derecha -->
-            <div class="flex items-center gap-2 md:gap-3 shrink-0 ml-auto">
-                <button id="mega-menu-trigger-mobile" type="button" data-mega-trigger onclick="window.toggleMegaMenu(event)" aria-expanded="false" aria-controls="improgyp-mega-menu" aria-label="Explorar divisiones"
-                    class="md:hidden w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:border-[#1B263B] hover:text-[#1B263B] transition-all shadow-sm active:scale-95">
-                    <i class="fa-solid fa-bars text-[13px]" aria-hidden="true"></i>
+            <div class="nav-tools">
+                <button id="mega-menu-trigger-mobile" type="button" data-mega-trigger onclick="window.toggleMegaMenu(event)" aria-expanded="false" aria-controls="improgyp-mega-menu" aria-label="Explorar divisiones" class="nav-tool nav-tool-menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
                 </button>
 
-                <button type="button" onclick="typeof compartirTienda==='function'&&compartirTienda()" class="relative w-8 h-8 md:w-10 md:h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:border-[#1B263B] hover:text-[#1B263B] transition-all shadow-sm" title="Compartir tienda" aria-label="Compartir tienda">
-                    <i class="fa-solid fa-share-nodes text-[12px] md:text-sm" aria-hidden="true"></i>
-            </button>
+                <a href="<?= htmlspecialchars(improgyp_publico_href('calculadora/')) ?>" class="nav-tool" title="Calculadora técnica" aria-label="Abrir calculadora técnica">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="5" y="3" width="14" height="18" rx="2.25"></rect>
+                        <path d="M8 7.25h8"></path>
+                        <path d="M8.25 12h.01M12 12h.01M15.75 12h.01M8.25 16h.01M12 16h.01M15.75 16h.01" stroke-width="2.75"></path>
+                    </svg>
+                </a>
+
+                <button type="button" onclick="typeof compartirTienda==='function'&&compartirTienda()" class="nav-tool" title="Compartir tienda" aria-label="Compartir tienda">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="2.15"></circle>
+                        <circle cx="6" cy="12" r="2.15"></circle>
+                        <circle cx="18" cy="19" r="2.15"></circle>
+                        <path d="M8.1 10.9 15.85 6.6M8.1 13.1l7.75 4.3"></path>
+                    </svg>
+                </button>
 
             <div class="relative">
-                    <button type="button" onclick="typeof toggleWishlistModal==='function'&&toggleWishlistModal(event)" class="relative w-8 h-8 md:w-10 md:h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:border-rose-400 hover:text-rose-500 transition-all shadow-sm" title="Lista de deseos" aria-label="Mis deseos">
-                        <i class="fa-solid fa-heart text-[12px] md:text-sm" aria-hidden="true"></i>
-                        <span id="wishlist-badge" class="absolute -top-1 -right-1 bg-rose-500 text-white text-[9px] font-bold h-4 w-4 rounded-full flex items-center justify-center shadow-md transition-transform duration-200 hidden" aria-hidden="true">0</span>
+                    <button type="button" onclick="typeof toggleWishlistModal==='function'&&toggleWishlistModal(event)" class="nav-tool nav-tool--wish" title="Lista de deseos" aria-label="Mis deseos">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                        </svg>
+                        <span id="wishlist-badge" class="nav-tool-badge nav-tool-badge--rose hidden" aria-hidden="true">0</span>
                 </button>
                     <div id="wishlist-modal" class="wishlist-dropdown" role="dialog" aria-hidden="true">
                         <div class="wishlist-header">
@@ -281,9 +362,13 @@ $logo_href = 'index.php';
                 </div>
             </div>
                
-                <button type="button" onclick="typeof improgypOpenCart==='function'?improgypOpenCart(event):location.href='productos.php'" class="relative w-8 h-8 md:w-10 md:h-10 rounded-full bg-[#1B263B] border border-[#1B263B] flex items-center justify-center text-white hover:bg-[#0E75AE] transition-all shadow-md shadow-[#1B263B]/30" title="Bolsa de compras" aria-label="Abrir cotización">
-                    <i class="fa-solid fa-bag-shopping text-[12px] md:text-sm" aria-hidden="true"></i>
-                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-slate-900 text-white text-[9px] font-bold h-4 w-4 rounded-full flex items-center justify-center shadow-md transition-transform duration-200 hidden" aria-hidden="true">0</span>
+                <button type="button" onclick="typeof improgypOpenCart==='function'?improgypOpenCart(event):location.href=improgypTiendaUrl()" class="nav-tool" title="Bolsa de compras" aria-label="Abrir cotización">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="8" cy="21" r="1.15" fill="currentColor" stroke="none"></circle>
+                        <circle cx="19" cy="21" r="1.15" fill="currentColor" stroke="none"></circle>
+                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                    </svg>
+                    <span id="cart-badge" class="nav-tool-badge hidden" aria-hidden="true">0</span>
             </button>
                     </div>
                     </div>
@@ -305,7 +390,7 @@ $logo_href = 'index.php';
                 <div class="mega-menu-body">
                     <!-- Móvil: acordeón -->
                     <div class="mega-accordion-mobile md:hidden" role="region" aria-label="Catálogo">
-                        <a href="productos.php" onclick="typeof window.hideMegaMenu==='function'&&window.hideMegaMenu()" class="inline-flex items-center gap-2 text-[12px] font-black text-[#1B263B] uppercase tracking-wider mb-1 ml-1 hover:text-[#0E75AE] transition-all">
+                        <a href="productos.php" onclick="typeof window.hideMegaMenu==='function'&&window.hideMegaMenu()" class="inline-flex items-center gap-2 text-[15px] font-black text-[#1B263B] uppercase tracking-wider mb-1 ml-1 hover:text-[#0E75AE] transition-all">
                             Ver catálogo total <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
                         </a>
                         <p class="text-[10px] text-slate-400 font-medium mb-2 ml-1">Toca una división para ver categorías <i class="fa-solid fa-chevron-right text-[8px] opacity-60" aria-hidden="true"></i></p>
@@ -387,7 +472,7 @@ $logo_href = 'index.php';
                             <div class="mega-b2b-block p-4 bg-slate-100/70 border border-slate-200/50 rounded-2xl text-center">
                                 <p class="text-[11px] font-black text-slate-400 uppercase tracking-wider leading-tight">¿Compra mayorista?</p>
                                 <p class="text-[11px] text-slate-500 font-bold mt-1 mb-2.5">Precios por volumen y stock en tiempo real.</p>
-                                <a href="b2b/" class="inline-flex items-center justify-center w-full py-2 bg-[#1B263B] hover:bg-[#0E75AE] text-white font-black rounded-lg uppercase tracking-widest text-[10px] transition-all shadow-sm">
+                                <a href="<?= htmlspecialchars(improgyp_publico_href('b2b/')) ?>" class="inline-flex items-center justify-center w-full py-2 bg-[#1B263B] hover:bg-[#0E75AE] text-white font-black rounded-lg uppercase tracking-widest text-[10px] transition-all shadow-sm">
                     Portal B2B Exclusivo <i class="fa-solid fa-arrow-right-to-bracket ml-1.5"></i>
                 </a>
             </div>
@@ -407,7 +492,7 @@ $logo_href = 'index.php';
                             </button>
                                 </div>
                             <?php if ($b2b_publico_tienda): ?>
-                            <a href="b2b/" class="mt-2.5 flex items-center justify-center gap-2 w-full py-2.5 bg-[#1B263B] text-white font-black rounded-xl uppercase tracking-widest text-[11px] hover:bg-[#0E75AE] transition-colors">
+                            <a href="<?= htmlspecialchars(improgyp_publico_href('b2b/')) ?>" class="mt-2.5 flex items-center justify-center gap-2 w-full py-2.5 bg-[#1B263B] text-white font-black rounded-xl uppercase tracking-widest text-[11px] hover:bg-[#0E75AE] transition-colors">
                                 <i class="fa-solid fa-arrow-right-to-bracket text-[12px]"></i> Portal B2B
                             </a>
                             <?php endif; ?>
@@ -428,7 +513,7 @@ $logo_href = 'index.php';
                         }
                         $nav_icon = improgyp_header_site_nav_icon($item['text']);
                     ?>
-                    <a href="<?= htmlspecialchars($item['link']) ?>" class="inline-flex items-center gap-1.5 text-[12px] font-black uppercase tracking-wider transition-colors max-md:py-1 <?= $nav_active ? 'text-[#0E75AE]' : 'text-slate-500 hover:text-[#1B263B]' ?>">
+                    <a href="<?= htmlspecialchars(improgyp_publico_href((string) ($item['link'] ?? ''))) ?>" class="inline-flex items-center gap-1.5 text-[12px] font-black uppercase tracking-wider transition-colors max-md:py-1 <?= $nav_active ? 'text-[#0E75AE]' : 'text-slate-500 hover:text-[#1B263B]' ?>">
                         <i class="fa-solid <?= $nav_icon ?> text-[11px]"></i>
                         <?= htmlspecialchars($item['text']) ?>
                     </a>
@@ -442,7 +527,80 @@ $logo_href = 'index.php';
 
 <script>
 const categoryDivisionMap = <?= json_encode($megamenu_js_map, JSON_UNESCAPED_UNICODE) ?>;
+window.categoryDivisionMap = categoryDivisionMap;
 const megamenuFirstId = <?= json_encode($megamenu_first_id) ?>;
+
+window.improgypIndiceDivisiones = function () {
+    const map = window.categoryDivisionMap || {};
+    const categoriaADivision = new Map();
+    const categoriaOrden = new Map();
+    Object.keys(map).forEach((divId, divIndex) => {
+        const mapping = map[divId] || {};
+        const links = [].concat(mapping.linksLeft || mapping.catsLeft || [], mapping.linksRight || mapping.catsRight || []);
+        let catIndex = 0;
+        links.forEach((item) => {
+            let link = item;
+            if (typeof link === 'string') link = { name: link, linkType: 'category', linkValue: link };
+            if (!link || link.linkType === 'search') return;
+            const cat = String(link.linkValue || link.name || '').trim();
+            if (!cat || categoriaADivision.has(cat)) return;
+            categoriaADivision.set(cat, divIndex);
+            categoriaOrden.set(cat, catIndex);
+            catIndex += 1;
+        });
+    });
+    return { categoriaADivision, categoriaOrden };
+};
+
+window.improgypCmpDivision = function (a, b) {
+    const idx = window.improgypIndiceDivisiones();
+    const catA = a && a.categoria ? a.categoria : '';
+    const catB = b && b.categoria ? b.categoria : '';
+    const aDiv = idx.categoriaADivision.has(catA) ? idx.categoriaADivision.get(catA) : 9999;
+    const bDiv = idx.categoriaADivision.has(catB) ? idx.categoriaADivision.get(catB) : 9999;
+    if (aDiv !== bDiv) return aDiv - bDiv;
+    const aCat = idx.categoriaOrden.has(catA) ? idx.categoriaOrden.get(catA) : 9999;
+    const bCat = idx.categoriaOrden.has(catB) ? idx.categoriaOrden.get(catB) : 9999;
+    if (aCat !== bCat) return aCat - bCat;
+    return 0;
+};
+
+window.improgypParejasKit = {
+    'Fijaciones': ['Herramientas Drywall'],
+    'Herramientas Drywall': ['Fijaciones', 'Cintas'],
+    'Abrasivos': ['Lijadoras Orbitales', 'Lijadoras de Paneles de Yeso', 'Amoladoras'],
+    'Lijadoras Orbitales': ['Abrasivos'],
+    'Lijadoras de Paneles de Yeso': ['Abrasivos', 'Limpieza al Vacío'],
+    'Amoladoras': ['Abrasivos'],
+    'Cortadoras': ['Abrasivos'],
+    'Taladros Percutores': ['Accesorios'],
+    'Accesorios': ['Taladros Percutores', 'Amoladoras'],
+    'Cintas': ['Herramientas Drywall', 'Acabados'],
+    'Consumibles': ['Pistolas de Silicona'],
+    'Pistolas de Silicona': ['Consumibles'],
+    'Pulverizadores de Pintura': ['Herramientas de Pintura', 'Acabados', 'Revestimientos'],
+    'Herramientas de Pintura': ['Pulverizadores de Pintura', 'Acabados', 'Revestimientos'],
+    'Acabados': ['Pulverizadores de Pintura', 'Herramientas de Pintura', 'Revestimientos'],
+    'Revestimientos': ['Pulverizadores de Pintura', 'Herramientas de Pintura', 'Acabados', 'Mezclador de Paletas'],
+    'Mezclador de Paletas': ['Revestimientos', 'Acabados'],
+    'Sopladoras': ['Limpieza al Vacío'],
+    'Limpieza al Vacío': ['Sopladoras'],
+    'Línea de Concreto': ['Cortadoras'],
+    'Herramientas': ['Herramientas Manuales', 'Herramientas de Medición'],
+    'Herramientas Manuales': ['Herramientas', 'Herramientas de Medición'],
+    'Herramientas de Medición': ['Herramientas', 'Herramientas Manuales']
+};
+
+window.improgypRelacionadosDivision = function (lista, prod, clave) {
+    const key = typeof clave === 'function' ? clave : function (p) { return (p && (p.codigo || p.nombre)) || ''; };
+    const cat = prod && prod.categoria ? prod.categoria : '';
+    const parejas = window.improgypParejasKit[cat] || [];
+    const otros = (lista || []).filter((p) => key(p) !== key(prod));
+    const mezclar = (arr) => arr.slice().sort(() => 0.5 - Math.random());
+    const dePareja = mezclar(otros.filter((p) => parejas.indexOf(p.categoria) !== -1));
+    const misma = mezclar(otros.filter((p) => p.categoria === cat));
+    return dePareja.concat(misma).slice(0, 2);
+};
 const isLanding = <?= $is_shop ? 'false' : 'true' ?>;
 const MEGA_LAST_DIV_KEY = 'improgyp_mega_last_div';
 
@@ -462,13 +620,13 @@ function buildCategoryContentHtml(catId) {
             const name = item.name || item.linkValue || '';
             const lt = item.linkType === 'search' ? 'search' : 'category';
             const lv = item.linkValue || name;
-            return `<li><a href="#" class="submenu-item text-[13px] font-bold text-slate-500 hover:text-[#0E75AE] transition-all" data-link-type="${lt}" data-link-value="${String(lv).replace(/"/g, '&quot;')}" onclick="window.filterMegaMenuLinkFromEl(this, event)">${name}</a></li>`;
+            return `<li><a href="#" class="submenu-item text-[15px] font-bold text-slate-500 hover:text-[#0E75AE] transition-all" data-link-type="${lt}" data-link-value="${String(lv).replace(/"/g, '&quot;')}" onclick="window.filterMegaMenuLinkFromEl(this, event)">${name}</a></li>`;
         }).join('');
     };
     const linksLeft = mapping.linksLeft || mapping.catsLeft || [];
     const linksRight = mapping.linksRight || mapping.catsRight || [];
-    return `<div class="space-y-3"><h5 class="text-[12px] font-black text-[#1B263B] uppercase tracking-widest pb-1 border-b border-slate-100">${mapping.titleLeft}</h5><ul class="space-y-2">${renderLinks(linksLeft)}</ul></div>`
-        + `<div class="space-y-3"><h5 class="text-[12px] font-black text-[#1B263B] uppercase tracking-widest pb-1 border-b border-slate-100">${mapping.titleRight}</h5><ul class="space-y-2">${renderLinks(linksRight)}</ul></div>`;
+    return `<div class="space-y-3"><h5 class="text-[14px] font-black text-[#1B263B] uppercase tracking-widest pb-1 border-b border-slate-100">${mapping.titleLeft}</h5><ul class="space-y-2">${renderLinks(linksLeft)}</ul></div>`
+        + `<div class="space-y-3"><h5 class="text-[14px] font-black text-[#1B263B] uppercase tracking-widest pb-1 border-b border-slate-100">${mapping.titleRight}</h5><ul class="space-y-2">${renderLinks(linksRight)}</ul></div>`;
 }
 
 function closeMegaAccordionItem(item) {
@@ -551,18 +709,18 @@ function filterMegaMenuLink(linkType, linkValue, event) {
     if (!value) return;
     if (type === 'category') {
         if (isLanding) {
-            window.location.href = 'productos.php?cat=' + encodeURIComponent(value);
+            window.location.href = improgypTiendaUrl('?cat=' + encodeURIComponent(value));
             return;
         }
         if (typeof window.filtrarCategoria === 'function') {
             window.filtrarCategoria(value);
                 return;
             }
-        window.location.href = 'productos.php?cat=' + encodeURIComponent(value);
+        window.location.href = improgypTiendaUrl('?cat=' + encodeURIComponent(value));
             return;
         }
     if (isLanding) {
-        window.location.href = 'productos.php?q=' + encodeURIComponent(value);
+        window.location.href = improgypTiendaUrl('?q=' + encodeURIComponent(value));
                 return;
             }
     const input = document.querySelector('.omni-input-field');
@@ -570,7 +728,7 @@ function filterMegaMenuLink(linkType, linkValue, event) {
         input.value = value;
         if (typeof window.filtrarPorTexto === 'function') window.filtrarPorTexto(value);
         } else {
-        window.location.href = 'productos.php?q=' + encodeURIComponent(value);
+        window.location.href = improgypTiendaUrl('?q=' + encodeURIComponent(value));
     }
 }
 

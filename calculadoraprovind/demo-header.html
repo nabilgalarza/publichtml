@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex" />
+  <title>Demo headers · PROVIND Calculadora</title>
+  <link rel="stylesheet" href="vendor/fonts/inter.css" />
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="app.css" />
+  <link rel="stylesheet" href="demo-header.css" />
+</head>
+<body class="demo-page">
+
+  <div class="demo-top">
+    <h1>Demo visual — header PROVIND</h1>
+    <p>Solo maqueta local. Sin cálculos ni service worker. Elige una opción y compara en el teléfono.</p>
+    <div class="demo-tabs" role="tablist" aria-label="Opciones de diseño">
+      <button type="button" class="demo-tab is-active" role="tab" aria-selected="true" data-panel="1">
+        Opción 1
+        <small>Header celeste</small>
+      </button>
+      <button type="button" class="demo-tab" role="tab" aria-selected="false" data-panel="2">
+        Opción 2
+        <small>Header marino</small>
+      </button>
+      <button type="button" class="demo-tab" role="tab" aria-selected="false" data-panel="3">
+        Opción 3
+        <small>Marino + chips celeste</small>
+      </button>
+    </div>
+  </div>
+
+  <div class="demo-stage">
+    <div id="panel-1" class="demo-panel" role="tabpanel">
+      <div class="demo-phone theme-opt1">
+        <article class="calc-workbench">
+          <header class="demo-wb-header calc-wb-header">
+            <span aria-hidden="true"></span>
+            <div class="demo-wb-brand">
+              <h2 class="demo-wb-title">Tumbado Gypsum</h2>
+              <p class="demo-wb-sub">Cálculo manual · sin precios</p>
+            </div>
+            <button type="button" class="demo-wb-menu" aria-label="Menú de sistemas">
+              <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+          </header>
+          <div class="calc-body">
+            <section class="calc-card calc-card--inputs">
+              <div class="calc-field calc-field--row">
+                <div class="calc-field-copy">
+                  <label class="calc-field-box-label">Área a instalar (m²)</label>
+                </div>
+                <input type="text" class="calc-input-box" value="10" readonly aria-readonly="true" />
+              </div>
+              <div class="calc-field">
+                <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+                <div class="demo-chip-group">
+                  <div class="demo-chip is-on"><span>35,70 m²</span></div>
+                  <div class="demo-chip"><span>18,85 m²</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="calc-card calc-card--results">
+              <p class="calc-results-title">Despiece referencial</p>
+              <p class="calc-disclaimer" style="margin:0;font-size:11px">
+                Vista de ejemplo; el despiece real no se calcula aquí.
+              </p>
+            </section>
+          </div>
+        </article>
+        <p class="demo-note"><strong>Opción 1:</strong> barra superior celeste <code>#0d79b5</code>, menú solo líneas blancas, título blanco. Chips como la app actual (selección suave).</p>
+      </div>
+    </div>
+
+    <div id="panel-2" class="demo-panel" role="tabpanel" hidden>
+      <div class="demo-phone theme-opt2">
+        <article class="calc-workbench">
+          <header class="demo-wb-header calc-wb-header">
+            <span aria-hidden="true"></span>
+            <div class="demo-wb-brand">
+              <h2 class="demo-wb-title">Tumbado Gypsum</h2>
+              <p class="demo-wb-sub">Cálculo manual · sin precios</p>
+            </div>
+            <button type="button" class="demo-wb-menu" aria-label="Menú de sistemas">
+              <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+          </header>
+          <div class="calc-body">
+            <section class="calc-card calc-card--inputs">
+              <div class="calc-field calc-field--row">
+                <div class="calc-field-copy">
+                  <label class="calc-field-box-label">Área a instalar (m²)</label>
+                </div>
+                <input type="text" class="calc-input-box" value="10" readonly aria-readonly="true" />
+              </div>
+              <div class="calc-field">
+                <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+                <div class="demo-chip-group">
+                  <div class="demo-chip is-on"><span>35,70 m²</span></div>
+                  <div class="demo-chip"><span>18,85 m²</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="calc-card calc-card--results">
+              <p class="calc-results-title">Despiece referencial</p>
+              <p class="calc-disclaimer" style="margin:0;font-size:11px">
+                Vista de ejemplo; el despiece real no se calcula aquí.
+              </p>
+            </section>
+          </div>
+        </article>
+        <p class="demo-note"><strong>Opción 2:</strong> barra marino <code>#1c3d79</code>, mismo menú y tipografía. Chips igual que hoy.</p>
+      </div>
+    </div>
+
+    <div id="panel-3" class="demo-panel" role="tabpanel" hidden>
+      <div class="demo-phone theme-opt3">
+        <article class="calc-workbench">
+          <header class="demo-wb-header calc-wb-header">
+            <span aria-hidden="true"></span>
+            <div class="demo-wb-brand">
+              <h2 class="demo-wb-title">Tumbado Gypsum</h2>
+              <p class="demo-wb-sub">Cálculo manual · sin precios</p>
+            </div>
+            <button type="button" class="demo-wb-menu" aria-label="Menú de sistemas">
+              <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+          </header>
+          <div class="calc-body">
+            <section class="calc-card calc-card--inputs">
+              <div class="calc-field calc-field--row">
+                <div class="calc-field-copy">
+                  <label class="calc-field-box-label">Área a instalar (m²)</label>
+                </div>
+                <input type="text" class="calc-input-box" value="10" readonly aria-readonly="true" />
+              </div>
+              <div class="calc-field">
+                <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+                <div class="demo-chip-group">
+                  <div class="demo-chip is-on"><span>35,70 m²</span></div>
+                  <div class="demo-chip"><span>18,85 m²</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="calc-card calc-card--results">
+              <p class="calc-results-title">Despiece referencial</p>
+              <p class="calc-disclaimer" style="margin:0;font-size:11px">
+                Vista de ejemplo; el despiece real no se calcula aquí.
+              </p>
+            </section>
+          </div>
+        </article>
+        <p class="demo-note"><strong>Opción 3:</strong> header marino <code>#1c3d79</code> + chip activo celeste <code>#0d79b5</code> y texto blanco.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.demo-tab');
+      var panels = {
+        1: document.getElementById('panel-1'),
+        2: document.getElementById('panel-2'),
+        3: document.getElementById('panel-3'),
+      };
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var id = tab.getAttribute('data-panel');
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          Object.keys(panels).forEach(function (k) {
+            var show = k === id;
+            panels[k].hidden = !show;
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

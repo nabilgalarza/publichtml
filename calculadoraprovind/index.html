@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#e8eef3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PROVIND" />
+  <title>PROVIND Calculadora</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="vendor/fonts/inter.css" />
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="calc-app calc-mode-manual">
+
+  <div class="calc-layout" id="calc-layout">
+    <aside class="calc-rail" id="drawer" aria-label="Menú de sistemas">
+      <div class="calc-rail-handle" aria-hidden="true"></div>
+      <div class="calc-rail-head">
+        <div class="brand-name">Sistemas</div>
+        <div class="brand-sub">Elige el sistema a calcular</div>
+        <button type="button" class="calc-rail-close" id="btn-rail-close" aria-label="Cerrar menú">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <ul class="calc-menu" id="menu-list"></ul>
+    </aside>
+
+    <div class="calc-scrim" id="scrim" aria-hidden="true"></div>
+
+    <main class="calc-main">
+      <div class="calc-workbench" id="calc-workbench">
+
+        <header class="calc-wb-header">
+          <span aria-hidden="true"></span>
+          <div class="calc-wb-brand">
+            <h1 id="screen-title" class="calc-wb-title">Tumbado Gypsum</h1>
+            <p class="calc-wb-sub">Cálculo manual · sin precios</p>
+          </div>
+          <button type="button" class="calc-wb-menu" id="btn-menu" aria-label="Menú de sistemas" title="Sistemas">
+            <i class="fa-solid fa-bars"></i>
+            <span>Sistemas</span>
+          </button>
+        </header>
+
+        <div class="calc-body">
+          <div class="calc-setup" id="panel-manual">
+            <section class="calc-card calc-card--inputs calc-chips-soft" id="inputs-manual"></section>
+          </div>
+
+          <section class="calc-card calc-card--results" id="results-card">
+            <div class="calc-results-head">
+              <div class="calc-results-head-row">
+                <p class="calc-results-title">Despiece referencial</p>
+                <span class="calc-source-badge" id="source-badge">Manual · indica área</span>
+              </div>
+              <div class="calc-results-toolbar">
+                <button type="button" id="btn-adjust-toggle" class="calc-adjust-toggle" aria-pressed="false">
+                  Ajustar pedido
+                </button>
+                <button type="button" id="btn-adjust-reset" class="calc-adjust-reset" hidden>
+                  Restaurar
+                </button>
+              </div>
+            </div>
+            <div id="results-list"></div>
+            <p class="calc-note" id="results-note" hidden></p>
+            <p class="calc-disclaimer" id="results-disclaimer">
+              <strong>Nota técnica:</strong> El despiece se genera con el área y las opciones
+              que indicas a mano. Es <strong>referencial</strong>: verifica las medidas en obra
+              antes de cotizar, comprar material o usar el listado.
+            </p>
+          </section>
+        </div>
+
+        <footer class="calc-cta-bar">
+          <div class="calc-cta-copy">
+            <p class="calc-cta-label">Siguiente paso</p>
+            <p class="calc-cta-text" id="cta-text">Revisa el despiece y compártelo con un asesor.</p>
+          </div>
+          <div class="calc-cta-actions">
+            <button type="button" id="btn-pdf" class="calc-pdf-btn is-disabled" disabled title="Descargar proforma PDF">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>PDF</span>
+            </button>
+            <button type="button" class="calc-share-btn" id="btn-share" title="Cotizar por WhatsApp">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>Cotizar</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="calc-toast" id="toast" hidden role="status">
+    <span class="calc-toast-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+    <span class="calc-toast-text" id="toast-text"></span>
+  </div>
+
+  <script src="vendor/jspdf/jspdf.umd.min.js"></script>
+  <script src="vendor/jspdf/jspdf.plugin.autotable.min.js"></script>
+  <script src="motor.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+    }
+  </script>
+</body>
+</html>

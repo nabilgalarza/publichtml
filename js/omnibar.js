@@ -3,11 +3,11 @@
  * En productos.php delega a tienda_scripts; en home/blog redirige a la tienda.
  */
 (function () {
-    const SHOP_PATH = /productos\.php/i;
     let liveNavTimer = null;
 
     function isShopPage() {
-        return SHOP_PATH.test(window.location.pathname || '');
+        const path = window.location.pathname || '';
+        return /productos\.php/i.test(path) || /\/productos(\.html)?\/?$/i.test(path);
     }
 
     function shopReady() {
@@ -38,7 +38,7 @@
     }
 
     function goToShopQuery(q, extraParams) {
-        const base = 'productos.php';
+        const base = typeof improgypTiendaUrl === 'function' ? improgypTiendaUrl() : 'productos.php';
         const params = new URLSearchParams();
         if (q) params.set('q', q);
         if (extraParams) {

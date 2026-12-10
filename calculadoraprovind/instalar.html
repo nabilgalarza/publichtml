@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b263b" />
+  <title>Instalar PROVIND Calculadora</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" type="image/png" />
+  <link rel="stylesheet" href="vendor/fonts/inter.css" />
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: Inter, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: #1b263b;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 0%, rgba(14, 117, 174, 0.16), transparent 55%),
+        #e8eef3;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 32px 24px 24px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+    }
+    img {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+    }
+    h1 {
+      margin: 18px 0 6px;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+    }
+    p {
+      margin: 0;
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 22px;
+      height: 48px;
+      border: 0;
+      border-radius: 999px;
+      background: #0e75ae;
+      color: #fff;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    button:active { background: #1b263b; }
+    .hint {
+      margin-top: 14px;
+      font-size: 13px;
+    }
+    .browser {
+      display: inline-block;
+      margin-top: 16px;
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="icon-192.png" alt="" />
+    <h1>PROVIND Calculadora</h1>
+    <p id="lead">Instálala en tu Android. Después de la primera carga funciona sin internet.</p>
+    <button type="button" id="btn-install">Instalar</button>
+    <p class="hint" id="hint" hidden></p>
+    <a class="browser" href="index.html">Usar en el navegador</a>
+  </main>
+  <script>
+    (function () {
+      if (window.matchMedia('(display-mode: standalone)').matches) {
+        location.replace('./');
+        return;
+      }
+
+      var KEY = 'provind-pwa-installed';
+      var LEAD_INSTALL =
+        'Instálala en tu Android. Después de la primera carga funciona sin internet.';
+      var deferred = null;
+      var btn = document.getElementById('btn-install');
+      var hint = document.getElementById('hint');
+      var lead = document.getElementById('lead');
+
+      function showInstallUI() {
+        try {
+          localStorage.removeItem(KEY);
+        } catch (e) {}
+        lead.textContent = LEAD_INSTALL;
+        hint.hidden = true;
+        btn.hidden = false;
+      }
+
+      function showOpen() {
+        try {
+          localStorage.setItem(KEY, '1');
+        } catch (e) {}
+        btn.hidden = true;
+        hint.hidden = true;
+        lead.textContent = 'Ya está en tu teléfono. Ábrela desde el ícono de inicio.';
+      }
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferred = e;
+        showInstallUI();
+      });
+
+      window.addEventListener('appinstalled', showOpen);
+
+      btn.addEventListener('click', function () {
+        if (!deferred) {
+          hint.hidden = false;
+          hint.textContent =
+            'En Chrome o Samsung Internet: menú ⋮ → Instalar aplicación.';
+          return;
+        }
+        deferred.prompt();
+        deferred.userChoice.then(function (choice) {
+          deferred = null;
+          if (choice.outcome === 'accepted') showOpen();
+        });
+      });
+
+      var installed = false;
+      try { installed = localStorage.getItem(KEY) === '1'; } catch (e2) {}
+      if (installed) showOpen();
+
+      if (navigator.serviceWorker) {
+        navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+      }
+    })();
+  </script>
+</body>
+</html>

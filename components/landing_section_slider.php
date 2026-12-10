@@ -5,67 +5,176 @@ $slides = $sec['slides'] ?? [];
 if (empty($slides)) return;
 $autoplay = ($sec['autoplay'] ?? true) !== false;
 $interval = max(3000, (int) ($sec['intervalo_ms'] ?? 6000));
+$multi = count($slides) > 1;
 ?>
 <section class="max-w-[1200px] mx-auto px-6 pb-16">
-    <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border border-slate-200/80 bg-[#0f172a] min-h-[280px] md:min-h-[360px]" id="landing-slider">
-        <?php foreach ($slides as $i => $slide):
-            $img = improgyp_landing_img_url($slide['imagen'] ?? '', $base_url);
-            $ctaUrl = $slide['cta_url'] ?? 'productos.php';
-            $ctaText = $slide['cta_texto'] ?? 'Ver más';
-        ?>
-        <div class="landing-slide absolute inset-0 transition-opacity duration-700 <?= $i === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0' ?>" data-slide="<?= $i ?>">
-            <div class="absolute inset-0 bg-gradient-to-r from-[#0f172a]/95 via-[#0f172a]/70 to-transparent z-10"></div>
-            <?php if ($img): ?>
-            <img src="<?= htmlspecialchars($img) ?>" alt="" class="absolute inset-0 w-full h-full object-cover" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>">
-            <?php endif; ?>
-            <div class="relative z-20 flex flex-col justify-center h-full min-h-[280px] md:min-h-[360px] p-8 md:p-14 max-w-xl">
-                <?php if (!empty($slide['etiqueta'])): ?>
-                <span class="inline-block text-[10px] font-black uppercase tracking-widest text-[#0E75AE] mb-3"><?= htmlspecialchars($slide['etiqueta']) ?></span>
-                <?php endif; ?>
-                <h2 class="text-2xl md:text-4xl font-black text-white leading-tight mb-3"><?= htmlspecialchars($slide['titulo'] ?? '') ?></h2>
-                <?php if (!empty($slide['subtitulo'])): ?>
-                <p class="text-slate-300 text-sm md:text-base mb-6 font-medium"><?= htmlspecialchars($slide['subtitulo']) ?></p>
-                <?php endif; ?>
-                <a href="<?= htmlspecialchars($ctaUrl) ?>" class="inline-flex items-center gap-2 bg-[#0E75AE] hover:bg-white hover:text-[#1B263B] text-white font-black px-6 py-3 rounded-xl transition-colors text-sm w-fit">
-                    <?= htmlspecialchars($ctaText) ?> <i class="fa-solid fa-arrow-right"></i>
-                </a>
+    <div class="landing-slider-shell relative rounded-[2rem] overflow-hidden shadow-2xl border border-slate-200/80 bg-[#0f172a] min-h-[280px] md:min-h-[360px]" id="landing-slider">
+        <div class="landing-slider-viewport h-full min-h-[280px] md:min-h-[360px]" id="landing-slider-viewport" <?= $multi ? 'tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Promociones destacadas"' : '' ?>>
+            <div class="landing-slider-track">
+                <?php foreach ($slides as $i => $slide):
+                    $img = improgyp_landing_img_url($slide['imagen'] ?? '', $base_url);
+                    $ctaUrl = $slide['cta_url'] ?? 'productos.php';
+                    $ctaText = $slide['cta_texto'] ?? 'Ver más';
+                ?>
+                <article class="landing-slide relative min-h-[280px] md:min-h-[360px] shrink-0" data-slide="<?= $i ?>" aria-hidden="<?= $i === 0 ? 'false' : 'true' ?>">
+                    <?php if ($img): ?>
+                    <img src="<?= htmlspecialchars($img) ?>" alt="" class="absolute inset-0 w-full h-full object-cover" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>">
+                    <?php endif; ?>
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#0f172a]/95 via-[#0f172a]/70 to-transparent z-10 pointer-events-none" aria-hidden="true"></div>
+                    <div class="relative z-20 flex flex-col justify-center h-full min-h-[280px] md:min-h-[360px] p-8 md:p-14 max-w-xl">
+                        <?php if (!empty($slide['etiqueta'])): ?>
+                        <span class="inline-block text-[10px] font-black uppercase tracking-widest text-[#0E75AE] mb-3"><?= htmlspecialchars($slide['etiqueta']) ?></span>
+                        <?php endif; ?>
+                        <h2 class="text-2xl md:text-4xl font-black text-white leading-tight mb-3"><?= htmlspecialchars($slide['titulo'] ?? '') ?></h2>
+                        <?php if (!empty($slide['subtitulo'])): ?>
+                        <p class="text-slate-300 text-sm md:text-base mb-6 font-medium"><?= htmlspecialchars($slide['subtitulo']) ?></p>
+                        <?php endif; ?>
+                        <a href="<?= htmlspecialchars($ctaUrl) ?>" class="inline-flex items-center gap-2 bg-[#0E75AE] hover:bg-white hover:text-[#1B263B] text-white font-black px-6 py-3 rounded-xl transition-colors text-sm w-fit">
+                            <?= htmlspecialchars($ctaText) ?> <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+                <?php endforeach; ?>
             </div>
         </div>
-        <?php endforeach; ?>
-        <?php if (count($slides) > 1): ?>
-        <div class="absolute bottom-4 left-0 right-0 z-30 flex justify-center gap-2" id="slider-dots">
-            <?php foreach ($slides as $i => $slide): ?>
-            <button type="button" class="w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all slider-dot <?= $i === 0 ? '!w-6 !bg-white' : '' ?>" data-goto="<?= $i ?>" aria-label="Slide <?= $i + 1 ?>"></button>
-            <?php endforeach; ?>
+        <?php if ($multi): ?>
+        <button type="button" class="landing-slider-nav landing-slider-prev" aria-label="Banner anterior" id="landing-slider-prev">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="landing-slider-nav landing-slider-next" aria-label="Banner siguiente" id="landing-slider-next">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+        <span class="sr-only" aria-live="polite" id="landing-slider-status"></span>
+        <div class="landing-slider-dots-wrap absolute bottom-4 left-0 right-0 z-30 flex justify-center gap-2 pointer-events-none" id="slider-dots-wrap">
+            <div class="flex justify-center gap-2 pointer-events-auto" id="slider-dots">
+                <?php foreach ($slides as $i => $slide): ?>
+                <button type="button" class="w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all slider-dot <?= $i === 0 ? '!w-6 !bg-white' : '' ?>" data-goto="<?= $i ?>" aria-label="Slide <?= $i + 1 ?>" aria-current="<?= $i === 0 ? 'true' : 'false' ?>"></button>
+                <?php endforeach; ?>
+            </div>
         </div>
         <?php endif; ?>
     </div>
 </section>
-<?php if (count($slides) > 1): ?>
+<?php if ($multi): ?>
 <script>
 (function(){
-    const slides = document.querySelectorAll('#landing-slider .landing-slide');
-    const dots = document.querySelectorAll('.slider-dot');
-    if (!slides.length) return;
+    const shell = document.getElementById('landing-slider');
+    const viewport = document.getElementById('landing-slider-viewport');
+    const slides = viewport ? viewport.querySelectorAll('.landing-slide') : [];
+    const dots = document.querySelectorAll('#slider-dots .slider-dot');
+    const prevBtn = document.getElementById('landing-slider-prev');
+    const nextBtn = document.getElementById('landing-slider-next');
+    const statusEl = document.getElementById('landing-slider-status');
+    if (!shell || !viewport || !slides.length) return;
+
+    const autoplayOn = <?= $autoplay ? 'true' : 'false' ?>;
+    const intervalMs = <?= (int) $interval ?>;
     let cur = 0;
-    function show(i) {
-        cur = (i + slides.length) % slides.length;
-        slides.forEach((s, j) => {
-            s.classList.toggle('opacity-100', j === cur);
-            s.classList.toggle('z-10', j === cur);
-            s.classList.toggle('opacity-0', j !== cur);
-            s.classList.toggle('z-0', j !== cur);
-        });
+    let autoplayTimer = null;
+    let skipScrollSync = false;
+    let scrollSyncTimer = null;
+
+    function slideTitle(idx) {
+        const h = slides[idx]?.querySelector('h2');
+        return h ? h.textContent.trim() : ('Diapositiva ' + (idx + 1));
+    }
+
+    function slideScrollLeft(index) {
+        const slide = slides[index];
+        return slide ? slide.offsetLeft : 0;
+    }
+
+    function syncDotsAndA11y() {
+        slides.forEach((s, j) => s.setAttribute('aria-hidden', j === cur ? 'false' : 'true'));
         dots.forEach((d, j) => {
             d.classList.toggle('!w-6', j === cur);
             d.classList.toggle('!bg-white', j === cur);
             d.classList.toggle('bg-white/40', j !== cur);
+            d.setAttribute('aria-current', j === cur ? 'true' : 'false');
         });
+        if (statusEl) statusEl.textContent = slideTitle(cur);
     }
-    dots.forEach(d => d.addEventListener('click', () => show(parseInt(d.dataset.goto, 10))));
-    <?php if ($autoplay): ?>
-    setInterval(() => show(cur + 1), <?= (int) $interval ?>);
-    <?php endif; ?>
+
+    function indexFromScroll() {
+        const w = viewport.clientWidth || 1;
+        return Math.max(0, Math.min(slides.length - 1, Math.round(viewport.scrollLeft / w)));
+    }
+
+    function show(i, fromUser) {
+        const next = (i + slides.length) % slides.length;
+        skipScrollSync = true;
+        cur = next;
+        syncDotsAndA11y();
+        viewport.scrollTo({
+            left: slideScrollLeft(next),
+            behavior: 'smooth',
+        });
+        window.setTimeout(() => { skipScrollSync = false; }, fromUser ? 450 : 50);
+        if (fromUser) restartAutoplay();
+    }
+
+    function onScrollEnd() {
+        if (skipScrollSync) return;
+        const idx = indexFromScroll();
+        if (idx === cur) return;
+        cur = idx;
+        syncDotsAndA11y();
+        restartAutoplay();
+    }
+
+    function stopAutoplay() {
+        if (autoplayTimer) {
+            clearInterval(autoplayTimer);
+            autoplayTimer = null;
+        }
+    }
+
+    function startAutoplay() {
+        if (!autoplayOn) return;
+        stopAutoplay();
+        autoplayTimer = setInterval(() => show(cur + 1, false), intervalMs);
+    }
+
+    function restartAutoplay() {
+        if (!autoplayOn) return;
+        startAutoplay();
+    }
+
+    dots.forEach((d) => d.addEventListener('click', () => show(parseInt(d.dataset.goto, 10), true)));
+    prevBtn?.addEventListener('click', () => show(cur - 1, true));
+    nextBtn?.addEventListener('click', () => show(cur + 1, true));
+
+    shell.addEventListener('mouseenter', stopAutoplay);
+    shell.addEventListener('mouseleave', startAutoplay);
+    shell.addEventListener('focusin', stopAutoplay);
+    shell.addEventListener('focusout', (e) => {
+        if (!shell.contains(e.relatedTarget)) startAutoplay();
+    });
+
+    viewport.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1, true); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1, true); }
+    });
+
+    viewport.addEventListener('scroll', () => {
+        window.clearTimeout(scrollSyncTimer);
+        scrollSyncTimer = window.setTimeout(onScrollEnd, 80);
+    }, { passive: true });
+
+    if ('onscrollend' in viewport) {
+        viewport.addEventListener('scrollend', onScrollEnd, { passive: true });
+    }
+
+    const onResize = () => {
+        skipScrollSync = true;
+        viewport.scrollTo({ left: slideScrollLeft(cur), behavior: 'auto' });
+        window.setTimeout(() => { skipScrollSync = false; }, 50);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+
+    syncDotsAndA11y();
+    onResize();
+    startAutoplay();
 })();
 </script>
 <?php endif; ?>

@@ -119,7 +119,6 @@ function improgyp_bulk_guardar_imagen_desde_ruta(string $rutaAbs, string $nombre
     }
 
     $nombreOrig = strtolower($nombreOrig);
-    $ext = strtolower(pathinfo($nombreOrig, PATHINFO_EXTENSION));
     $codigo = improgyp_bulk_codigo_desde_nombre($nombreOrig);
     $suffix = $codigo !== '' ? preg_replace('/[^a-zA-Z0-9_-]/', '', $codigo) : '';
     if ($suffix === '') {
@@ -132,24 +131,16 @@ function improgyp_bulk_guardar_imagen_desde_ruta(string $rutaAbs, string $nombre
     $rutaDest = $dir . '/' . $nombreWebp;
     $rutaRel = 'img_catalogo/' . $nombreWebp;
 
-    if ($ext === 'webp') {
-        if (@copy($rutaAbs, $rutaDest)) {
-            return $rutaRel;
-        }
-        return null;
+    if (!function_exists('improgyp_gd_guardar_webp')) {
+        require_once __DIR__ . '/catalogo_variantes.php';
     }
 
-    $imgGd = @imagecreatefromstring(file_get_contents($rutaAbs));
+    $imgGd = @imagecreatefromstring((string) file_get_contents($rutaAbs));
     if ($imgGd === false) {
         return null;
     }
-    imagepalettetotruecolor($imgGd);
-    imagealphablending($imgGd, false);
-    imagesavealpha($imgGd, true);
-    $ok = imagewebp($imgGd, $rutaDest, 75);
-    imagedestroy($imgGd);
 
-    return $ok ? $rutaRel : null;
+    return improgyp_gd_guardar_webp($imgGd, $rutaDest) ? $rutaRel : null;
 }
 
 /**
@@ -292,6 +283,46 @@ function improgyp_bulk_mapeo_desde_post(): array
     return improgyp_bulk_imagen_map_get();
 }
 
+function improgyp_bulk_csv_strip_bom(string $value): string
+{
+    if ($value !== '' && strncmp($value, "\xEF\xBB\xBF", 3) === 0) {
+        return substr($value, 3);
+    }
+
+    return $value;
+}
+
+/**
+ * @param list<string> $headers
+ * @return list<string>
+ */
+function improgyp_bulk_csv_normalize_headers(array $headers): array
+{
+    $out = [];
+    foreach ($headers as $i => $h) {
+        $h = trim((string) $h);
+        if ($i === 0) {
+            $h = improgyp_bulk_csv_strip_bom($h);
+        }
+        $out[] = $h;
+    }
+
+    return $out;
+}
+
+/**
+ * @param list<string> $headers
+ * @return array<string, int>
+ */
+function improgyp_bulk_csv_header_index(array $headers): array
+{
+    $headers = improgyp_bulk_csv_normalize_headers($headers);
+
+    return array_flip(array_map(static function ($h) {
+        return strtolower(trim((string) $h));
+    }, $headers));
+}
+
 /**
  * Cuenta filas del CSV con ID > 0 (para confirmación en UI).
  *
@@ -299,6 +330,14 @@ function improgyp_bulk_mapeo_desde_post(): array
  */
 function improgyp_bulk_csv_resumen_ids(string $csvPath): array
 {
+    if (file_exists(__DIR__ . '/bulk_catalogo_maestro.php')) {
+        require_once __DIR__ . '/bulk_catalogo_maestro.php';
+        $meta = improgyp_bulk_csv_read_headers($csvPath);
+        if ($meta !== null && improgyp_bulk_csv_is_maestro($meta['idx'])) {
+            return improgyp_bulk_csv_resumen_ids_maestro($csvPath);
+        }
+    }
+
     $res = ['tiene_id' => false, 'filas_con_id' => 0, 'filas_datos' => 0];
     $handle = fopen($csvPath, 'r');
     if ($handle === false) {
@@ -316,7 +355,7 @@ function improgyp_bulk_csv_resumen_ids(string $csvPath): array
         fclose($handle);
         return $res;
     }
-    $idx = array_flip(array_map('strtolower', $headers));
+    $idx = improgyp_bulk_csv_header_index($headers);
     if (!isset($idx['id'])) {
         fclose($handle);
         return $res;

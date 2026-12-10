@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/lib/origen_publico.php';
+improgyp_origen_cors();
 ini_set('display_errors', 0);
 // api_pedido_publico.php - Registro de pedidos de la tienda pública
 header('Content-Type: application/json; charset=utf-8');
@@ -52,6 +54,123 @@ function improgyp_pedidos_publicos_has_ip(PDO $pdo): bool {
     }
 }
 
+function improgyp_precio_catalogo(mixed $valor): ?float
+{
+    if (is_int($valor) || is_float($valor)) {
+        return round((float) $valor, 2);
+    }
+    $texto = trim((string) $valor);
+    if ($texto === '' || !preg_match('/^\d+(?:\.\d+)?$/', $texto)) {
+        return null;
+    }
+    return round((float) $texto, 2);
+}
+
+/**
+ * @param list<array<string,mixed>> $items
+ * @return array{ok:bool,message:string,total:float,items:list<array<string,mixed>>}
+ */
+function improgyp_pedido_desde_catalogo(array $items): array
+{
+    $ruta = __DIR__ . '/catalogo.json';
+    $catalogo = json_decode((string) file_get_contents($ruta), true);
+    if (!is_array($catalogo)) {
+        return ['ok' => false, 'message' => 'Catálogo no disponible.', 'total' => 0, 'items' => []];
+    }
+    $iva = 0.15;
+    $cfg = json_decode((string) @file_get_contents(__DIR__ . '/config_checkout.json'), true);
+    $mostrarPrecios = is_array($cfg) && !empty($cfg['mostrar_precios']);
+    if (is_array($cfg) && isset($cfg['iva_rate'])) {
+        $iva = (float) $cfg['iva_rate'];
+    }
+    $base = 0.0;
+    $limpios = [];
+    foreach ($items as $item) {
+        if (!is_array($item)) {
+            return ['ok' => false, 'message' => 'Hay un producto que no está en el catálogo.', 'total' => 0, 'items' => []];
+        }
+        $codigo = trim((string) ($item['codigo'] ?? ''));
+        $nombre = trim((string) ($item['nombre'] ?? ''));
+        $cantidad = (int) ($item['cantidad'] ?? 0);
+        if ($cantidad < 1 || $cantidad > 999) {
+            return ['ok' => false, 'message' => 'Cantidad no válida.', 'total' => 0, 'items' => []];
+        }
+        $precio = null;
+        $nombreOficial = '';
+        $codigoOficial = $codigo;
+        foreach ($catalogo as $prod) {
+            if (!is_array($prod)) {
+                continue;
+            }
+            $variante = null;
+            if ($codigo !== '' && is_array($prod['variantes'] ?? null)) {
+                foreach ($prod['variantes'] as $v) {
+                    if (is_array($v) && (string) ($v['codigo'] ?? '') === $codigo) {
+                        $variante = $v;
+                        break;
+                    }
+                }
+            }
+            $coincide = $variante !== null
+                || ($codigo !== '' && (string) ($prod['codigo'] ?? '') === $codigo)
+                || ($codigo === '' && $nombre !== '' && (string) ($prod['nombre'] ?? '') === $nombre);
+            if (!$coincide && $codigo === '' && $nombre !== '' && is_array($prod['variantes'] ?? null)) {
+                foreach ($prod['variantes'] as $v) {
+                    if (!is_array($v)) {
+                        continue;
+                    }
+                    $compuesto = trim((string) ($prod['nombre'] ?? '') . ' — ' . (string) ($v['etiqueta'] ?? ''));
+                    if ($compuesto === $nombre) {
+                        $variante = $v;
+                        $coincide = true;
+                        break;
+                    }
+                }
+            }
+            if (!$coincide) {
+                continue;
+            }
+            $nombreOficial = $variante
+                ? trim((string) ($prod['nombre'] ?? '') . (($variante['etiqueta'] ?? '') !== '' ? ' — ' . $variante['etiqueta'] : ''))
+                : (string) ($prod['nombre'] ?? $nombre);
+            if ($variante) {
+                $codigoOficial = (string) ($variante['codigo'] ?? $codigo);
+                $precio = improgyp_precio_catalogo($variante['precio'] ?? null);
+            }
+            if ($precio === null && (string) ($prod['codigo'] ?? '') === $codigo) {
+                $codigoOficial = (string) $prod['codigo'];
+            }
+            if ($precio === null && is_array($prod['presentaciones'] ?? null)) {
+                foreach ($prod['presentaciones'] as $pres) {
+                    if (!is_array($pres)) {
+                        continue;
+                    }
+                    $precio = improgyp_precio_catalogo($pres['precio'] ?? null);
+                    if ($precio !== null) {
+                        break;
+                    }
+                }
+            }
+            if (!$mostrarPrecios) {
+                $precio = null;
+            }
+            break;
+        }
+        if ($nombreOficial === '') {
+            return ['ok' => false, 'message' => 'Hay un producto que no está en el catálogo.', 'total' => 0, 'items' => []];
+        }
+        $base += ($precio ?? 0) * $cantidad;
+        $limpios[] = [
+            'nombre' => $nombreOficial,
+            'codigo' => $codigoOficial,
+            'cantidad' => $cantidad,
+            'precio' => $precio,
+        ];
+    }
+    $total = $mostrarPrecios ? round($base * (1 + $iva), 2) : 0;
+    return ['ok' => true, 'message' => '', 'total' => $total, 'items' => $limpios];
+}
+
 $env = cargarEnv(__DIR__ . '/.env');
 $db_host = $env['DB_HOST'] ?? 'localhost';
 $db_port = $env['DB_PORT'] ?? '3306';
@@ -82,10 +201,8 @@ try {
     improgyp_ensure_pedidos_publicos_schema($pdo);
     $hasIp = improgyp_pedidos_publicos_has_ip($pdo);
 
-    $ip = $_SERVER['HTTP_CLIENT_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
-    if (strpos($ip, ',') !== false) {
-        $ip = trim(explode(',', $ip)[0]);
-    }
+    require_once __DIR__ . '/lib/cupo_publico.php';
+    $ip = improgyp_ip_cliente();
 
     if ($hasIp) {
         $stmtLimit = $pdo->prepare(
@@ -99,8 +216,14 @@ try {
         }
     }
 
-    $total = (float) ($input['total'] ?? 0);
-    $itemsJson = json_encode($input['items'], JSON_UNESCAPED_UNICODE);
+    $cotizado = improgyp_pedido_desde_catalogo($input['items']);
+    if (!$cotizado['ok']) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => $cotizado['message']]);
+        exit;
+    }
+    $total = $cotizado['total'];
+    $itemsJson = json_encode($cotizado['items'], JSON_UNESCAPED_UNICODE);
     $source = substr((string) ($input['source'] ?? 'directo'), 0, 255);
 
     if ($hasIp) {

@@ -1,0 +1,611 @@
+Tipo,Grupo,Nombre,Codigo,Marca,Categoria,Medida,Precio,Presentaciones,Descripcion,Imagen,Publicado,ID
+Variable (cabecera),llave-mixta-cromada,Llave mixta cromada,,IMPLED,Herramientas Manuales,,,,Llave mixta cromada IMPLED con acabado brillante. Combina boca hexagonal y estrella para apriete en obra y taller. Selecciona la medida en milímetros según tu aplicación (6 a 22 mm).,img_catalogo/webp_1796825146_llave_mixta.webp,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX01,IMPLED,Herramientas Manuales,6mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX02,IMPLED,Herramientas Manuales,7mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX03,IMPLED,Herramientas Manuales,8mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX04,IMPLED,Herramientas Manuales,9mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX05,IMPLED,Herramientas Manuales,10mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX06,IMPLED,Herramientas Manuales,11mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX07,IMPLED,Herramientas Manuales,12mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX08,IMPLED,Herramientas Manuales,13mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX09,IMPLED,Herramientas Manuales,14mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX10,IMPLED,Herramientas Manuales,15mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX11,IMPLED,Herramientas Manuales,16mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX12,IMPLED,Herramientas Manuales,17mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX13,IMPLED,Herramientas Manuales,18mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX14,IMPLED,Herramientas Manuales,19mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX15,IMPLED,Herramientas Manuales,20mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX16,IMPLED,Herramientas Manuales,21mm,,,,,1,
+Variable (medida),llave-mixta-cromada,Llave mixta cromada,20LLAVMIX17,IMPLED,Herramientas Manuales,22mm,,,,,1,
+Variable (cabecera),llave-mixta-con-ratchet,Llave mixta con ratchet,,IMPLED,Herramientas Manuales,,,,Llave mixta con mecanismo ratchet para apretar sin soltar la pieza. Cabezal reversible y mango ergonómico. Disponible en medidas métricas para montaje y mantenimiento.,img_catalogo/webp_1796825147_llave_mixta_ratchet.webp,1,
+Variable (medida),llave-mixta-con-ratchet,Llave mixta con ratchet,20LLAVMIXRAT01,IMPLED,Herramientas Manuales,8mm,,,,,1,
+Variable (medida),llave-mixta-con-ratchet,Llave mixta con ratchet,20LLAVMIXRAT02,IMPLED,Herramientas Manuales,10mm,,,,,1,
+Variable (medida),llave-mixta-con-ratchet,Llave mixta con ratchet,20LLAVMIXRAT03,IMPLED,Herramientas Manuales,11mm,,,,,1,
+Variable (medida),llave-mixta-con-ratchet,Llave mixta con ratchet,20LLAVMIXRAT04,IMPLED,Herramientas Manuales,12mm,,,,,1,
+Variable (medida),llave-mixta-con-ratchet,Llave mixta con ratchet,20LLAVMIXRAT05,IMPLED,Herramientas Manuales,13mm,,,,,1,
+Variable (medida),llave-mixta-con-ratchet,Llave mixta con ratchet,20LLAVMIXRAT06,IMPLED,Herramientas Manuales,14mm,,,,,1,
+Variable (medida),llave-mixta-con-ratchet,Llave mixta con ratchet,20LLAVMIXRAT07,IMPLED,Herramientas Manuales,15mm,,,,,1,
+Variable (medida),llave-mixta-con-ratchet,Llave mixta con ratchet,20LLAVMIXRAT08,IMPLED,Herramientas Manuales,16mm,,,,,1,
+Variable (medida),llave-mixta-con-ratchet,Llave mixta con ratchet,20LLAVMIXRAT09,IMPLED,Herramientas Manuales,17mm,,,,,1,
+Variable (medida),llave-mixta-con-ratchet,Llave mixta con ratchet,20LLAVMIXRAT10,IMPLED,Herramientas Manuales,18mm,,,,,1,
+Variable (medida),llave-mixta-con-ratchet,Llave mixta con ratchet,20LLAVMIXRAT11,IMPLED,Herramientas Manuales,19mm,,,,,1,
+Variable (cabecera),flexometro-cinta-metrica-bf,Flexómetro / Cinta métrica BF,,IMPLED,Herramientas de Medición,,,,"Cinta acero alta resistencia medición precisa. Carcasa ergonómica antideslizante, freno automático. Modelos 5m y 7.5m.",img_catalogo/webp_1796825147_20flex07.webp,1,
+Variable (medida),flexometro-cinta-metrica-bf,Flexómetro / Cinta métrica BF,20FLEX07,IMPLED,Herramientas de Medición,5m×19mm,,,,,1,
+Variable (medida),flexometro-cinta-metrica-bf,Flexómetro / Cinta métrica BF,20FLEX08,IMPLED,Herramientas de Medición,5m×25mm,,,,,1,
+Variable (medida),flexometro-cinta-metrica-bf,Flexómetro / Cinta métrica BF,20FLEX09,IMPLED,Herramientas de Medición,7.5m×25mm,,,,,1,
+Variable (cabecera),flexometro-cinta-metrica-km,Flexómetro / Cinta métrica KM,,IMPLED,Herramientas de Medición,,,,"Flexómetro línea KM con cinta de acero enrollable. Carcasa resistente, freno de bloqueo y gancho estable para medición en construcción. Modelos de 3 m a 10 m con distintas anchuras de cinta.",img_catalogo/webp_1796825149_20flex10.webp,1,
+Variable (medida),flexometro-cinta-metrica-km,Flexómetro / Cinta métrica KM,20FLEX10,IMPLED,Herramientas de Medición,3m×16mm,,,,,1,
+Variable (medida),flexometro-cinta-metrica-km,Flexómetro / Cinta métrica KM,20FLEX11,IMPLED,Herramientas de Medición,5m×19mm,,,,,1,
+Variable (medida),flexometro-cinta-metrica-km,Flexómetro / Cinta métrica KM,20FLEX12,IMPLED,Herramientas de Medición,5m×25mm,,,,,1,
+Variable (medida),flexometro-cinta-metrica-km,Flexómetro / Cinta métrica KM,20FLEX13,IMPLED,Herramientas de Medición,10m×25mm,,,,,1,
+Variable (cabecera),espatula-profesional,Espátula profesional,,IMPLED,Herramientas Drywall,,,,"Espátula profesional, hoja acero flexible. Mango ergonómico, aplicación masilla drywall. Medidas desde 1"" hasta 5"".",img_catalogo/20ESPATPRO01.png,1,
+Variable (medida),espatula-profesional,Espátula profesional,20ESPATPRO01,IMPLED,Herramientas Drywall,"1""",,,,,1,
+Variable (medida),espatula-profesional,Espátula profesional,20ESPATPRO02,IMPLED,Herramientas Drywall,"1.5""",,,,,1,
+Variable (medida),espatula-profesional,Espátula profesional,20ESPATPRO03,IMPLED,Herramientas Drywall,"2""",,,,,1,
+Variable (medida),espatula-profesional,Espátula profesional,20ESPATPRO04,IMPLED,Herramientas Drywall,"2.5""",,,,,1,
+Variable (medida),espatula-profesional,Espátula profesional,20ESPATPRO05,IMPLED,Herramientas Drywall,"3""",,,,,1,
+Variable (medida),espatula-profesional,Espátula profesional,20ESPATPRO06,IMPLED,Herramientas Drywall,"4""",,,,,1,
+Variable (medida),espatula-profesional,Espátula profesional,20ESPATPRO07,IMPLED,Herramientas Drywall,"5""",,,,,1,
+Variable (cabecera),cizalla-alta-calidad,Cizalla de alta calidad,,IMPLED,Herramientas Manuales,,,,Cuchillas acero forjado alta resistencia. Mangos largos tubulares ergonómicos antideslizantes. Corte cadenas y barras metálicas.,img_catalogo/webp_1796825150_20cizal01.webp,1,
+Variable (medida),cizalla-alta-calidad,Cizalla de alta calidad,20CIZAL01,IMPLED,Herramientas Manuales,"18""",,,,,1,
+Variable (medida),cizalla-alta-calidad,Cizalla de alta calidad,20CIZAL02,IMPLED,Herramientas Manuales,"30""",,,,,1,
+Variable (cabecera),llave-francesa,Llave francesa,,IMPLED,Herramientas Manuales,,,,"Acero forjado cromado alta resistencia. Ajuste tuercas y pernos. Tamaños 8"", 10"" y 12"".",img_catalogo/webp_1796825150_20llavfran04.webp,1,
+Variable (medida),llave-francesa,Llave francesa,20LLAVFRAN04,IMPLED,Herramientas Manuales,"8""",,,,,1,
+Variable (medida),llave-francesa,Llave francesa,20LLAVFRAN05,IMPLED,Herramientas Manuales,"10""",,,,,1,
+Variable (medida),llave-francesa,Llave francesa,20LLAVFRAN06,IMPLED,Herramientas Manuales,"12""",,,,,1,
+Variable (cabecera),llave-francesa-mango-caucho,Llave francesa mango caucho,,IMPLED,Herramientas Manuales,,,,"Acero forjado alta resistencia. Ajuste tuercas. Mango ergonómico revestido caucho antideslizante. Tamaños 8"", 10"" y 12"".",img_catalogo/webp_1796825151_20llavfran01.webp,1,
+Variable (medida),llave-francesa-mango-caucho,Llave francesa mango caucho,20LLAVFRAN01,IMPLED,Herramientas Manuales,"8""",,,,,1,
+Variable (medida),llave-francesa-mango-caucho,Llave francesa mango caucho,20LLAVFRAN02,IMPLED,Herramientas Manuales,"10""",,,,,1,
+Variable (medida),llave-francesa-mango-caucho,Llave francesa mango caucho,20LLAVFRAN03,IMPLED,Herramientas Manuales,"12""",,,,,1,
+Variable (cabecera),llave-para-tubos,Llave para tubos,,IMPLED,Herramientas Manuales,,,,Llave para tubos. Acero alta resistencia. Mango ergonómico antideslizante. Instalación tuberías. Tamaños 10 y 12 pulgadas.,img_catalogo/webp_1796825151_20llatub01.webp,1,
+Variable (medida),llave-para-tubos,Llave para tubos,20LLATUB01,IMPLED,Herramientas Manuales,"10""",,,,,1,
+Variable (medida),llave-para-tubos,Llave para tubos,20LLATUB02,IMPLED,Herramientas Manuales,"12""",,,,,1,
+Variable (cabecera),nivel-de-burbuja,Nivel de burbuja,,IMPLED,Herramientas de Medición,,,,Nivel de burbuja 30 cm con cuerpo rígido. Vials de lectura clara para comprobar horizontal y vertical en obra.,img_catalogo/20NIV03.png,1,
+Variable (medida),nivel-de-burbuja,Nivel de burbuja,20NIV03,IMPLED,Herramientas de Medición,30 cm,,,,,1,
+Variable (medida),nivel-de-burbuja,Nivel de burbuja,20NIV04,IMPLED,Herramientas de Medición,40 cm,,,,,1,
+Variable (medida),nivel-de-burbuja,Nivel de burbuja,20NIV05,IMPLED,Herramientas de Medición,50 cm,,,,,1,
+Variable (medida),nivel-de-burbuja,Nivel de burbuja,20NIV06,IMPLED,Herramientas de Medición,60 cm,,,,,1,
+Variable (medida),nivel-de-burbuja,Nivel de burbuja,20NIV07,IMPLED,Herramientas de Medición,80 cm,,,,,1,
+Variable (cabecera),martillo-combo-metal-serie-a,Martillo combo de metal (serie fibra),,IMPLED,Herramientas Manuales,,,,"Martillo combo metal. Pesos 1000g 2000g. Cabeza forjada, mango fibra antideslizante. Impacto pesado, instalación adoquines.",img_catalogo/webp_1796825153_20martcom01.webp,1,
+Variable (medida),martillo-combo-metal-serie-a,Martillo combo de metal (serie fibra),20MARTCOM01,IMPLED,Herramientas Manuales,1000 g,,,,,1,
+Variable (medida),martillo-combo-metal-serie-a,Martillo combo de metal (serie fibra),20MARTCOM02,IMPLED,Herramientas Manuales,2000 g,,,,,1,
+Variable (medida),martillo-combo-metal-serie-a,Martillo combo de metal (serie fibra),20MARTCOM03,IMPLED,Herramientas Manuales,Mango largo 5 kg,,,,,1,
+Variable (cabecera),martillo-combo-metal-serie-b,Martillo combo de metal (serie industrial),,IMPLED,Herramientas Manuales,,,,"Martillo combo metal. Pesos 1Kg 2Kg. Cabeza acero forjado, mango fibra antideslizante. Demolición concreto, trabajo impacto pesado.",img_catalogo/webp_1796825153_20martcom04.webp,1,
+Variable (medida),martillo-combo-metal-serie-b,Martillo combo de metal (serie industrial),20MARTCOM04,IMPLED,Herramientas Manuales,1 kg,,,,,1,
+Variable (medida),martillo-combo-metal-serie-b,Martillo combo de metal (serie industrial),20MARTCOM05,IMPLED,Herramientas Manuales,2 kg,,,,,1,
+Variable (medida),martillo-combo-metal-serie-b,Martillo combo de metal (serie industrial),20MARTCOM06,IMPLED,Herramientas Manuales,Mango largo 5 kg,,,,,1,
+Variable (cabecera),martillo-de-goma,Martillo de goma,,IMPLED,Herramientas Manuales,,,,Cabeza goma negra alta resistencia. Mango ergonómico antideslizante. Instalación adoquines o cerámica.,img_catalogo/20MARTGOM03.png,1,
+Variable (medida),martillo-de-goma,Martillo de goma,20MARTGOM03,IMPLED,Herramientas Manuales,12 oz,,,,,1,
+Variable (medida),martillo-de-goma,Martillo de goma,20MARTGOM04,IMPLED,Herramientas Manuales,24 oz,,,,,1,
+Variable (cabecera),martillo-goma-silicona,Martillo de goma silicona,,IMPLED,Herramientas Manuales,,,,"Martillo goma silicona. Instalación cerámicas. Pesos 310g 410g. impacto suave. Protege superficies, diseño translúcido. 310g",img_catalogo/webp_1796825154_20martgom01.webp,1,
+Variable (medida),martillo-goma-silicona,Martillo de goma silicona,20MARTGOM01,IMPLED,Herramientas Manuales,310 g,,,,,1,
+Variable (medida),martillo-goma-silicona,Martillo de goma silicona,20MARTGOM02,IMPLED,Herramientas Manuales,410 g,,,,,1,
+Variable (cabecera),lija-agua-pliego,Lija de agua en pliego,,IMPLED,Abrasivos,,,,Pliego 230mm x 280mm.,img_catalogo/webp_1780585046_lija_de_agua_en.webp,1,
+Variable (medida),lija-agua-pliego,Lija de agua en pliego,20LIJ09,IMPLED,Abrasivos,#80,,,,,1,
+Variable (medida),lija-agua-pliego,Lija de agua en pliego,20LIJ10,IMPLED,Abrasivos,#100,,,,,1,
+Variable (medida),lija-agua-pliego,Lija de agua en pliego,20LIJ11,IMPLED,Abrasivos,#120,,,,,1,
+Variable (medida),lija-agua-pliego,Lija de agua en pliego,20LIJ12,IMPLED,Abrasivos,#150,,,,,1,
+Variable (medida),lija-agua-pliego,Lija de agua en pliego,20LIJ16,IMPLED,Abrasivos,#180,,,,,1,
+Variable (cabecera),lija-normal-rollo,Lija normal en rollo,,IMPLED,Abrasivos,,,,"Rollo 29cm x 50 mt. Granos disponibles: #80, #100, #120, #150.",img_catalogo/20LIJROLL01.webp,1,
+Variable (medida),lija-normal-rollo,Lija normal en rollo,20LIJROLL01,IMPLED,Abrasivos,#80,,,,,1,
+Variable (medida),lija-normal-rollo,Lija normal en rollo,20LIJROLL02,IMPLED,Abrasivos,#100,,,,,1,
+Variable (medida),lija-normal-rollo,Lija normal en rollo,20LIJROLL03,IMPLED,Abrasivos,#120,,,,,1,
+Variable (medida),lija-normal-rollo,Lija normal en rollo,20LIJROLL04,IMPLED,Abrasivos,#150,,,,,1,
+Variable (cabecera),lija-redonda-9-sin-huecos,"Lija redonda 9"" sin huecos",,IMPLED,Abrasivos,,,,"Lija redonda 9"" sin perforaciones, para lijadoras eléctricas. Granos #80, #100 y #150.",img_catalogo/webp_1780525192_lija_redonda_9_.webp,1,
+Variable (medida),lija-redonda-9-sin-huecos,"Lija redonda 9"" sin huecos",20LIJ13,IMPLED,Abrasivos,#80,,,,,1,
+Variable (medida),lija-redonda-9-sin-huecos,"Lija redonda 9"" sin huecos",20LIJ14,IMPLED,Abrasivos,#100,,,,,1,
+Variable (medida),lija-redonda-9-sin-huecos,"Lija redonda 9"" sin huecos",20LIJ15,IMPLED,Abrasivos,#150,,,,,1,
+Variable (cabecera),lija-redonda-9-6-huecos,"Lija redonda 9"" 6 huecos",,IMPLED,Abrasivos,,,,"Lija redonda 9"" con 6 perforaciones, ideal para lijadoras eléctricas. Granos #100, #120 y #150.",img_catalogo/webp_1774464780_lija_redonda_7_.webp,1,
+Variable (medida),lija-redonda-9-6-huecos,"Lija redonda 9"" 6 huecos",20LIJ20,IMPLED,Abrasivos,#100,,,,,1,
+Variable (medida),lija-redonda-9-6-huecos,"Lija redonda 9"" 6 huecos",20LIJ21,IMPLED,Abrasivos,#120,,,,,1,
+Variable (medida),lija-redonda-9-6-huecos,"Lija redonda 9"" 6 huecos",20LIJ22,IMPLED,Abrasivos,#150,,,,,1,
+Variable (cabecera),lija-redonda-7-8-huecos,"Lija redonda 7"" 8 huecos",,IMPLED,Abrasivos,,,,"Lija redonda 7"" con 8 perforaciones. Granos #100, #120 y #150.",img_catalogo/webp_1774464903_lija_redonda_9_.webp,1,
+Variable (medida),lija-redonda-7-8-huecos,"Lija redonda 7"" 8 huecos",20LIJ23,IMPLED,Abrasivos,#100,,,,,1,
+Variable (medida),lija-redonda-7-8-huecos,"Lija redonda 7"" 8 huecos",20LIJ24,IMPLED,Abrasivos,#120,,,,,1,
+Variable (medida),lija-redonda-7-8-huecos,"Lija redonda 7"" 8 huecos",20LIJ25,IMPLED,Abrasivos,#150,,,,,1,
+Variable (cabecera),lija-redonda-9-8-huecos,"Lija redonda 9"" 8 huecos",,IMPLED,Abrasivos,,,,"Lija redonda 9"" con 8 perforaciones. Granos #100, #120 y #150.",img_catalogo/webp_1774464963_lija_redonda_9_.webp,1,
+Variable (medida),lija-redonda-9-8-huecos,"Lija redonda 9"" 8 huecos",20LIJ17,IMPLED,Abrasivos,#100,,,,,1,
+Variable (medida),lija-redonda-9-8-huecos,"Lija redonda 9"" 8 huecos",20LIJ18,IMPLED,Abrasivos,#120,,,,,1,
+Variable (medida),lija-redonda-9-8-huecos,"Lija redonda 9"" 8 huecos",20LIJ19,IMPLED,Abrasivos,#150,,,,,1,
+Variable (cabecera),guantes-dg-anti-corte,Guantes DG anti-corte,,IMPLED,Seguridad Industrial,,,,Palma y dedos lisos con soporte textil. Talla L,img_catalogo/webp_1780586450_guantes_dg_anti.webp,1,
+Variable (medida),guantes-dg-anti-corte,Guantes DG anti-corte,20GUAN01,IMPLED,Seguridad Industrial,Talla L,,,,,1,
+Variable (medida),guantes-dg-anti-corte,Guantes DG anti-corte,20GUAN02,IMPLED,Seguridad Industrial,Talla XL,,,,,1,
+Variable (cabecera),cepillo-copa-alambre,Cepillo copa de alambre trenzado,,IMPLED,Accesorios,,,,"Alambre trenzado alta resistencia, limpieza metales. Roscado M14 x 2. Esmeril angular.",img_catalogo/webp_1796825154_20ceplcopa01.webp,1,
+Variable (medida),cepillo-copa-alambre,Cepillo copa de alambre trenzado,20CEPLCOPA01,IMPLED,Accesorios,M14×2,,,,,1,
+Variable (medida),cepillo-copa-alambre,Cepillo copa de alambre trenzado,20CEPLCOPA02,IMPLED,Accesorios,Estándar,,,,,1,
+Variable (cabecera),boquilla-pulverizadora,Boquilla para pulverizadora,,IMPLED,Accesorios,,,,Boquilla repuesto 515 para pulverizadora airless. Ajusta el fan de pintura según especificación del equipo.,img_catalogo/webp_1796825154_20rep0308071530.webp,1,
+Variable (medida),boquilla-pulverizadora,Boquilla para pulverizadora,20REP0308071530,IMPLED,Accesorios,515,,,,,1,
+Variable (medida),boquilla-pulverizadora,Boquilla para pulverizadora,20REP0308071442,IMPLED,Accesorios,517,,,,,1,
+Variable (medida),boquilla-pulverizadora,Boquilla para pulverizadora,20REP0308071443,IMPLED,Accesorios,519,,,,,1,
+Variable (cabecera),cinta-malla-junta-exterior-provind,Cinta malla junta exterior Provind,,IMPLED,Cintas,,,,"Cinta para juntas de placas cementicias y exteriores, reforzada para evitar fisuras, complemento perfecto para utilizar con masilla basecoat.",img_catalogo/webp_1780583531_cinta_malla_jun.webp,1,
+Variable (medida),cinta-malla-junta-exterior-provind,Cinta malla junta exterior Provind,20CMJ01,IMPLED,Cintas,100 mm × 45 m,,,,,1,
+Variable (medida),cinta-malla-junta-exterior-provind,Cinta malla junta exterior Provind,20CMJ02,IMPLED,Cintas,250 mm × 45 m,,,,,1,
+Variable (cabecera),cinta-transparente-45mic,Cinta transparente 45 mic,,IMPLED,Cintas,,,,"100% clear. Excelente adherencia, alta resistencia.",img_catalogo/webp_1780584531_cinta_transpare.webp,1,
+Variable (medida),cinta-transparente-45mic,Cinta transparente 45 mic,20CET01,IMPLED,Cintas,80 yardas,,,,,1,
+Variable (medida),cinta-transparente-45mic,Cinta transparente 45 mic,20CET03,IMPLED,Cintas,100 yardas,,,,,1,
+Simple,,Alzador de placas de yeso,20ALB01,IMPLED,Herramientas Drywall,,,Presentación Única: 23.99,Precisión en altura/inclinación. Capacidad 68Kg. Brazos hasta 2.90m. Elevación 1.40m a 3.35m. Inclinación 60°,img_catalogo/webp_1780526147_alzador_de_plac.webp,1,
+Simple,,"Alicate universal 8""",20ALI01,IMPLED,Herramientas Manuales,,,Presentación Única: ,"Acero forjado alta resistencia. Corte y sujeción cables. Mango ergonómico aislante antideslizante. Tamaño 8"". Uso eléctrico general.",img_catalogo/webp_1796825155_20ali01.webp,1,
+Simple,,Alicate punta larga,20ALI02,IMPLED,Herramientas Manuales,,,Presentación Única: ,"Acero forjado alta resistencia. Sujeción cables estrechos. Mango ergonómico aislante antideslizante. Tamaño 8"". uso eléctrico precisión.",img_catalogo/webp_1796825156_20ali02.webp,1,
+Simple,,"Alicate corte diagonal 8""",20ALI03,IMPLED,Herramientas Manuales,,,Presentación Única: ,"Acero forjado alta resistencia. Corte diagonal cables. Mango ergonómico aislante antideslizante. Tamaño 8"". uso eléctrico general.",img_catalogo/webp_1796825157_20ali03.webp,1,
+Simple,,Alicate punta larga eléctrico,20ALIELEC01,IMPLED,Herramientas Manuales,,,Presentación Única: ,Acero forjado alta resistencia. Sujeción cables estrechos. Mango ergonómico aislante antideslizante. Pelacables (trabajo eléctrico).,img_catalogo/20ALIELEC01.png,1,
+Simple,,"Alicate corte diagonal eléctrico 9"" / 255 mm",20ALIELEC02,IMPLED,Herramientas Manuales,,,Presentación Única: ,Acero forjado alta resistencia. Corte diagonal cables. Mango ergonómico aislante antideslizante. Tamaño 9 pulgadas / 255mm. Pelacables (trabajo eléctrico).,img_catalogo/webp_1796825158_20alielec02.webp,1,
+Simple,,"Alicate universal eléctrico 9"" / 255 mm",20ALIELEC03,IMPLED,Herramientas Manuales,,,Presentación Única: ,Acero forjado alta resistencia. Mango ergonómico aislante antideslizante. Tamaño 9 pulgadas / 255mm. Pelacables (trabajo eléctrico).,img_catalogo/20ALIELEC03.png,1,
+Simple,,Aplicador de cinta Drywall,20APCIN01,IMPLED,Herramientas Drywall,,,Presentación Única: ,Instala cinta junto a masilla. Reduce tiempos. Diseño ergonómico con correas. Accesorio para esquinas. No usa electricidad.,img_catalogo/20APCIN01.webp,1,
+Simple,,Proyectador de mortero neumático PIS-001,20AREAUT01,IMPLED,Línea de Concreto,,,Presentación Única: ,Tolva acero inoxidable. Proyección mortero. Operación neumática. 4 Boquillas rociadoras. Mango largo ergonómico. Válvula control.,img_catalogo/webp_1796825159_20areaut01.webp,1,
+Simple,,Repuesto batería láser 3D,20BATLASER,IMPLED,Herramientas de Medición,,,Presentación Única: 23.99,Batería de repuesto para nivelador láser 3D.,img_catalogo/webp_1780587360_repuesto_bater_.webp,1,
+Simple,,Aplicador de cinta,20BIGYP,IMPLED,Herramientas Drywall,,,Presentación Única: 23.99,Instala cinta junto a masilla. Reduce tiempos. Diseño ergonómico con correas. Accesorio para esquinas. No usa electricidad.,img_catalogo/webp_1780587129_aplicador_de_ci.webp,1,
+Simple,,Biselador de aluminio,20BIGYP01,IMPLED,Herramientas Drywall,,,Presentación Única: 23.99,Biselador en 45° y 90°. Cortes planos y biselados limpios. Incluye cuchillas recambio acero inox. Alta duración.,img_catalogo/webp_1780526129_biselador_de_al.webp,1,
+Simple,,Bomba de fumigar,20BOMBFUM01,IMPLED,Herramientas Manuales,,,Presentación Única: ,"Estanque plástico alta resistencia, fumigación agrícola. Bombeo manual ergonómico. Aplicación líquidos uniforme. Capacidad para 16 litros.",img_catalogo/webp_1796825160_20bombfum01.webp,1,
+Simple,,Carro porta placas 200kg,20CARPLA02,IMPLED,Herramientas Drywall,,,Presentación Única: 23.99,"Acero de primera. Cubierta en ángulo, bordes biselados. Ruedas alta resistencia 5"" giro 360° con pedales de freno.",img_catalogo/webp_1780526202_carro_porta_pla.webp,1,
+Simple,,Carretilla reforzada metálica rueda lisa neumática,20CARR01,IMPLED,Herramientas Manuales,,,Presentación Única: ,"Bandeja metálica alta resistencia, transporte Rueda neumática lisa. Capacidad 85 litros.",img_catalogo/webp_1796825161_20carr01.webp,1,
+Simple,,Carretilla reforzada metálica rueda tractor neumática,20CARR02,IMPLED,Herramientas Manuales,,,Presentación Única: ,Transporte materiales. Rueda neumática tractor. Capacidad 85 litros.,img_catalogo/20CARR02.png,1,
+Simple,,Carro porta herramientas,20CART,IMPLED,Herramientas,,,Presentación Única: 23.99,"Práctico, ruedas giratorias, aza extensible, plegable, material resistente. Amplio espacio. Incluye tapa.",img_catalogo/webp_1780526165_carro_porta_her.webp,1,
+Simple,,Cinta barrera de vapor Provind 1.5M x 50M,20CB01,IMPLED,Cintas,,,Presentación Única: 23.99,Cinta de barrera de vapor Provind.,img_catalogo/webp_1780583251_cinta_barrera_d.webp,1,
+Simple,,Cinta barrera de vapor Provind 50MM X 30M,20CB02,IMPLED,Cintas,,,Presentación Única: 23.99,Cinta de barrera de vapor Provind.,img_catalogo/webp_1780583147_cinta_barrera_d.webp,1,
+Simple,,Cinta embalaje transparente Impled 48 mm x 80 yd x 40 mic,20CET02,IMPLED,Cintas,,,Presentación Única: ,"Ancho 48mm, largo 80 yardas. 100% clear. Empaque 6 unidades / Caja 36.",img_catalogo/20CET02.webp,1,
+Simple,,Cinta Flex corner Provind 50mm x 30mt,20CFMET,IMPLED,Cintas,,,Presentación Única: 23.99,"Cinta con láminas de acero galvanizado especialmente para esquinas en drywall se usa en ángulos internos y externos, protege contra los golpes.",img_catalogo/webp_1780583826_cinta_flex_corn.webp,1,
+Simple,,Cinta filamento Monodireccionado 25mm,20CFV03,IMPLED,Cintas,,,"25mm: 7.56
+48mm: ","Fibra de vidrio, autoadhesiva, reforzada. Alta resistencia. Formato: 25mmx50mx125mic.",img_catalogo/webp_1780583999_cinta_filamento.webp,1,
+Simple,,Cinta filamento monodireccionado 48 mm,20CFV04,IMPLED,Cintas,,,Presentación Única: ,"Fibra de vidrio, autoadhesiva Alta resistencia. Formato: 48mmx50mx125mic.",img_catalogo/webp_1796825161_20cfv04.webp,1,
+Simple,,Cuchillo gypsum curvo,20CG03,IMPLED,Herramientas Manuales,,,Presentación Única: 23.99,"Sierra 6""/150mm. Hoja acero 65 Mn térmica. Mango ABS resistente + TPR suave para agarre.",img_catalogo/webp_1780525917_cuchillo_gypsum.webp,1,
+Simple,,Fulminante verde 0.22,20CLAFUL022,IMPLED,Fijaciones,,,Presentación Única: ,tiro a tiro,img_catalogo/webp_1796825163_20claful022.webp,1,
+Simple,,Fulminante amarillo 0.22,20CLAFUL022AM,IMPLED,Fijaciones,,,Presentación Única: 23.99,tiro a tiro,img_catalogo/webp_1780586007_fulminante_amar.webp,1,
+Simple,,Fulminante café 0.22,20CLAFUL022CAFE,IMPLED,Fijaciones,,,Presentación Única: 23.99,tiro a tiro,img_catalogo/webp_1780585984_fulminante_caf_.webp,1,
+Simple,,Clavo fulminante verde 0.27 tirilla,20CLAFUL027,IMPLED,Fijaciones,,,Presentación Única: 23.99,0.27 en tirilla,img_catalogo/webp_1780586146_fulminante_verd.webp,1,
+Simple,,Clavo fulminante amarillo 0.27 tirilla,20CLAFUL027AM,IMPLED,Fijaciones,,,Presentación Única: 23.99,0.27 en tirilla,img_catalogo/webp_1780586254_clavo_fulminant.webp,1,
+Simple,,"Clavo AG 13MM 1/2""",20CLAG13,IMPLED,Fijaciones,,,Presentación Única: 23.99,"13MM 1/2""",img_catalogo/webp_1780585864_clavo_ag_13mm_1.webp,1,
+Simple,,Clavo AG 17 MM - 5/8,20CLAG17,IMPLED,Fijaciones,,,Presentación Única: 23.99,17 MM - 5/8,img_catalogo/webp_1780585876_clavo_ag_17_mm_.webp,1,
+Simple,,Silicón Tekbond Clavo líquido,20CLAVLIQ01,TEKBOND,Consumibles,,,Presentación Única: ,Fórmula acrílica base agua. Sellado carpintería y zócalos. Alta adherencia en superficies porosas. Cartucho 280ml / 415g.,img_catalogo/webp_1796825164_20clavliq01.webp,1,
+Simple,,Cinta malla Provind 50mm x 90m,20CMF,IMPLED,Cintas,,,Presentación Única: 23.99,"Cinta de malla de fibra de vidrio para sellar juntas en placas de yeso, reduce el consumo de masilla.",img_catalogo/webp_1780583682_cinta_malla_pro.webp,1,
+Simple,,Cinta malla celeste Knauf 1x50mts,20CMF02,IMPLED,Cintas,,,Presentación Única: 23.99,Lámina de fibra de vidrio tipo malla reforzada para el Sistema de fachadas AQUAPANEL,img_catalogo/webp_1780583279_cinta_malla_cel.webp,1,
+Simple,,Cinta velo fibra de vidrio Provind 50mm x 75m,20CMF06,IMPLED,Cintas,,,Presentación Única: 23.99,"Cinta tipo velo de fibra de vidrio para el tratamiento de juntas de placas de yeso, evita burbujas y protuberancias.",img_catalogo/webp_1780583595_cinta_velo_fibr.webp,1,
+Simple,,Cinta malla refuerzo Provind 1m x 50m,20CMP01,IMPLED,Cintas,,,Presentación Única: 23.99,Lámina de fibra de vidrio tipo malla reforzada para muros exteriores y fachadas con sistemas EIFS o DEFS.,img_catalogo/webp_1780583307_cinta_malla_ref.webp,1,
+Simple,,"Clavo negro Don Quichotte 2X20 MM 3/4""",20CN,IMPLED,Fijaciones,,,Presentación Única: 23.99,"2X20 MM 3/4""",img_catalogo/webp_1780585964_clavo_negro_don.webp,1,
+Simple,,"Clavo negro Don Quichotte 16X2.0MM 5/8""",20CN01,IMPLED,Fijaciones,,,"20CN - 2X20 MM  3/4”: 
+20CN01 - 16X2.0MM 5/8"": ","16X2.0MM 5/8""",img_catalogo/webp_1780585938_clavo_negro_don.webp,1,
+Simple,,Cinta barrera resistente al agua,20CP72,IMPLED,Cintas,,,Presentación Única: 23.99,1.5x50mt Tyvek,img_catalogo/webp_1780583124_cinta_barrera_r.webp,1,
+Simple,,Cinta de papel Knauf 50mm x 23 mt,20CP73,IMPLED,Cintas,,,"20CP73 - 50mm x 23 mt: 4.56
+20CP75 - 50mm x 75 mt: 5.56",Cinta de papel con centro premarcado y microperforaciones,img_catalogo/webp_1780583907_cinta_de_papel_.webp,1,
+Simple,,Cinta de papel Provind 50mm x 75m,20CPRO75,IMPLED,Cintas,,,Presentación Única: 23.99,"Cinta de papel para el tratamiento de juntas en placas de yeso, micro-perforada para evitar burbujas de aire, viene pre marcada.",img_catalogo/webp_1780583768_cinta_de_papel_.webp,1,
+Simple,,Destornillador estrella/plano,20DEST01,IMPLED,Herramientas Manuales,,,Presentación Única: ,Acero cromo vanadio alta resistencia. Varilla reversible estrella y plano. Mango ergonómico antideslizante.,img_catalogo/20DEST01.png,1,
+Simple,,Destornillador plano punta negra 6 x 10,20DEST02,IMPLED,Herramientas Manuales,,,Presentación Única: ,6X10 Acero cromo vanadio punta negra. Mango ergonómico antideslizante. Ajuste tornillos planos y estrella.,img_catalogo/webp_1796825164_20dest02.webp,1,
+Simple,,Destornillador estrella punta negra 6 x 12,20DEST03,IMPLED,Herramientas Manuales,,,Presentación Única: ,6¨X12,img_catalogo/20DEST03.png,1,
+Simple,,Disco de corte diamante segmentado,20DISCORTDIA01,IMPLED,Abrasivos,,,Presentación Única: ,"Diámetro 4"" / 115mm.",img_catalogo/webp_1796825165_20discortdia01.webp,1,
+Simple,,"Disco de corte diamante segmentado 7"" 180 mm",20DISCORTDIA02,IMPLED,Abrasivos,,,Presentación Única: ,"Segmento diamantado alta resistencia. Corte en seco. Diámetro 7"" / 180mm.",img_catalogo/webp_1796825166_20discortdia02.webp,1,
+Simple,,Disco corte diamante,20DISCORTDIA03,IMPLED,Abrasivos,,,Presentación Única: ,"Borde diamantado alta resistencia, corte en seco. Diámetro 4 1/2"" 115mm.",img_catalogo/webp_1796825167_20discortdia03.webp,1,
+Simple,,Disco corte diamante,20DISCORTDIA04,IMPLED,Abrasivos,,,Presentación Única: ,"Segmento diamantado alta resistencia. Corte en seco. Diámetro 7"" / 180mm.",img_catalogo/webp_1796825169_20discortdia04.webp,1,
+Simple,,Disco copa diamante,20DISCORTDIA05,IMPLED,Abrasivos,,,Presentación Única: ,"Segmentos diamantados alta resistencia. Desbaste en concreto. Diámetro 4 1/2"" 22.23/20mm.",img_catalogo/webp_1796825170_20discortdia05.webp,1,
+Simple,,Disco de corte 355mm,20DISCORTE01,IMPLED,Consumibles,,,Presentación Única: 23.99,"Agujero 25.4mm, 80 dientes",img_catalogo/webp_1780586533_disco_de_corte_.webp,1,
+Simple,,Disco de corte 80 dientes,20DISCORTE02,IMPLED,Abrasivos,,,Presentación Única: ,"Acero alta resistencia, corte metal o madera preciso. 80 dientes. Diámetro 250 mm.",img_catalogo/webp_1796825172_20discorte02.webp,1,
+Simple,,Disco corte 4 1/2¨,20DISCORTE03,IMPLED,Abrasivos,,,Presentación Única: ,"Acero alta resistencia, corte preciso en Metal o madera. 40 dientes. Diámetro 115 mm.",img_catalogo/webp_1796825173_20discorte03.webp,1,
+Simple,,Disco corte 7¨,20DISCORTE04,IMPLED,Abrasivos,,,Presentación Única: ,"Acero alta resistencia, corte preciso en Metal o madera. 40 dientes. Diámetro 180 mm.",img_catalogo/webp_1796825175_20discorte04.webp,1,
+Simple,,DISCOS DE CORTE LUCKUT 1.2 mm.,20DISCORTPIE01,LUCKUT,Abrasivos,,,1.2 mm.: ,Disco de corte LUCKUT 1.2 mm de espesor. Corte fino y rápido en metal con amoladora angular.,img_catalogo/webp_1796825176_20discortpie01.webp,1,
+Simple,,DISCOS DE CORTE LUCKUT 1.2 mm.,20DISCORTPIE02,LUCKUT,Abrasivos,,,1.2 mm.: ,Disco de corte LUCKUT 1.2 mm. Ideal para cortes precisos en chapa y perfiles livianos.,img_catalogo/webp_1796750923_discos_de_corte_luck.webp,1,
+Simple,,DISCOS DE CORTE LUCKUT 2.0 mm.,20DISCORTPIE03,LUCKUT,Abrasivos,,,2.0 mm.: ,Disco de corte LUCKUT 2.0 mm. Mayor espesor para cortes más exigentes en acero.,img_catalogo/webp_1796750887_discos_de_corte_luck.webp,1,
+Simple,,"Disco de corte Luckut 14"" x 3/32""x1"" 2 malla t41",20DISCORTPIE04,IMPLED,Abrasivos,,,Presentación Única: ,"Segmento diamantado alta resistencia, corte en Diámetro 150mm. Eje 22.2mm.",img_catalogo/webp_1796825177_20discortpie04.webp,1,
+Simple,,"Disco de corte Luckut 14"" x 3/32""x1""",20DISCORTPIE05,LUCKUT,Abrasivos,,,Presentación Única: ,"Acero alta resistencia., corte metal o madera preciso. 40 dientes. Diámetro 180 mm.",img_catalogo/webp_1796825177_20discortpie05.webp,1,
+Simple,,Disco de corte abrasivo 180mm 230mm,20DISCORTPIE06,IMPLED,Abrasivos,,,180mm 230mm: ,"Grano abrasivo alta resistencia, corte metal inox. Diámetro 9"" x 1/4"" x 7/8"".",img_catalogo/webp_1796825178_20discortpie06.webp,1,
+Simple,,Disco de corte abrasivo,20DISCORTPIE07,IMPLED,Abrasivos,,,Presentación Única: ,Disco de corte abrasivo para amoladora angular. Corte de metal y acero; usar siempre con carenado y equipo de protección.,img_catalogo/webp_1796825179_20discortpie07.webp,1,
+Simple,,Disco Flap,20DISPULIJ01,IMPLED,Abrasivos,,,Presentación Única: ,"Lija flap alta resistencia. Desbaste y pulido metal. Diámetro 4 1/2"" 115 mm.",img_catalogo/webp_1796825181_20dispulij01.webp,1,
+Simple,,DISCOS DE DESBASTE LUCKUT 1.0/1.2/1.6/6.0 mm.,20DISPULPIE01,LUCKUT,Abrasivos,,,1.0/1.2/1.6/6.0 mm.: ,Disco de desbaste LUCKUT con espesores 1.0 / 1.2 / 1.6 / 6.0 mm. Retiro de material y preparación de soldaduras en amoladora.,img_catalogo/webp_1796825182_20dispulpie01.webp,1,
+Simple,,DISCOS DE DESBASTE LUCKUT 1.0/1.2/1.6/2/3/6.0 mm.,20DISPULPIE02,LUCKUT,Abrasivos,,,1.0/1.2/1.6/2/3/6.0 mm.: ,"Disco de desbaste LUCKUT, rango 1.0 a 6.0 mm. Desbaste versátil en acero y soldaduras.",img_catalogo/webp_1796825183_20dispulpie02.webp,1,
+Simple,,DISCOS DE DESBASTE LUCKUT 1.6/2/3/6.0 mm.,20DISPULPIE03,LUCKUT,Abrasivos,,,1.6/2/3/6.0 mm.: ,Disco de desbaste LUCKUT 1.6 / 2 / 3 / 6.0 mm. Para desbaste medio y acabado previo a pulido.,img_catalogo/webp_1796825183_20dispulpie03.webp,1,
+Simple,,DISCOS DE DESBASTE LUCKUT 2.0/2.2/2.5/3/6.0 mm.,20DISPULPIE04,LUCKUT,Abrasivos,,,2.0/2.2/2.5/3/6.0 mm.: ,Disco de desbaste LUCKUT 2.0 a 6.0 mm. Mayor remoción de material en reparaciones y taller.,img_catalogo/webp_1796825184_20dispulpie04.webp,1,
+Simple,,Empaste maestro interior Sika 20 kg,20EMPINTS04,IMPLED,Acabados,,,Presentación Única: 23.99,"Ofrece un acabado excelente, ideal para lograr superficies lisas y estéticas en paredes interiores. Posee alto poder de cubrimiento lo que facilita el trabajo sobre enlucidos gruesos o finos.",img_catalogo/webp_1780582980_empaste_maestro.webp,1,
+Simple,,Estilete metálico 19mm,20EST04,IMPLED,Herramientas Manuales,,,Presentación Única: 23.99,"Retráctil, antideslizante, seguro 3 posiciones. Dispositivo para cuerdas. Incluye 3 cuchillas SK5.",img_catalogo/webp_1780525854_estilete_met__l.webp,1,
+Simple,,Estilete para limpiar masilla,20EST07,IMPLED,Acabados,,,Presentación Única: ,"Estilete limpiador masilla. Longitud 255mm. Puntas metálicas, mango plástico ergonómico. Remoción precisa masilla en juntas.",img_catalogo/webp_1796825185_20est07.webp,1,
+Simple,,Estilete plástico 18mm,20ESTO1,IMPLED,Herramientas Manuales,,,Presentación Única: 23.99,"Plástico alta resistencia, cortador y seguro. Cuchilla acero SK5 18x100mm incluida. Largo 165mm.",img_catalogo/webp_1780586802_estilete_pl__st.webp,1,
+Simple,,Manga anti-corte protectora brazo,20FUNP01,IMPLED,Seguridad Industrial,,,Presentación Única: 23.99,Talla XL.,img_catalogo/webp_1780586351_manga_anti-cort.webp,1,
+Simple,,Gafas de seguridad plásticas,20GAFAS01,IMPLED,Seguridad Industrial,,,Presentación Única: ,Policarbonato transparente alta resistencia. Protección ocular. Correa elástica ajustable. Visión panorámica.,img_catalogo/webp_1796825186_20gafas01.webp,1,
+Simple,,Gafas de seguridad visión panorámica,20GAFAS02,IMPLED,Seguridad Industrial,,,Presentación Única: ,"Policarbonato transparente alta resistencia, protección ocular. Visión panorámica. Antiempañante ergonómico.",img_catalogo/webp_1796825187_20gafas02.webp,1,
+Simple,,Guantes polialgodón revestido nitrilo Talla XL,20GUAN03,IMPLED,Seguridad Industrial,,,Presentación Única: 23.99,Producto fabricado con tejido suave. Talla XL,img_catalogo/webp_1780586480_guantes_polialg.webp,1,
+Simple,,Juego de dados,20JGODADO01,IMPLED,Herramientas Manuales,,,Presentación Única: ,Acero cromo vanadio alta resistencia. Juego dados 12 piezas con matraca. Ajuste tuercas y pernos mecánicos.,img_catalogo/webp_1796825187_20jgodado01.webp,1,
+Simple,,Juego destornillador dado y Allen 31 pcs,20JGODADO02,IMPLED,Herramientas Manuales,,,Presentación Única: ,Acero cromo vanadio alta resistencia. Juego destornillador y dados 31 piezas. Mango ergonómico antideslizante puntas intercambiables.,img_catalogo/webp_1796825188_20jgodado02.webp,1,
+Simple,,Juego destornillador dado y Allen 24 pcs,20JGODADO03,IMPLED,Herramientas Manuales,,,Presentación Única: ,Acero cromo vanadio alta resistencia. Juego dados y accesorios 24 piezas. Estuche plástico moldeado transporte.,img_catalogo/20JGODADO03.png,1,
+Simple,,Nivelador láser 3D,20LAS04,IMPLED,Herramientas de Medición,,,Presentación Única: 23.99,"Nivel láser 12 lineas con trípode. Control táctil resistente a humedad y polvo. Autonivelante, sensor/alarma, giro 360°, opción outdoor.",img_catalogo/webp_1780587284_nivelador_l__se.webp,1,
+Simple,,Lijadora manual con mango,20LIJ06,IMPLED,Herramientas Manuales,,,Presentación Única: 23.99,"Formato 10.5x21cm. Almohadilla, mango adaptable para extensión, giro 360°, sujeción con vincha a presión.",img_catalogo/webp_1780525959_lijadora_con_ma.webp,1,
+Simple,,Lijadora manual,20LIJ08,IMPLED,Herramientas Manuales,,,Presentación Única: 23.99,"Formato 10.5x23cm. Mango ergonómico, sujeción a presión con vinchas metálicas. Plástico resistente.",img_catalogo/webp_1780586880_lijadora_manual.webp,1,
+Simple,,Llana dentada grande pp,20LLANA01,IMPLED,Herramientas Drywall,,,Presentación Única: ,Llana dentada grande. 500x120mm. Hoja acero. Mango PP ergonómico. Aplicación adhesivo. Instalación pisos.,img_catalogo/webp_1796825189_20llana01.webp,1,
+Simple,,Llana lisa grande 500 x 120 PP,20LLANA02,IMPLED,Herramientas Drywall,,,Presentación Única: ,"Llana lisa grande. 500x120mm. Hoja acero, mango ergonómico. Acabados lisos. Aplicación drywall.",img_catalogo/webp_1796825190_20llana02.webp,1,
+Simple,,Llana dentada 11 x 5 mango PP 10 mm,20LLANA03,IMPLED,Herramientas Drywall,,,Presentación Única: ,"Llana dentada 11x5. Hoja acero. Dientes 10mm., aplicación adhesivo piso. Mango PP ergonómico, agarre seguro.",img_catalogo/webp_1796825190_20llana03.webp,1,
+Simple,,Llave Allen punta plana,20LLAVALLJGO01,IMPLED,Herramientas Manuales,,,Presentación Única: ,Llaves Allen punta plana. 9 piezas. Acero Cromo-Vanadio. Alta resistencia. Perfil hexagonal. Ajuste mecánico preciso.,img_catalogo/webp_1796825192_20llavalljgo01.webp,1,
+Simple,,Llave allen punta circular,20LLAVALLJGO02,IMPLED,Herramientas Manuales,,,Presentación Única: ,"Llaves allen punta circular. 9 piezas. Acero Cromo-Vanadio. Alta resistencia. Diseño esférico, acceso en ángulo.",img_catalogo/webp_1796825193_20llavalljgo02.webp,1,
+Simple,,Juego de llaves mixta 6 pcs,20LLAVMIXJGO01,IMPLED,Herramientas Manuales,,,Presentación Única: ,Acero forjado cromado alta resistencia. Juego llaves mixtas 6 piezas. Medidas 10-17mm. Ajuste tuercas.,img_catalogo/webp_1796825194_20llavmixjgo01.webp,1,
+Simple,,Juego de llaves mixta 8 pcs,20LLAVMIXJGO02,IMPLED,Herramientas Manuales,,,Presentación Única: ,Acero forjado cromado alta resistencia. Juego llaves mixtas 8 piezas. Medidas 8-24mm. Ajuste tuercas pernos.,img_catalogo/webp_1796825195_20llavmixjgo02.webp,1,
+Simple,,Juego de llaves mixta 12 pcs,20LLAVMIXJGO03,IMPLED,Herramientas Manuales,,,Presentación Única: ,Acero forjado cromado alta resistencia. Juego llaves mixtas 12 piezas. Ajuste tuercas pernos mecánicos.,img_catalogo/webp_1796825195_20llavmixjgo03.webp,1,
+Simple,,Juego de llaves mixta 14 pcs,20LLAVMIXJGO04,IMPLED,Herramientas Manuales,,,Presentación Única: ,Acero forjado cromado alta resistencia. Juego llaves mixtas 14 piezas. Estuche lona portátil. Ajuste tuercas.,img_catalogo/webp_1796825196_20llavmixjgo04.webp,1,
+Simple,,Llana borde en puntas,20LLBP01,IMPLED,Herramientas Manuales,,,Presentación Única: 23.99,Acero inox 9.5x4 pulg. 2 bordes en zigzag. Ideal aplicación de morteros y diseños modernos.,img_catalogo/webp_1780525970_llana_borde_en_.webp,1,
+Simple,,Llana dentada grande,20LLDG01,IMPLED,Herramientas Manuales,,,Presentación Única: 23.99,"Acero inox formato 120x480 mm. Dientes 10x10, mango ergonómico de madera. Para morteros.",img_catalogo/webp_1780525998_llana_dentada_g.webp,1,
+Simple,,Llana dentada 6mm,20LLDG02,IMPLED,Herramientas Manuales,,,Presentación Única: 23.99,"Acero inoxidable 11x5 pulg. Dientes 6x6, mango polipropileno. Aplicación uniforme de morteros.",img_catalogo/webp_1780525984_llana_dentada_6.webp,1,
+Simple,,Llana dentada 4mm,20LLNADTCPP,IMPLED,Herramientas Manuales,,,Presentación Única: 23.99,"Acero inoxidable 11x5 pulg. Dientes 4x4, mango polipropileno. Fácil de limpiar, no se oxida.",img_catalogo/webp_1780526036_llana_dentada_4.webp,1,
+Simple,,Llana lisa,20LLNALSPP,IMPLED,Herramientas Manuales,,,Presentación Única: 23.99,Acero inox 11x5 pulg. Mango polipropileno. Ideal para alisado de masillas y acabados lisos de alto nivel.,img_catalogo/webp_1780526012_llana_lisa.webp,1,
+Simple,,Llana borde ondulado,20LLON01,IMPLED,Herramientas Manuales,,,Presentación Única: 23.99,Acero inox 9.5x4 pulg. 2 bordes ondulados. Alisado de masillas y diseños modernos.,img_catalogo/webp_1780525943_llana_borde_ond.webp,1,
+Simple,,Plancha PVC marmoleada Valquiria,20LPVC01,IMPLED,Revestimientos,,,Presentación Única: 23.99,"Marmoleada. Fácil instalación, sin mantenimiento, no propaga llamas, inmune a plagas.",img_catalogo/webp_1780524888_plancha_pvc_mar.webp,1,
+Simple,,Plancha PVC marmoleada Negro,20LPVC02,IMPLED,Revestimientos,,,Presentación Única: 23.99,"Marmoleada. Fácil instalación, sin mantenimiento, no propaga llamas, inmune a plagas.",img_catalogo/webp_1780524868_plancha_pvc_mar.webp,1,
+Simple,,Plancha PVC marmoleada Café,20LPVC03,IMPLED,Revestimientos,,,Presentación Única: 23.99,"Marmoleada. Fácil instalación, sin mantenimiento, no propaga llamas, inmune a plagas.",img_catalogo/webp_1780582838_plancha_pvc_mar.webp,1,
+Simple,,Plancha PVC marmoleada Olive,20LPVC04,IMPLED,Revestimientos,,,Presentación Única: 23.99,"Marmoleada. Fácil instalación, sin mantenimiento, no propaga llamas, inmune a plagas.",img_catalogo/webp_1780582825_plancha_pvc_mar.webp,1,
+Simple,,Plancha WPC ranurada Ebano,20LPVC05,IMPLED,Revestimientos,,,Presentación Única: 23.99,"Ranurada 23x160x2900mm. Acabado oscuro, vida útil +25 años, limpieza solo con agua.",img_catalogo/webp_1780524789_plancha_wpc_ran.webp,1,
+Simple,,Plancha WPC ranurada Cedro,20LPVC06,IMPLED,Revestimientos,,,Presentación Única: 23.99,"Ranurada 23x160x2900mm. Disminuye ruido, sin mantenimiento, protección UV.",img_catalogo/webp_1780524812_plancha_wpc_ran.webp,1,
+Simple,,Plancha WPC ranurada Nogal,20LPVC07,IMPLED,Revestimientos,,,Presentación Única: 23.99,"Ranurada 23x160x2900mm. Instalación fácil, sin mantenimiento, inmune a plagas.",img_catalogo/webp_1780524824_plancha_wpc_ran.webp,1,
+Simple,,Plancha WPC ranurada Pino,20LPVC08,IMPLED,Revestimientos,,,Presentación Única: 23.99,"Ranurada 23x160x2900mm. Protección UV, vida útil +25 años, no propaga llamas, limpieza con agua.",img_catalogo/webp_1780524834_plancha_wpc_ran.webp,1,
+Simple,,Accesorios plancha WPC,20LPVC09,IMPLED,Revestimientos,,,Presentación Única: 23.99,"Metálico, anclaje oculto fácil fijación a pared/techo. Utilizar 3 por panel de 2.9m.",img_catalogo/webp_1780524846_accesorios_plan.webp,1,
+Simple,,Plancha PVC marmoleada Blanco Calacatta,20LPVC10,IMPLED,Revestimientos,,,Presentación Única: 23.99,"Marmoleada. Fácil instalación, sin mantenimiento, no propaga llamas, inmune a plagas.",img_catalogo/webp_1780582760_plancha_pvc_mar.webp,1,
+Simple,,Plancha PVC marmoleada Gris Pacífico,20LPVC11,IMPLED,Revestimientos,,,Presentación Única: 23.99,"Marmoleada. Fácil instalación, sin mantenimiento, no propaga llamas, inmune a plagas.",img_catalogo/webp_1780582665_plancha_pvc_mar.webp,1,
+Simple,,Batería 2.0Ah,20M-B2020,MAXXT,Accesorios,,,Presentación Única: 225.47,"Optimiza el uso de tus herramientas con la Batería 2.0Ah, un accesorio original de MAXXT.
+
+Especificaciones técnicas: Celda de Batería: 18650 | Paquete: 2.0Ah (60min) o 4.0Ah (120min). Batería de iones de litio sin efecto memoria que mantiene tus equipos funcionando al máximo rendimiento.
+
+MAXXT Ecuador te ofrece calidad comprobada y repuestos originales para que tu trabajo no se detenga.",img_catalogo/webp_1775834208_bater__a_2_0ah.webp,1,
+Simple,,Batería 4.0Ah,20M-B2040,MAXXT,Accesorios,,,Presentación Única: 153.0,"Optimiza el uso de tus herramientas con la Batería 4.0Ah, un accesorio original de MAXXT.
+
+Especificaciones técnicas: Celda de Batería: 21700 | Paquete: 4.0Ah (120min) o 8.0Ah (240min). Alta capacidad para las tareas más demandantes, asegurando largas jornadas ininterrumpidas.
+
+MAXXT Ecuador te ofrece calidad comprobada y repuestos originales para que tu trabajo no se detenga.",img_catalogo/webp_1796825197_20m-b2040.webp,1,
+Simple,,Amoladora / Pulidora angular,20MAG1700,MAXXT,Amoladoras,,,Presentación Única: 43.81,"Potencia tu productividad con la Amoladora/Pulidora angular de MAXXT, la solución ideal para el área de Amoladoras.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 1700W | Velocidad: 3200-9200rpm | Diámetro máximo: 5"" (125mm) | Peso: 5.29lbs. Su potente motor corta y desbasta metal o piedra con extrema facilidad y seguridad.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825198_20mag1700.webp,1,
+Simple,,"Amoladora / Pulidora angular 7""",20MAG2000,MAXXT,Amoladoras,,,Presentación Única: 43.88,"Potencia tu productividad con la Amoladora/Pulidora angular 7"" de MAXXT, la solución ideal para el área de Amoladoras.
+
+Ofrece un rendimiento superior con las siguientes características: Potencia: 2000W | Cable: 4m | Cambio de Disco: Bloqueo de eje | Guarda de ajuste rápido. Un equipo industrial preparado para las tareas de herrería y construcción más arduas.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/20MAG2000.webp,1,
+Simple,,"Amoladora / Pulidora angular 9""",20MAG2500,MAXXT,Amoladoras,,,Presentación Única: 98.93,"Potencia tu productividad con la Amoladora/Pulidora angular 9"" de MAXXT, la solución ideal para el área de Amoladoras.
+
+Ofrece un rendimiento superior con las siguientes características: Potencia: 2500W | Cable: 4m | Cambio de Disco: Bloqueo de eje | Mango trasero rotativo. Su mango adaptable brinda un control excepcional en cortes profundos y desbaste masivo.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825200_20mag2500.webp,1,
+Simple,,Ángulo para amoladora (cubierta contra el polvo),20MAGDS125,MAXXT,Accesorios,,,Presentación Única: 38.75,"Optimiza el uso de tus herramientas con el Ángulo para amoladora (cubierta contra el polvo), un accesorio original de MAXXT.
+
+Especificaciones técnicas: Ajuste: 5"" \/ 4-1\/2"" (110mm-125mm) para amoladora angular. Un complemento de seguridad que protege al usuario y conecta a extractores para un trabajo limpio.
+
+MAXXT Ecuador te ofrece calidad comprobada y repuestos originales para que tu trabajo no se detenga.",img_catalogo/webp_1796825201_20magds125.webp,1,
+Simple,,Disco abrasivo de óxido de aluminio,20MAODW120,MAXXT,Accesorios,,,Presentación Única: 22.43,"Optimiza el uso de tus herramientas con el Disco abrasivo de óxido de aluminio, un accesorio original de MAXXT.
+
+Especificaciones técnicas: Rueda: 120X100mm | Abertura: 19mm | Sémola: #60, #80, #100, #120. Excelente para debastar, difuminar soldaduras y dar textura homogénea.
+
+MAXXT Ecuador te ofrece calidad comprobada y repuestos originales para que tu trabajo no se detenga.",img_catalogo/20MAODW120.webp,1,
+Simple,,Martillo uña 16 oz,20MARTUNA16,IMPLED,Herramientas Manuales,,,Presentación Única: ,"Martillo uña 16oz. cabeza acero forjado. Mango fibra vidrio, agarre ergonómico antideslizante. Extracción clavos, uso carpintería general.",img_catalogo/webp_1796825202_20martuna16.webp,1,
+Simple,,Máscara protección facial,20MASC01,IMPLED,Seguridad Industrial,,,Presentación Única: ,Policarbonato transparente alta resistencia. Protección facial integral. Arnés ajustable ergonómico. Trabajo industrial seguro.,img_catalogo/webp_1796825202_20masc01.webp,1,
+Simple,,Máscara para soldar,20MASC02,IMPLED,Seguridad Industrial,,,Presentación Única: ,Termoplástico resistente al calor. Soldadura industrial. Visor abatible protección ocular integral. Arnés ajustable ergonómico.,img_catalogo/webp_1796825204_20masc02.webp,1,
+Simple,,Máscara para soldar fotosensible,20MASC03,IMPLED,Seguridad Industrial,,,Presentacion única: ,"Termoplástico resistente al calor, soldadura industrial. Filtro fotosensible automático, protección ocular integral. Arnés ajustable ergonómico.
+
+DATOS TÉCNICOS:
+Termoplástico resistente al calor, soldadura industrial. | Filtro fotosensible automático, protección ocular integral. | Arnés ajustable ergonómico.",img_catalogo/webp_1796738632_m__scara_para_s.webp,1,
+Simple,,Soplador / Aspiradora,20MB700,MAXXT,Limpieza al Vacío,,,Presentación Única: 89.46,"Potencia tu productividad con el Soplador / Aspiradora de MAXXT, la solución ideal para el área de Limpieza al Vacío.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 700W | Soplado: 110CFM | Succión: 115CFM | Peso: 5.62lbs. Un equipo 2 en 1 ligero y práctico, indispensable para la limpieza rápida de talleres y obras.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/20MB700.webp,1,
+Simple,,Pulidor de tambores,20MBP1300,MAXXT,Línea de Concreto,,,Presentación Única: 94.22,"Potencia tu productividad con el Pulidor de tambores de MAXXT, la solución ideal para el área de Línea de Concreto.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 1300W | Velocidad: 900-3700rpm | Diámetro abrasivo: 4-3\/4"" (120mm) | Peso: 9.52lbs. Su diseño cilíndrico brinda un acabado satinado perfecto en metales y superficies extensas.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825205_20mbp1300.webp,1,
+Simple,,Cortador con sierra de cinta con base,20MBS1100,MAXXT,Cortadoras,,,Presentación Única: 79.59,"Potencia tu productividad con el Cortador con sierra de cinta con base de MAXXT, la solución ideal para el área de Cortadoras.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 1100W | Velocidad: 0-472 SFPM | Capacidad max corte: 5"" x 5"" (127x127mm) | Con Base. Estabilidad estacionaria garantizada para cortes seriados de alta precisión en tu taller.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825207_20mbs1100.webp,1,
+Simple,,Cargador 2A,20MC20,MAXXT,Accesorios,,,Presentación Única: 8.17,"Optimiza el uso de tus herramientas con el Cargador 2A, un accesorio original de MAXXT.
+
+Especificaciones técnicas: Corriente de Carga: 2A | Voltaje de Entrada: 100-240V AC | Voltaje de Salida: 20V DC. Diseñado con tecnología inteligente para proteger y alargar la vida útil de tus celdas de energía.
+
+MAXXT Ecuador te ofrece calidad comprobada y repuestos originales para que tu trabajo no se detenga.",img_catalogo/20MC20.webp,1,
+Simple,,Accesorio de cargador para atornillador,20MCM57,MAXXT,Herramientas Drywall,,,Presentación Única: 263.05,"Potencia tu productividad con el Accesorio de cargador para atornillador de MAXXT, la solución ideal para el área de Herramientas Drywall.
+
+Ofrece un rendimiento superior con las siguientes características: Tamaño del tornillo: 25-57mm | Peso: 2lbs (1kgs). Su diseño profesional reduce la fatiga y acelera la alimentación de tornillos, optimizando el tiempo de trabajo continuo.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825208_20mcm57.webp,1,
+Simple,,"Tronzadora / Sierra de corte con disco de piedra 14""",20MCS2300,MAXXT,Cortadoras,,,Presentación Única: 8.91,"Potencia tu productividad con la Tronzadora/Sierra de corte con disco de piedra 14"" de MAXXT, la solución ideal para el área de Cortadoras.
+
+Ofrece un rendimiento superior con las siguientes características: Potencia: 2300W | Velocidad: 4000 r/min | Disco: 14"" (355mm) | Corte redondo max: 130mm. Especialmente fabricada para resistir el polvo abrasivo y ofrecer durabilidad en el corte de mampostería.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/20MCS2300.webp,1,
+Simple,,Sierra de hormigón,20MCS2600,MAXXT,Línea de Concreto,,,Presentación Única: 99.92,"Potencia tu productividad con la Sierra de hormigón de MAXXT, la solución ideal para el área de Línea de Concreto.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 2600W | Velocidad: 4300r\/min | Diámetro espada: 14"" (355mm) | Profundidad: 5"" (125mm). Diseñada para cortes profundos y precisos en bloque, piedra y pavimentos.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825210_20mcs2600.webp,1,
+Simple,,"Tronzadora / Sierra de corte con disco de metal 14""",20MCS355,MAXXT,Cortadoras,,,Presentación Única: 6.46,"Potencia tu productividad con la Tronzadora/Sierra de corte con disco de metal 14"" de MAXXT, la solución ideal para el área de Cortadoras.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 2000W | Velocidad: 1300r/min | Cuchilla: 14""/15"" (355/380mm) | Bisel máximo: 45°. Máxima tenacidad para seccionar vigas, tubos y barras de acero en segundos.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825211_20mcs355.webp,1,
+Simple,,Amoladora / Pulidora angular inalámbrica,20MDAG20V,MAXXT,Amoladoras,,,Presentación Única: 98.75,"Potencia tu productividad con la Amoladora/Pulidora angular inalámbrica de MAXXT, la solución ideal para el área de Amoladoras.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Velocidades: 3000 / 6000 / 8500 rpm | Diámetro máximo: 5"" (125mm) | Peso: 4.9lbs. La portabilidad definitiva sin sacrificar el poder de corte que tus proyectos demandan.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825213_20mdag20v.webp,1,
+Simple,,Sierra de cinta inalámbrica,20MDBS20V127,MAXXT,Cortadoras,,,Presentación Única: 62.67,"Potencia tu productividad con la Sierra de cinta inalámbrica de MAXXT, la solución ideal para el área de Cortadoras.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Velocidad: 0-420 SFPM | Capacidad max corte: 5"" x 5"" (127x127mm) | Peso: 13.88lbs. Su capacidad de corte libre de chispas la hace segura y rápida para perfiles metálicos.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825214_20mdbs20v127.webp,1,
+Simple,,Pistola para silicona inalámbrica,20MDCG20V1,MAXXT,Pistolas de Silicona,,,Presentación Única: 85.81,"Potencia tu productividad con la Pistola para silicona inalámbrica de MAXXT, la solución ideal para el área de Pistolas de Silicona.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Velocidad: 0.8-8 mm/s | Presión Max: 2500N | Capacidad: 10oz (300ml). Su diseño ligero reduce la fatiga en la mano, ideal para sellado de ventanas y carpintería.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1775834150_pistola_para_si.webp,1,
+Simple,,Pistola de calafateo inalámbrica,20MDCG20V2,MAXXT,Pistolas de Silicona,,,Presentación Única: 39.8,"Potencia tu productividad con la Pistola de calafateo inalámbrica de MAXXT, la solución ideal para el área de Pistolas de Silicona.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Velocidad: 0.8-8 mm\/s | Presión Max: 2500N | Capacidad: 20oz (600ml). Dispensa selladores con flujo constante, previniendo el goteo y ahorrando material valioso.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825215_20mdcg20v2.webp,1,
+Simple,,Herramienta de corte sin cable,20MDCOT20V,MAXXT,Herramientas Drywall,,,Presentación Única: 327.26,"Potencia tu productividad con la Herramienta de corte sin cable de MAXXT, la solución ideal para el área de Herramientas Drywall.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Velocidad en ralentí: 28000rpm | Espesor máximo de corte: 1"" (25.4mm) | Colección: 1\/8"" y 1\/4"". Su diseño ergonómico reduce la fatiga y mejora la precisión para cortes limpios en paneles de yeso.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825217_20mdcot20v.webp,1,
+Simple,,Vibrador de concreto inalámbrico,20MDCV20V,MAXXT,Línea de Concreto,,,Presentación Única: 332.49,"Potencia tu productividad con el Vibrador de concreto inalámbrico de MAXXT, la solución ideal para el área de Línea de Concreto.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Vibración por minuto: 0-12500 | Diámetro cabeza: 1 inch (25.4mm) | Eje: 4ft. Elimina burbujas de aire y asegura la compactación estructural perfecta sin molestos cables en obra.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825218_20mdcv20v.webp,1,
+Simple,,Herramienta de cinta pasacable,20MDFTT20V520,MAXXT,Herramientas Varias,,,Presentación Única: 416.54,"Potencia tu productividad con la Herramienta de cinta pasacable de MAXXT, la solución ideal para el área de Herramientas Varias.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Velocidad en ralentí: 0-28 m\/min | Longitud cable guía: 20m | Peso: 5.4kgs. Acelera el tendido eléctrico con un sistema motorizado que previene atascos en la tubería.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825219_20mdftt20v520.webp,1,
+Simple,,Pistola engrasadora manual a batería,20MDGG20VII,MAXXT,Herramientas Varias,,,Presentación Única: 207.02,"Potencia tu productividad con la Pistola engrasadora manual a batería de MAXXT, la solución ideal para el área de Herramientas Varias.
+
+Ofrece un rendimiento superior con las siguientes características: Voltaje: 20V | Longitud de Manguera: 1 Metro | Batería: 4Ah | Incluye Manguera flexible. Lubrica maquinaria pesada de forma rápida y constante sin esfuerzo de bombeo manual.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/20MDGG20VII.webp,1,
+Simple,,Pistola de calor inalámbrica,20MDHG20V,MAXXT,Pistolas de Aire Caliente,,,Presentación Única: 30.36,"Potencia tu productividad con la Pistola de calor inalámbrica de MAXXT, la solución ideal para el área de Pistolas de Aire Caliente.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Temperaturas: 280°C \/ 530°C | Volumen viento: 109 \/ 190 L\/min. Calentamiento rápido y autonomía total para trabajos de detalle o reparaciones automotrices en el sitio.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825221_20mdhg20v.webp,1,
+Simple,,Taladro a batería,20MDID20V,MAXXT,Taladros Percutores,,,Presentación Única: 222.25,"Potencia tu productividad con el Taladro a batería de MAXXT, la solución ideal para el área de Taladros Percutores.
+
+Ofrece un rendimiento superior con las siguientes características: Motor: 20V Brushless | Torque Max: 60 Nm | Velocidades: 0-450 \/ 0-2000 rpm | Mandril: 13mm (1\/2""). Potencia, autonomía y tecnología sin escobillas para perforaciones impecables en madera, metal y mampostería.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/20MDID20V.webp,1,
+Simple,,Pistola de llave de impacto automotriz,20MDIW20V,MAXXT,Herramientas Varias,,,Presentación Única: 306.32,"Potencia tu productividad con la Pistola de llave de impacto automotriz de MAXXT, la solución ideal para el área de Herramientas Varias.
+
+Ofrece un rendimiento superior con las siguientes características: Motor: 20V Brushless | Torque Max: 1000 N.m | Encastre: 1\/2"" | Velocidad: 0-2400 rpm. Afloja tuercas y pernos oxidados con un torque monstruoso, indispensable en talleres mecánicos y montajes pesados.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825222_20mdiw20v.webp,1,
+Simple,,Lijadora de paneles de yeso inalámbrica,20MDLS20V,MAXXT,Lijadoras de Paneles de Yeso,,,Presentación Única: 96.66,"Potencia tu productividad con la Lijadora de paneles de yeso inalámbrica de MAXXT, la solución ideal para el área de Lijadoras de Paneles de Yeso.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Velocidad: 600-1200rpm | Diámetro almohadilla: 8.5"" (215mm) | Peso: 7.3lbs (3.3kgs). Libérate de los cables mientras mantienes la potencia necesaria para un lijado profesional y eficiente.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/20MDLS20V.webp,1,
+Simple,,Taladro / Mezclador de baja velocidad,20MDM1050,MAXXT,Mezclador de Paletas,,,Presentación Única: 64.14,"Potencia tu productividad con el Taladro / Mezclador de baja velocidad de MAXXT, la solución ideal para el área de Mezclador de Paletas.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 1050W | Velocidad: 0-550rpm | Volumen máximo: 21Gal (80L) | Paleta: 4-3/4"". Su alto torque en bajas revoluciones es perfecto para mezclas pesadas y espesas.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825224_20mdm1050.webp,1,
+Simple,,Lijadora orbital aleatoria,20MDMS500,MAXXT,Lijadoras Orbitales,,,Presentación Única: 132.97,"Potencia tu productividad con la Lijadora orbital aleatoria de MAXXT, la solución ideal para el área de Lijadoras Orbitales.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 500W | Velocidad: 2500-6250rpm | Trazo: 3\/16"" (5mm) | Diámetro: 6"" (150mm) | Peso: 6.6lbs. Su patrón aleatorio previene marcas profundas, logrando un pulido ultrasuave en maderas y metales.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825225_20mdms500.webp,1,
+Simple,,Clavadora inalámbrica,20MDNG20V,MAXXT,Herramientas Drywall,,,Presentación Única: 340.79,"Potencia tu productividad con la Clavadora inalámbrica de MAXXT, la solución ideal para el área de Herramientas Drywall.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Tamaño uña: Ø2.6-03.0mm (L: 15-40mm) | Capacidad: 33 clavos | Tiempo de funcionamiento: ~800 clavos. Elimina la necesidad de mangueras y compresores, brindando total libertad de movimiento.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825227_20mdng20v.webp,1,
+Simple,,Soplador alta velocidad a batería 130m\/s,20MDPB20V,MAXXT,Sopladoras,,,Presentación Única: 164.52,"Potencia tu productividad con el Soplador alta velocidad a batería 130m\/s de MAXXT, la solución ideal para el área de Sopladoras.
+
+Ofrece un rendimiento superior con las siguientes características: Voltaje: 20V | Velocidad Aire: 130 m\/s | Volumen: 10.4 m3\/min | Fuerza: 11N. Su chorro concentrado de aire de alta velocidad expulsa los residuos más pesados sin esfuerzo.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825228_20mdpb20v.webp,1,
+Simple,,Soplador de alta velocidad a batería,20MDPB20VII,MAXXT,Sopladoras,,,Presentación Única: 320.52,"Potencia tu productividad con el Soplador de alta velocidad a batería de MAXXT, la solución ideal para el área de Sopladoras.
+
+Ofrece un rendimiento superior con las siguientes características: Voltaje: 20V | Velocidad Aire: 50 m/s | Volumen: 10.4 m3/min | Fuerza: 11N. Limpia rápidamente áreas de trabajo, removiendo polvo y aserrín con un potente flujo de aire.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/20MDPB20VII.webp,1,
+Simple,,Amasadora sin escobillas sin cable,20MDPM20V,MAXXT,Mezclador de Paletas,,,Presentación Única: 85.51,"Potencia tu productividad con la Amasadora sin escobillas sin cable de MAXXT, la solución ideal para el área de Mezclador de Paletas.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Velocidades: 0-450rpm \/ 0-720rpm | Volumen máximo: 32Gal (120L) | Paleta: 5-1\/3"". Movilidad absoluta en obra sin depender de tomas de corriente, manteniendo un nivel de fuerza profesional.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825230_20mdpm20v.webp,1,
+Simple,,Pulverizador de pintura de mano con batería,20MDPS20V,MAXXT,Pulverizadores de Pintura,,,Presentación Única: 183.98,"Potencia tu productividad con el Pulverizador de pintura de mano con batería de MAXXT, la solución ideal para el área de Pulverizadores de Pintura.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Presión Max: 25Kpa | Caudal Max: 0.26 Gal\/min (1.0 L\/min) | Botella: 1000ml. Logra un acabado uniforme y sin marcas de brocha en muebles y paredes con total libertad de cable.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825231_20mdps20v.webp,1,
+Simple,,Remachadora inalámbrica con batería,20MDRG20V,MAXXT,Herramientas Varias,,,Presentación Única: 325.96,"Potencia tu productividad con la Remachadora inalámbrica con batería de MAXXT, la solución ideal para el área de Herramientas Varias.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Remaches: 3\/32"" - 3\/16"" (2.4-6.0mm) | Fuerza ajuste: 2040kg \/ 20000N. Fija piezas metálicas en milisegundos sin el cansancio de las herramientas manuales tradicionales.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825232_20mdrg20v.webp,1,
+Simple,,Atornillador Gypsum Inalámbrico,20MDSG20V,MAXXT,Herramientas Drywall,,,Presentación Única: 385.11,"Potencia tu productividad con el Atornillador Gypsum Inalámbrico de MAXXT, la solución ideal para el área de Herramientas Drywall.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Velocidad en ralentí: 0-4200rpm | Tamaño del mandril: 1\/4"" (6.35mm) | Peso: 3.5lbs (1.5kgs). Su diseño ergonómico reduce la fatiga y mejora la precisión en el trabajo diario, asegurando instalaciones rápidas y seguras.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825234_20mdsg20v.webp,1,
+Simple,,"Varilla de extensión para atornillador 24""",20MER600,MAXXT,Herramientas Drywall,,,Presentación Única: 297.38,"Potencia tu productividad con la Varilla de extensión para atornillador 24"" de MAXXT, la solución ideal para el área de Herramientas Drywall.
+
+Ofrece un alcance superior con las siguientes características: Longitud de extensión: 24"" (600mm). Su diseño robusto te permite acceder a zonas altas o de difícil alcance sin perder estabilidad ni precisión en el atornillado.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825235_20mer600.webp,1,
+Simple,,"Amoladora de concreto 5""",20MG1500,MAXXT,Línea de Concreto,,,Presentación Única: 63.21,"Potencia tu productividad con la Amoladora de concreto 5"" de MAXXT, la solución ideal para el área de Línea de Concreto.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 1500W | Velocidad: 1000-8500rpm | Diámetro abrasivo: 5"" (125mm) | Peso: 6.7lbs. Especialmente calibrada para alisar, nivelar y retirar imperfecciones en superficies de hormigón.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825236_20mg1500.webp,1,
+Simple,,Pistola de calor con cable,20MHG1800,MAXXT,Pistolas de Aire Caliente,,,Presentación Única: 24.5,"Potencia tu productividad con la Pistola de calor con cable de MAXXT, la solución ideal para el área de Pistolas de Aire Caliente.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 1800W | Temperaturas: 450°C \/ 580°C | Volumen viento: 300 \/ 500 L\/min. Una herramienta indispensable de dos velocidades, fiable y resistente para uso continuo.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/20MHG1800.webp,1,
+Simple,,Pistola de calor con pantalla LCD,20MHG2000,MAXXT,Pistolas de Aire Caliente,,,Presentación Única: 82.48,"Potencia tu productividad con la Pistola de calor con pantalla LCD de MAXXT, la solución ideal para el área de Pistolas de Aire Caliente.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 2000W | Temperatura: 50°C - 600°C (122F-1112F) | Volumen viento: 300-550 L\/min. Su pantalla digital permite un control térmico milimétrico para moldear plásticos, decapar pintura o contraer cables.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/20MHG2000.webp,1,
+Simple,,Taladro percutor 1050W,20MID1050,MAXXT,Taladros Percutores,,,Presentación Única: 86.95,"Potencia tu productividad con el Taladro percutor de MAXXT, la solución ideal para el área de Taladros Percutores.
+
+Ofrece un rendimiento superior con las siguientes características: Potencia: 1050W | Velocidades: 0-1100 / 0-3000 rpm | Impactos: 0-17600 / 0-48000 bpm | Mandril: 1.5-13mm. Fuerza bruta para perforar concreto y materiales de alta dureza sin esfuerzo.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/20MID1050.webp,1,
+Simple,,Taladro percutor 550W,20MID550,MAXXT,Taladros Percutores,,,Presentación Única: 32.67,"Potencia tu productividad con el Taladro percutor de MAXXT, la solución ideal para el área de Taladros Percutores.
+
+Ofrece un rendimiento superior con las siguientes características: Potencia: 550W | Velocidad: 0-3000 rpm | Impactos: 0-48000 bpm | Mandril: 1.5-13mm. Ligero, versátil y confiable, es la herramienta perfecta para instalaciones cotidianas.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/20MID550.webp,1,
+Simple,,Taladro percutor 750W,20MID750,MAXXT,Taladros Percutores,,,Presentación Única: 40.17,"Potencia tu productividad con el Taladro percutor de MAXXT, la solución ideal para el área de Taladros Percutores.
+
+Ofrece un rendimiento superior con las siguientes características: Potencia: 750W | Velocidad: 0-3000 rpm | Impactos: 0-48000 bpm | Mandril: 1.5-13mm. Su mecanismo de impacto de alta frecuencia acelera el trabajo en construcción y albañilería.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/20MID750.webp,1,
+Simple,,Taladro percutor 850W,20MID850,MAXXT,Taladros Percutores,,,Presentación Única: 36.46,"Potencia tu productividad con el Taladro percutor de MAXXT, la solución ideal para el área de Taladros Percutores.
+
+Ofrece un rendimiento superior con las siguientes características: Potencia: 850W | Velocidad: 0-3000 rpm | Impactos: 0-48000 bpm | Mandril: 1.5-13mm. Desempeño robusto y duradero para los contratistas más exigentes.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/20MID850.webp,1,
+Simple,,Lijadora de paneles de yeso con extensión,20MLS820,MAXXT,Lijadoras de Paneles de Yeso,,,Presentación Única: 121.55,"Potencia tu productividad con la Lijadora de paneles de yeso con extensión de MAXXT, la solución ideal para el área de Lijadoras de Paneles de Yeso.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 820W | Velocidad: 600-1900rpm | Diámetro almohadilla: 8.5"" (215mm) | Peso: 7.7lbs (3.5kg). Combina potencia bruta con control preciso para acabados profesionales en grandes superficies.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825238_20mls820.webp,1,
+Simple,,Cepillo de nylon para estirado de alambre,20MNBWDW120,MAXXT,Accesorios,,,Presentación Única: 27.54,"Optimiza el uso de tus herramientas con el Cepillo de nylon para estirado de alambre, un accesorio original de MAXXT.
+
+Especificaciones técnicas: Rueda: 120X100mm | Abertura: 19mm | Sémola: #60 a #400. Cerdas resistentes para lograr el efecto satinado o envejecido en madera y metal.
+
+MAXXT Ecuador te ofrece calidad comprobada y repuestos originales para que tu trabajo no se detenga.",img_catalogo/20MNBWDW120.webp,1,
+Simple,,Disco de nylon para estirado,20MNWDW120,MAXXT,Accesorios,,,Presentación Única: 13.33,"Optimiza el uso de tus herramientas con el Disco de nylon para estirado, un accesorio original de MAXXT.
+
+Especificaciones técnicas: Rueda: 120X100mm | Abertura: 19mm | Sémola: #60 a #400. Elimina óxido y prepara superficies metálicas sin comprometer el material base.
+
+MAXXT Ecuador te ofrece calidad comprobada y repuestos originales para que tu trabajo no se detenga.",img_catalogo/20MNWDW120.webp,1,
+Simple,,Lijadora orbital inalámbrica,20MOS20VCII,MAXXT,Lijadoras Orbitales,,,Presentación Única: 194.41,"Potencia tu productividad con la Lijadora orbital inalámbrica de MAXXT, la solución ideal para el área de Lijadoras Orbitales.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Velocidad: 4000-10000rpm | Trazo: 3\/32"" (2.5mm) | Diámetro: 5"" (125mm) | Peso: 2.2lbs. La comodidad de no tener cables unida a un desempeño excepcional en cada pasada.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825239_20mos20vcii.webp,1,
+Simple,,Lijadora orbital sin escobillas,20MOS350S,MAXXT,Lijadoras Orbitales,,,Presentación Única: 104.42,"Potencia tu productividad con la Lijadora orbital sin escobillas de MAXXT, la solución ideal para el área de Lijadoras Orbitales.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 350W | Velocidad: 4000-10000rpm | Trazo: 1\/8"" (3mm) | Dimensiones: 81x133mm | Peso: 2.5lbs. Eficiencia y maniobrabilidad en un formato ligero para acabados impecables en espacios reducidos.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825240_20mos350s.webp,1,
+Simple,,Herramienta multifunción,20MOT300,MAXXT,Línea de Concreto,,,Presentación Única: 15.0,"Potencia tu productividad con la Herramienta multifunción de MAXXT, la solución ideal para el área de Línea de Concreto.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 300W | Velocidad: 15000-220000pm | Grados oscilantes: 3° | Cambio sin herramientas. Corta, lija y raspa en espacios ajustados donde otras herramientas no pueden llegar.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825242_20mot300.webp,1,
+Simple,,Mezcladora de barro eléctrico,20MPM1200,MAXXT,Mezclador de Paletas,,,Presentación Única: 67.25,"Potencia tu productividad con la Mezcladora de barro eléctrico de MAXXT, la solución ideal para el área de Mezclador de Paletas.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 1200W | Velocidad: 0-800rpm | Volumen máximo: 21Gal (80L) | Paleta: 4-3\/4"" (120mm). Homogeneiza mortero, pintura o resinas rápidamente, ahorrando esfuerzo físico.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825243_20mpm1200.webp,1,
+Simple,,Mezcladora - batidora,20MPM1600,MAXXT,Mezclador de Paletas,,,Presentación Única: 73.0,"Potencia tu productividad con la Mezcladora - batidora de MAXXT, la solución ideal para el área de Mezclador de Paletas.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 1600W | Velocidades: 180-460rpm \/ 300-750rpm | Volumen máximo: 32Gal (120L) | Paleta: 5-1\/3"". Su caja de velocidades permite adaptar la fuerza según la densidad del material a mezclar.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825244_20mpm1600.webp,1,
+Simple,,Mezcladora - batidora doble,20MPM1600-2,MAXXT,Mezclador de Paletas,,,Presentación Única: 74.87,"Potencia tu productividad con la Mezcladora - batidora doble de MAXXT, la solución ideal para el área de Mezclador de Paletas.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 1600W | Velocidades: 200-480rpm \/ 250-680rpm | Volumen máximo: 36Gal (140L) | Paleta: 4-3\/4"". Su sistema de doble paleta evita la rotación del recipiente, ofreciendo una mezcla intensiva y sin esfuerzo.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825246_20mpm1600-2.webp,1,
+Simple,,Pulverizador de pintura sin aire en soporte,20MPS1200,MAXXT,Pulverizadores de Pintura,,,Presentación Única: 27.19,"Potencia tu productividad con el Pulverizador de pintura sin aire en soporte de MAXXT, la solución ideal para el área de Pulverizadores de Pintura.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 1200W | Presión Max: 226 Bar (3300 PSI) | Caudal Max: 0.42 Gal\/min (1.6 L\/min). Tecnología Airless para cubrir grandes superficies comerciales o residenciales en tiempo récord.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825247_20mps1200.webp,1,
+Simple,,Lijadora de paneles de yeso,20MS810,MAXXT,Lijadoras de Paneles de Yeso,,,Presentación Única: 111.44,"Potencia tu productividad con la Lijadora de paneles de yeso de MAXXT, la solución ideal para el área de Lijadoras de Paneles de Yeso.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 810W | Velocidad: 1500-2800rpm | Diámetro almohadilla: 7"" (180mm) | Peso: 6.4lbs (2.9kgs). Una máquina robusta y compacta, diseñada para eliminar imperfecciones con gran agilidad.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825249_20ms810.webp,1,
+Simple,,Cepillo de carburo de silicio para estirado,20MSCDW120,MAXXT,Accesorios,,,Presentación Única: 41.57,"Optimiza el uso de tus herramientas con el Cepillo de carburo de silicio para estirado, un accesorio original de MAXXT.
+
+Especificaciones técnicas: Rueda: 120X100 | Abertura: 19mm | Material: Silicona carbide brush. Las cerdas impregnadas de abrasivo logran acabados decorativos y limpieza profunda.
+
+MAXXT Ecuador te ofrece calidad comprobada y repuestos originales para que tu trabajo no se detenga.",img_catalogo/webp_1796825250_20mscdw120.webp,1,
+Simple,,Disco de acero para estirado,20MSWDW120,MAXXT,Accesorios,,,Presentación Única: 36.93,"Optimiza el uso de tus herramientas con el Disco de acero para estirado, un accesorio original de MAXXT.
+
+Especificaciones técnicas: Rueda: 120X100 | Abertura: 19mm | Material: 0.3mm\/0.5mm Copper-plated Steel. Alambres agresivos para remover costras gruesas de óxido, pintura vieja y escoria.
+
+MAXXT Ecuador te ofrece calidad comprobada y repuestos originales para que tu trabajo no se detenga.",img_catalogo/webp_1796825252_20mswdw120.webp,1,
+Simple,,Cortadora de cerámica,20MTC1400,MAXXT,Línea de Concreto,,,Presentación Única: 64.55,"Potencia tu productividad con la Cortadora de cerámica de MAXXT, la solución ideal para el área de Línea de Concreto.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 1400W | Velocidad: 11300rpm | Hoja: 5"" (125mm) | Capacidad corte: 1.2"" (30mm) | Riel 1.5m. Cortes rectos y sin astilladuras en porcelanatos y cerámicas de gran formato.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825254_20mtc1400.webp,1,
+Simple,,Ventosa para baldosas y vidrio,20MTVM20V,MAXXT,Herramientas Varias,,,Presentación Única: 151.92,"Potencia tu productividad con la Ventosa para baldosas y vidrio de MAXXT, la solución ideal para el área de Herramientas Varias.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 20V | Vibración: 6000-10000 rpm | Capacidad max carga: 150 kg | Batería: 2Ah. Su vibración inteligente expulsa el aire bajo la baldosa, asegurando una adherencia perfecta del mortero.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825255_20mtvm20v.webp,1,
+Simple,,Aspiradora,20MVC3600V1,MAXXT,Limpieza al Vacío,,,Presentación Única: 64.52,"Potencia tu productividad con la Aspiradora de MAXXT, la solución ideal para el área de Limpieza al Vacío.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 1600W | Capacidad contenedor: 8gal (30L) | Succión máxima: 70.5CFM. Su motor de alto rendimiento aspira polvo fino y residuos gruesos para dejar tu área impecable.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/20MVC3600V1.webp,1,
+Simple,,Extractor de polvo / Aspiradora,20MVC3800,MAXXT,Limpieza al Vacío,,,Presentación Única: 29.2,"Potencia tu productividad con el Extractor de polvo / Aspiradora de MAXXT, la solución ideal para el área de Limpieza al Vacío.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 1400W (Max 3800W) | Capacidad contenedor: 10.56gal (40L) | Succión máxima: 160CFM. Mantiene tu espacio de trabajo libre de partículas nocivas gracias a su potente capacidad de succión industrial.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1774909361_extractor_de_po.webp,1,
+Simple,,Ranuradora de pared,20MWC1700,MAXXT,Línea de Concreto,,,Presentación Única: 67.84,"Potencia tu productividad con la Ranuradora de pared de MAXXT, la solución ideal para el área de Línea de Concreto.
+
+Ofrece un rendimiento superior con las siguientes características: Fuerza: 1700W | Velocidad: 7000r\/min | Disco: 6"" (150mm) | Profundidad de corte: 10-50mm. Realiza canales limpios para tuberías y cableado en un solo paso, optimizando el tiempo de instalación.
+
+Toma el poder en tus manos con el respaldo de MAXXT Ecuador. Disfruta de 1 año de garantía contra defectos de fábrica y asesoría técnica especializada.",img_catalogo/webp_1796825257_20mwc1700.webp,1,
+Simple,,Disco de fieltro para estirado,20MWFWDW120,MAXXT,Accesorios,,,Presentación Única: 43.76,"Optimiza el uso de tus herramientas con el Disco de fieltro para estirado, un accesorio original de MAXXT.
+
+Especificaciones técnicas: Rueda: 120X100 | Abertura: 19mm | Material principal: Wool felt. Indispensable para trabajos de pulido final que requieren el máximo brillo como espejos.
+
+MAXXT Ecuador te ofrece calidad comprobada y repuestos originales para que tu trabajo no se detenga.",img_catalogo/webp_1796825258_20mwfwdw120.webp,1,
+Simple,,Pala punta redonda mango largo,20PALA01,IMPLED,Herramientas Manuales,,,Presentación Única: ,Hoja acero alta resistencia. Excavación terrenos duros. Mango largo ergonómico antideslizante.,img_catalogo/20PALA01.png,1,
+Simple,,Pala punta cuadrada,20PALA02,IMPLED,Herramientas Manuales,,,Presentación Única: ,Hoja acero alta resistencia. Carga materiales. Mango corto tipo D. Manipulación precisa.,img_catalogo/webp_1796825259_20pala02.webp,1,
+Simple,,Perforadora hidráulica,20PERHI01,IMPLED,Herramientas,,,Presentación Única: 23.99,"Presión 6 toneladas, garganta 70mm. Perfora hierro 1.5mm y acero inox 1mm. Incluye 5 matrices.",img_catalogo/webp_1780587027_perforadora_hid.webp,1,
+Simple,,Perforadora Manual,20PERHI02,IMPLED,Herramientas,,,Presentación Única: 23.99,"Punzón 28mm-34mm-1mm, incluye estuche.",img_catalogo/webp_1780587014_perforadora_man.webp,1,
+Simple,,Pintura para cubierta de fibrocemento Eternit 1 GL,20PFIB28,IMPLED,Acabados,,,Presentación Única: 23.99,Pintura para cubierta de fibrocemento Eternit 1 GL.,img_catalogo/webp_1780582952_pintura_para_cu.webp,1,
+Simple,,Pintura para cubierta de fibrocemento Eternit caneca 5 GL,20PFIB29,IMPLED,Acabados,,,Presentación Única: 23.99,Pintura para cubierta de fibrocemento Eternit caneca 5 GL.,img_catalogo/webp_1780582909_pintura_para_cu.webp,1,
+Simple,,Pintura Unacapa Knauf 1gl,20PINTIC,IMPLED,Acabados,,,Presentación Única: 23.99,"Es una pintura estireno - acrílica tipo 2, diseñada con alta tecnología que brinda un excelente cubrimiento, rendimiento, nivelación, durabilidad, lavabilidad y protección contra hongos y moho.",img_catalogo/webp_1780583066_pintura_unacapa.webp,1,
+Simple,,Pintura Unacapa Knauf 26.5 kg,20PINTKG,IMPLED,Acabados,,,Presentación Única: 23.99,"Es una pintura estireno - acrílica tipo 2, diseñada con alta tecnologia que brinda un excelente cubrimiento, rendimiento, nivelación, durabilidad, lavabilidad y protección contra hongos y moho.",img_catalogo/webp_1780583027_pintura_unacapa.webp,1,
+Simple,,Pistola de impacto tirilla STD - A301,20PIST02,IMPLED,Herramientas,,,Presentación Única: 23.99,"Semiautomática, acero alta calidad para concreto/madera/acero. Calibre 27. Usa fulminantes de 10 cartuchos.",img_catalogo/webp_1780586970_pistola_de_impa.webp,1,
+Simple,,Pistola de impacto tiro a tiro A307,20PIST03,IMPLED,Herramientas,,,Presentación Única: 23.99,"Acero alta calidad. Fijaciones en concreto, madera o acero. Diseño ergonómico. Calibre 22. Clavos desde 1"".",img_catalogo/webp_1780586958_pistola_de_impa.webp,1,
+Simple,,Pistola para silicona,20PIST05,IMPLED,Pistolas de Silicona,,,Presentación Única: ,Estructura acero alta resistencia. Aplicación silicona sellador. Mecanismo gatillo ergonómico antideslizante. Compatible cartuchos estándar calafateo.,img_catalogo/webp_1796825260_20pist05.webp,1,
+Simple,,Playo plomero,20PLAYPLOM01,IMPLED,Herramientas Manuales,,,Presentación Única: ,"Acero forjado alta resistencia. Sujeción tuberías. Mango ergonómico antideslizante. Tamaño 10"" / 255mm. trabajo plomería.",img_catalogo/20PLAYPLOM01.png,1,
+Simple,,Playo plomero,20PLAYPLOM02,IMPLED,Herramientas Manuales,,,Presentación Única: ,"Acero forjado alta resistencia. Sujeción tuberías. Mango ergonómico aislante antideslizante. Tamaño 10"". Trabajo plomería profesional.",img_catalogo/webp_1796825261_20playplom02.webp,1,
+Simple,,"Playo de presión 10"" / 250 mm",20PLAYPRES01,IMPLED,Herramientas Manuales,,,Presentación Única: ,"Sujeción firme piezas. Mango recubierto goma ergonómico. Tamaño 10"" / 250mm. Mordaza curva.",img_catalogo/webp_1796825262_20playpres01.webp,1,
+Simple,,Porta electrodos 500A,20PORTELEC01,IMPLED,Accesorios,,,500A: ,Cobre alta conductividad. Sujeción segura electrodos. Mango aislante ergonómico antideslizante. Capacidades 500A y 800A. Soldadura profesional.,img_catalogo/webp_1796825262_20portelec01.webp,1,
+Simple,,Porta electrodos 800A,20PORTELEC02,IMPLED,Accesorios,,,800A: ,Porta electrodos 800 A para soldadura por arco. Pinza robusta y mango aislante para electrodos convencionales.,img_catalogo/webp_1796825263_20portelec02.webp,1,
+Simple,,Porta electrodo de cobre 300A,20PORTELEC03,IMPLED,Accesorios,,,Presentación Única: ,Cobre alta conductividad. Sujeción segura electrodos. Mango aislante ergonómico antideslizante. Capacidad 300A. Soldadura tipo americana.,img_catalogo/webp_1796825263_20portelec03.webp,1,
+Simple,,Punzonadora perfiles,20PUNZAD,IMPLED,Herramientas Drywall,,,Presentación Única: 23.99,Une perfiles drywall de forma segura y permanente. Reduce uso de tornillos. Acero alta dureza y resistencia.,img_catalogo/webp_1780526085_punzonadora_per.webp,1,
+Simple,,Raspador para gypsum,20RASP01,IMPLED,Herramientas Drywall,,,Presentación Única: 23.99,Cuchillas acero anticorrosivo. Elimina sobrante sin obstruir ni acumular polvo. Mango caucho antideslizante.,img_catalogo/webp_1780526108_raspador_para_g.webp,1,
+Simple,,Repuesto Estilete 18mm,20RCUCH02,IMPLED,Accesorios,,,Presentación Única: 23.99,Estuche con 10 cuchillas de repuesto acero SK5. Formato 18 X 100mm.,img_catalogo/webp_1780525888_repuesto_estile.webp,1,
+Simple,,Repuesto Estilete 19mm,20RCUCH03,IMPLED,Accesorios,,,Presentación Única: 23.99,Estuche con 10 cuchillas de repuesto acero SK5. Formato 2.4in x 0.75in x 1.25in.,img_catalogo/webp_1780525873_repuesto_estile.webp,1,
+Simple,,Remachadora manual,20REMSTUD,IMPLED,Herramientas Manuales,,,Presentación Única: ,"Estructura acero alta resistencia. Fijación remaches. Mango ergonómico antideslizante amarillo. Tamaño 10"" / 255mm.",img_catalogo/webp_1796825263_20remstud.webp,1,
+Simple,,Carbones n33 para lijadora paneles de yeso con extensión Maxxt,20REP0103020900,MAXXT,Accesorios,,,Presentación Única: ,lijadora paneles de yeso con extensión Maxxt,img_catalogo/webp_1796825264_20rep0103020900.webp,1,
+Simple,,Extensión 30 cm para pulverizadora 30cm,20REP0308071419,IMPLED,Accesorios,,,30cm: ,Extensión 30 cm para lanza de pulverizadora airless. Mayor alcance en muros y techos sin perder presión de trabajo.,img_catalogo/webp_1796825265_20rep0308071419.webp,1,
+Simple,,"Mango rodillo metal 9""",20RO05,IMPLED,Herramientas de Pintura,,,Presentación Única: 23.99,"Armazón intercambiable 9"". Facilita montaje/desmontaje de micro-fibra, felpa o espuma.",img_catalogo/webp_1780525833_mango_rodillo_m.webp,1,
+Simple,,"Repuesto rodillo 9"" 8mm",20RO06,IMPLED,Herramientas de Pintura,,,Presentación Única: 23.99,Micro-fibra afelpada para pinturas. Espesor 8mm.,img_catalogo/webp_1780586604_repuesto_rodill.webp,1,
+Simple,,"Repuesto rodillo 9"" 10mm",20RO07,IMPLED,Herramientas de Pintura,,,Presentación Única: 23.99,Micro-fibra afelpada para pinturas. Espesor 10mm.,img_catalogo/webp_1780525801_repuesto_rodill.webp,1,
+Simple,,"Zancos drywall 18"" a 30""",20SAN01,IMPLED,Herramientas Drywall,,,"20SAN01 - 18"" a 30"": 85.81
+20SAN01 - 24"" a 40"": 105.81","Altura ajustable 18""-30"". Aluminio industrial liviano. Soporta +250lbs, con suspensión para piernas.",img_catalogo/webp_1780587203_zancos_drywall_.webp,1,
+Simple,,"Zancos drywall 24"" a 40”",20SAN02,IMPLED,Herramientas Drywall,,,"24"" a 40”: ","Zancos drywall regulables de 24"" a 40"". Permiten trabajar techos y muros altos con mayor alcance y apoyo estable.",img_catalogo/20SAN02.webp,1,
+Simple,,Sierra circular de diamante,20SIEPGYP02,IMPLED,Abrasivos,,,Presentación Única: ,Segmento diamantado alta resistencia. Corte en piedra. Diámetro 150mm. Eje 22.2mm.,img_catalogo/webp_1796825265_20siepgyp02.webp,1,
+Simple,,Sierra cinta 13 x 0.65 mm 10/14 zc m42,20SIEPGYP03,MAXXT,Cortadoras,,,Presentacion única: ,"Hoja sierra cinta. Medidas 13x0.65mm. Dentado 10/14zc. Corte preciso metales. Repuesto sierra corte portátil. Se usa en cortadoras de cinta Maxxt
+
+DATOS TÉCNICOS:
+Hoja sierra cinta. Medidas 13x0.65mm. | Dentado 10/14zc. | Corte preciso metales. | Repuesto sierra corte portátil. | Se usa en cortadoras de cinta Maxxt",img_catalogo/webp_1796738455_sierra_cinta_13.webp,1,
+Simple,,Tarjeta de objetivo láser,20TARLASER,IMPLED,Herramientas de Medición,,,Presentación Única: 23.99,Mejora y aumenta 1.3 veces la visibilidad de la línea. Medidas en pulgadas y cm. Borde magnético.,img_catalogo/webp_1780591339_tarjeta_de_obje.webp,1,
+Simple,,"Tornillo p/plancha p/aguda #7x1 1/2""",20TEACP0713,IMPLED,Fijaciones,,,Presentación Única: 23.99,"para doble plancha yeso 5/8""",img_catalogo/webp_1780525607_tornillo_p_plan.webp,1,
+Simple,,"Tornillo p/estructura p/aguda cp #8x1/2""",20TEACP0813,IMPLED,Fijaciones,,,Presentación Única: 23.99,"Tornillo para estructura punta aguda #8x1/2"".",img_catalogo/webp_1780525692_tornillo_p_estr.webp,1,
+Simple,,"Tornillo p/estructura p/ broca cp #8x1/2""",20TEBCP0813,IMPLED,Fijaciones,,,Presentación Única: 23.99,"Tornillo para estructura punta broca #8x1/2"".",img_catalogo/webp_1780585754_tornillo_p_estr.webp,1,
+Simple,,"Tornillo p/broca fibrocemento #8x1 1/2""",20TEBPF0425,IMPLED,Fijaciones,,,Presentación Única: 23.99,para plancha fibrocemento 17-20mm,img_catalogo/webp_1780525405_tornillo_p_broc.webp,1,
+Simple,,"Tornillo p/broca fibrocemento #8x1""",20TEBPF0825,IMPLED,Fijaciones,,,Presentación Única: 23.99,para plancha fibrocemento 4-8mm,img_catalogo/webp_1780525519_tornillo_p_broc.webp,1,
+Simple,,"Tornillo p/broca fibrocemento #8x1 1/4""",20TEBPF0832,IMPLED,Fijaciones,,,Presentación Única: 23.99,para plancha fibrocemento 10-14mm,img_catalogo/webp_1780525503_tornillo_p_broc.webp,1,
+Simple,,"Tornillo p/estructura p/broca cp #8x1""",20TEPCP0825,IMPLED,Fijaciones,,,Presentación Única: 23.99,"Tornillo para estructura punta broca #8x1"".",img_catalogo/webp_1780585544_tornillo_p_estr.webp,1,
+Simple,,"Tornillo p/broca fibrocemento c/aleta #8x1 1/2""",20TFA0813,IMPLED,Fijaciones,,,Presentación Única: 23.99,para plancha fibrocemento 17-20mm,img_catalogo/webp_1780525386_tornillo_p_broc.webp,1,
+Simple,,"Tornillo p/broca fibrocemento c/aleta #8x1 1/4""",20TFA0832,IMPLED,Fijaciones,,,Presentación Única: 23.99,para fibrocemento 10-14mm,img_catalogo/webp_1780525422_tornillo_p_broc.webp,1,
+Simple,,Tijera de aviación corte recto jt -2-563,20TIJ03,IMPLED,Herramientas Manuales,,,Presentación Única: 23.99,"Corta metales y perfiles galvanizados. Formato 10""x250mm inoxidable. Mango ergonómico.",img_catalogo/webp_1780586685_tijera_de_aviac.webp,1,
+Simple,,"Tijera jardinería 8""",20TIJ04,IMPLED,Herramientas Manuales,,,Presentación Única: ,Acero templado alta resistencia. Corte vegetación. Mango ergonómico antideslizante. Tamaño 8 pulgadas.,img_catalogo/webp_1796825266_20tij04.webp,1,
+Simple,,Tijera para podar,20TIJ05,IMPLED,Herramientas Manuales,,,Presentación Única: ,Acero templado alta resistencia. Poda arbustos. Mangos ergonómicos antideslizantes. Corte preciso.,img_catalogo/webp_1796825267_20tij05.webp,1,
+Simple,,Tornillo P/plancha P/aguda en tirilla 6 x 1,20TORTLL,IMPLED,Fijaciones,,,Presentación Única: ,Caja x 1000 tornillos fosfatado Acelera instalación de yeso. en tiras plásticas de 50 unid.,img_catalogo/webp_1796825268_20tortll.webp,1,
+Simple,,"Tornillo p/plancha p/aguda #6x1""",20TPA0625,IMPLED,Fijaciones,,,Presentación Única: 23.99,"para plancha yeso 1/2""",img_catalogo/webp_1780585453_tornillo_p_plan.webp,1,
+Simple,,"Tornillo p/plancha p/aguda #7x1 1/4""",20TPA0632,IMPLED,Fijaciones,,,Presentación Única: 23.99,"para doble plancha yeso 1/2""",img_catalogo/webp_1780525625_tornillo_p_plan.webp,1,
+Simple,,"Tornillo p/plancha p/aguda #7x2""",20TPACP0702,IMPLED,Fijaciones,,,Presentación Única: 23.99,"para triple plancha yeso 1/2""",img_catalogo/webp_1780585506_tornillo_p_plan.webp,1,
+Simple,,"Tornillo p/pancha p/ broca 7x1""",20TPB0601,IMPLED,Fijaciones,,,Presentación Única: 23.99,galvanizado,img_catalogo/webp_1780525546_tornillo_p_panc.webp,1,
+Simple,,"Tornillo p/plancha p/broca 8x1 1/4""",20TPB0625,IMPLED,Fijaciones,,,Presentación Única: 23.99,galvanizado,img_catalogo/webp_1780525569_tornillo_p_plan.webp,1,
+Simple,,"Tornillo p/plancha aquapanel p/broca #8x1""",20TPBA0625,IMPLED,Fijaciones,,,Presentación Única: 23.99,"Tornillo para plancha aquapanel punta broca #8x1"".",img_catalogo/webp_1780525365_tornillo_p_plan.webp,1,
+Simple,,"Tornillo p/plancha aquapanel p/broca #8x1 1/2""",20TPBA0638,IMPLED,Fijaciones,,,Presentación Única: 23.99,"Tornillo para plancha aquapanel punta broca #8x1 1/2"".",img_catalogo/webp_1780525335_tornillo_p_plan.webp,1,

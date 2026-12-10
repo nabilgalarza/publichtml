@@ -11,8 +11,11 @@
 
     function getAbsoluteImgUrl(ruta) {
         if (!ruta) return 'favicon-app.png?v=5';
-        if (ruta.startsWith('http')) return ruta;
-        const limpia = ruta.replace(/^\.\//, '').replace(/^\//, '');
+        if (String(ruta).startsWith('http')) return ruta;
+        const limpia = String(ruta).replace(/^\.\//, '').replace(/^\//, '');
+        if (window.IMPROGYP_ASSET_ORIGIN && typeof improgypAssetUrl === 'function') {
+            return improgypAssetUrl(limpia);
+        }
         return getBaseUrl() + limpia;
     }
 
@@ -56,9 +59,13 @@
         const carrito = readCart();
         updateBadge(carrito);
 
+        const totalRow = document.getElementById('cart-total-row');
+        const mostrarPrecios = typeof improgypMostrarPrecios === 'function' && improgypMostrarPrecios();
         if (!carrito.length) {
-            container.innerHTML = '<div class="h-full flex flex-col items-center justify-center p-6 text-center text-slate-400"><i class="fa-solid fa-box-open text-4xl mb-3 text-slate-200"></i><p class="text-[13px] font-medium">Tu bolsa está vacía.</p><a href="productos.php" class="mt-3 text-[12px] font-bold text-[#0E75AE]">Ir a la tienda</a></div>';
+            const tienda = typeof improgypTiendaUrl === 'function' ? improgypTiendaUrl() : 'productos.php';
+            container.innerHTML = '<div class="h-full flex flex-col items-center justify-center p-6 text-center text-slate-400"><i class="fa-solid fa-box-open text-4xl mb-3 text-slate-200"></i><p class="text-[13px] font-medium">Tu bolsa está vacía.</p><a href="' + tienda + '" class="mt-3 text-[12px] font-bold text-[#0E75AE]">Ir a la tienda</a></div>';
             totalEl.textContent = '$0.00';
+            if (totalRow) totalRow.classList.add('hidden');
             return;
         }
 
@@ -88,7 +95,7 @@
                 <img src="${imgUrl}" class="cart-item-img" alt="" onerror="this.onerror=null;this.src='favicon-app.png?v=5';" ${imgClick}>
                 <div class="flex-grow min-w-0 pr-2">
                     <h4 class="text-[11px] font-bold text-slate-800 leading-tight mb-0.5 truncate">${item.nombre}</h4>
-                    <div class="text-[11px] text-[#1B263B] font-black">$${item.precioNum.toFixed(2)}</div>
+                    ${(mostrarPrecios && item.precioNum > 0) ? `<div class="text-[11px] text-[#1B263B] font-black">$${item.precioNum.toFixed(2)}</div>` : ''}
                 </div>
                 <div class="flex items-center gap-1 flex-shrink-0">${qtyControls}</div>
             </div>`;
@@ -96,6 +103,7 @@
 
         container.innerHTML = html;
         totalEl.textContent = '$' + subtotal.toFixed(2);
+        if (totalRow) totalRow.classList.toggle('hidden', !(mostrarPrecios && subtotal > 0));
         const badge = document.getElementById('cart-badge');
         if (badge) badge.textContent = totalQty > 99 ? '99+' : String(totalQty);
     }
@@ -103,7 +111,7 @@
     window.toggleCartDrawer = function toggleCartDrawer() {
         const drawer = document.getElementById('cart-drawer-overlay');
         if (!drawer) {
-            window.location.href = 'productos.php';
+            window.location.href = typeof improgypTiendaUrl === 'function' ? improgypTiendaUrl() : 'productos.php';
             return;
         }
         drawer.classList.toggle('show');

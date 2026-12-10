@@ -25,7 +25,7 @@
             <button type="button" id="bl-article-modal-copy" class="bl-article-modal-btn bl-article-modal-btn--ghost">
                 <i class="fa-solid fa-link"></i> Copiar enlace
             </button>
-            <a id="bl-article-modal-full" href="blog.php" class="bl-article-modal-btn bl-article-modal-btn--primary" target="_blank" rel="noopener">
+            <a id="bl-article-modal-full" href="<?= htmlspecialchars(function_exists('improgyp_publico_href') ? improgyp_publico_href('blog.php') : 'blog.php') ?>" class="bl-article-modal-btn bl-article-modal-btn--primary" target="_blank" rel="noopener">
                 Ver en el blog <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
         </div>

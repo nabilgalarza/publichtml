@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/security_headers.php';
+require_once __DIR__ . '/lib/origen_publico.php';
+improgyp_origen_cors();
 header('Content-Type: application/json; charset=utf-8');
 
 function cargarEnv($ruta) {

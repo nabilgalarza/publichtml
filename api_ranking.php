@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/security_headers.php';
+require_once __DIR__ . '/lib/origen_publico.php';
+improgyp_origen_cors();
 error_reporting(0);
 ini_set('display_errors', 0);
 // api_ranking.php - Endpoint para Sorting Inteligente y Prueba Social Real

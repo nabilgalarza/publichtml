@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/lib/origen_publico.php';
+improgyp_origen_cors();
 ini_set('display_errors', 0);
 session_start();
 $current_time = time();

@@ -32,7 +32,7 @@
         const data = {
             title: 'IMPROGYP | Herramientas profesionales',
             text: '¡Mira el catálogo IMPROGYP! Cotiza fácil por WhatsApp.',
-            url: window.location.origin + (window.IMPROGYP_BASE_URL || '') + '/productos.php'
+            url: new URL(typeof improgypTiendaUrl === 'function' ? improgypTiendaUrl() : 'productos.php', window.location.href).href
         };
         if (navigator.share) {
             navigator.share(data).catch(() => {});

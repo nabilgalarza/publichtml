@@ -8,7 +8,7 @@ if (empty($logos)) {
 
 $marqueeSeg = max(15, min(120, (int) ($sec['marquee_seg'] ?? 50)));
 ?>
-<section class="marcas-marquee-section max-w-[1200px] mx-auto px-6 py-12 md:py-16 border-t border-slate-100" aria-label="Marcas aliadas">
+<section class="marcas-marquee-section max-w-[1200px] mx-auto px-6 py-10 md:py-12 border-t border-slate-100" aria-label="Marcas aliadas">
     <?php include __DIR__ . '/landing_section_heading.php'; ?>
 
     <div class="marcas-marquee-wrap" style="--marcas-marquee-duration: <?= (int) $marqueeSeg ?>s;">
@@ -21,7 +21,7 @@ $marqueeSeg = max(15, min(120, (int) ($sec['marquee_seg'] ?? 50)));
                     <?php foreach ($logos as $logo): ?>
                     <div class="marcas-marquee-item">
                         <img
-                            src="<?= htmlspecialchars($logo['src']) ?>"
+                            src="<?= htmlspecialchars(improgyp_landing_img_url($logo['src'], $base_url ?? '')) ?>"
                             alt="<?= htmlspecialchars($logo['alt']) ?>"
                             class="marcas-marquee-logo"
                             loading="lazy"

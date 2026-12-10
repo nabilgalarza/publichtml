@@ -35,6 +35,9 @@
             if (/^https?:\/\//i.test(custom)) {
                 return custom;
             }
+            if (typeof improgypAssetUrl === 'function') {
+                return improgypAssetUrl(custom);
+            }
             return custom.startsWith('/') ? custom : custom;
         }
         const city = (loc.ciudad || '').trim();

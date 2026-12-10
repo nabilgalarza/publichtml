@@ -6,7 +6,7 @@
     min-height: 0;
 }
 
-/* CTAs home: ghost móvil, navy desktop */
+/* CTAs home: ghost móvil, outline desktop */
 .locales-home-cta--desktop {
     display: none;
 }
@@ -138,18 +138,19 @@
     flex: 1;
     padding: 12px 18px;
     border-radius: 12px;
-    border: none;
-    background: #1B263B;
-    color: #fff;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #1B263B;
     font-size: 12px;
     font-weight: 800;
     cursor: pointer;
     text-decoration: none;
-    transition: background 0.2s;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .locales-showroom-btn-primary:hover {
-    background: #0E75AE;
-    color: #fff;
+    background: #fff;
+    color: #0E75AE;
+    border-color: #0E75AE;
 }
 .locales-showroom-btn-wa {
     display: inline-flex;
@@ -229,15 +230,17 @@
     padding: 0.875rem 1.25rem;
     font-size: 12px;
     font-weight: 800;
-    color: #fff;
-    background: #1B263B;
-    border: none;
+    color: #1B263B;
+    background: #fff;
+    border: 1px solid #e2e8f0;
     border-radius: 14px;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .locales-showroom-cta:hover {
-    background: #0E75AE;
+    background: #fff;
+    color: #0E75AE;
+    border-color: #0E75AE;
 }
 
 @media (min-width: 768px) {

@@ -98,8 +98,12 @@ function escapeCheckoutHtml(str) {
 function getCheckoutImgUrl(ruta) {
     if (!ruta) return 'favicon-app.png?v=5';
     if (String(ruta).startsWith('http')) return ruta;
+    const limpia = String(ruta).replace(/^\.\//, '').replace(/^\//, '');
+    if (window.IMPROGYP_ASSET_ORIGIN && typeof improgypAssetUrl === 'function') {
+        return improgypAssetUrl(limpia);
+    }
     const base = typeof IMPROGYP_BASE_URL === 'string' ? IMPROGYP_BASE_URL : '';
-    return base + String(ruta).replace(/^\.\//, '').replace(/^\//, '');
+    return base + limpia;
 }
 
 /**
@@ -123,6 +127,7 @@ function renderCheckoutTotals(totals) {
     const baseEl = document.getElementById('checkout-base');
     const ivaEl = document.getElementById('checkout-iva');
     const totalEl = document.getElementById('checkout-total');
+    const totalsBlock = document.getElementById('checkout-totals-block');
     const metaText = (() => {
         const p = totals.lines === 1 ? 'producto' : 'productos';
         const u = totals.units === 1 ? 'unidad' : 'unidades';
@@ -137,6 +142,9 @@ function renderCheckoutTotals(totals) {
     if (totalEl) totalEl.textContent = totalStr;
     const barTotal = document.getElementById('checkout-mob-bar-total');
     if (barTotal) barTotal.textContent = totalStr;
+    const mostrarPrecios = typeof improgypMostrarPrecios === 'function' && improgypMostrarPrecios() && totals.base > 0;
+    if (totalsBlock) totalsBlock.classList.toggle('hidden', !mostrarPrecios);
+    if (barTotal) barTotal.classList.toggle('hidden', !mostrarPrecios);
 }
 
 function normalizeCityKey(str) {
@@ -559,6 +567,7 @@ function renderCheckoutList() {
         const meta = ref ? `REF ${ref}` : '';
         const itemKey = escapeCheckoutHtml(getCheckoutItemKey(item));
         const safeId = String(getCheckoutItemKey(item)).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const mostrarPrecioLinea = typeof improgypMostrarPrecios === 'function' && improgypMostrarPrecios() && unit > 0;
         return `<div class="checkout-item-row" data-item-key="${itemKey}">
             <img src="${img}" alt="" class="checkout-item-thumb" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5'">
             <div class="checkout-item-body">
@@ -570,10 +579,10 @@ function renderCheckoutList() {
                     <button type="button" class="checkout-qty-btn" onclick="changeCheckoutQty('${safeId}', 1)" aria-label="Aumentar cantidad">+</button>
                 </div>
             </div>
-            <div class="checkout-item-price-col">
+            ${mostrarPrecioLinea ? `<div class="checkout-item-price-col">
                 <div class="checkout-item-unit">${formatMoney(unit)} c/u</div>
                 <div class="checkout-item-line">${formatMoney(line)}</div>
-            </div>
+            </div>` : ''}
             <button type="button" class="checkout-item-remove" onclick="removeCheckoutItem('${safeId}')" title="Eliminar producto" aria-label="Eliminar producto">
                 <i class="fa-solid fa-trash-can"></i>
             </button>
@@ -710,16 +719,21 @@ function buildCheckoutWhatsAppMessage(contact, delivery, payment, items, totals)
     texto += waLabelValue('Forma de Pago', payment.label);
 
     texto += '\n' + waBold('PRODUCTOS:') + '\n';
+    const mostrarPrecios = typeof improgypMostrarPrecios === 'function' && improgypMostrarPrecios();
     (items || []).forEach((item) => {
         const qty = item.cantidad || 1;
-        const unit = (Number(item.precioNum) || 0).toFixed(2);
-        texto += `• ${qty}x ${item.nombre} ($${unit} c/u)\n`;
+        const unit = Number(item.precioNum) || 0;
+        texto += (mostrarPrecios && unit > 0)
+            ? `• ${qty}x ${item.nombre} ($${unit.toFixed(2)} c/u)\n`
+            : `• ${qty}x ${item.nombre}\n`;
     });
 
-    const ivaPct = getIvaPercentLabel();
-    texto += '\n' + waLabelValue('Subtotal (Neto)', `$${totals.base.toFixed(2)}`);
-    texto += waLabelValue(`IVA (${ivaPct}%)`, `$${totals.iva.toFixed(2)}`);
-    texto += waLabelValue('TOTAL ESTIMADO', `$${totals.total.toFixed(2)}`);
+    if (mostrarPrecios && totals.base > 0) {
+        const ivaPct = getIvaPercentLabel();
+        texto += '\n' + waLabelValue('Subtotal (Neto)', `$${totals.base.toFixed(2)}`);
+        texto += waLabelValue(`IVA (${ivaPct}%)`, `$${totals.iva.toFixed(2)}`);
+        texto += waLabelValue('TOTAL ESTIMADO', `$${totals.total.toFixed(2)}`);
+    }
     texto += '\nQuedo atento para confirmar y coordinar los detalles.';
     return texto;
 }
@@ -856,7 +870,8 @@ function trackCheckoutIniciado(items, totalEstimado) {
     }
     if (navigator.sendBeacon) {
         try {
-            navigator.sendBeacon('api_metricas.php', JSON.stringify({
+            const metricsUrl = typeof improgypApiUrl === 'function' ? improgypApiUrl('api_metricas.php') : 'api_metricas.php';
+            navigator.sendBeacon(metricsUrl, JSON.stringify({
                 e: 'Checkout Iniciado',
                 v: valor,
                 c: catPrincipal
@@ -871,6 +886,7 @@ function registrarPedidoPublicoSilent(items, totalEstimado) {
             total: totalEstimado,
             items: items.map((item) => ({
                 nombre: item.nombre,
+                codigo: item.codigo || '',
                 cantidad: item.cantidad,
                 precio: item.precioNum
             })),
@@ -879,7 +895,7 @@ function registrarPedidoPublicoSilent(items, totalEstimado) {
                 : 'checkout_modal'
         };
         const body = JSON.stringify(payload);
-        const url = 'api_pedido_publico.php';
+        const url = typeof improgypApiUrl === 'function' ? improgypApiUrl('api_pedido_publico.php') : 'api_pedido_publico.php';
         const opts = {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1125,7 +1141,7 @@ function initCheckoutMobSheet() {
 function openCheckoutModal() {
     const modal = document.getElementById('modal-checkout-header');
     if (!modal) {
-        window.location.href = 'productos.php';
+        window.location.href = typeof improgypTiendaUrl === 'function' ? improgypTiendaUrl() : 'productos.php';
         return;
     }
     const drawer = document.getElementById('cart-drawer-overlay');
@@ -1167,7 +1183,7 @@ function onCheckoutVisibilityRefresh() {
 function toggleCheckoutModal() {
     const modal = document.getElementById('modal-checkout-header');
     if (!modal) {
-        window.location.href = 'productos.php';
+        window.location.href = typeof improgypTiendaUrl === 'function' ? improgypTiendaUrl() : 'productos.php';
         return;
     }
     if (modal.classList.contains('hidden')) {
@@ -1187,7 +1203,7 @@ function improgypOpenCart(evt) {
     if (evt) evt.preventDefault();
     const modal = document.getElementById('modal-checkout-header');
     if (!modal) {
-        window.location.href = 'productos.php';
+        window.location.href = typeof improgypTiendaUrl === 'function' ? improgypTiendaUrl() : 'productos.php';
         return;
     }
     if (!modal.classList.contains('hidden')) {
@@ -1197,8 +1213,8 @@ function improgypOpenCart(evt) {
     loadCartItems();
     if (!cartItems.length) {
         showToastNotification('Tu bolsa está vacía. Te llevamos a la tienda.', 'info');
-        if (!/productos\.php/i.test(window.location.pathname)) {
-            setTimeout(() => { window.location.href = 'productos.php'; }, 900);
+        if (!/\/productos(\.php|\.html)?$/i.test(window.location.pathname)) {
+            setTimeout(() => { window.location.href = typeof improgypTiendaUrl === 'function' ? improgypTiendaUrl() : 'productos.php'; }, 900);
         }
         return;
     }

@@ -25,22 +25,23 @@
     function getAbsoluteImgUrl(ruta) {
         if (!ruta) return 'favicon-app.png?v=5';
         if (String(ruta).startsWith('http')) return ruta;
-        let rutaLimpia = String(ruta).replace(/^\.\//, '').replace(/^\//, '');
+        const rutaLimpia = String(ruta).replace(/^\.\//, '').replace(/^\//, '');
+        if (window.IMPROGYP_ASSET_ORIGIN && typeof improgypAssetUrl === 'function') {
+            return improgypAssetUrl(rutaLimpia);
+        }
         const base = (window.IMPROGYP_BASE_URL || '').replace(/\/$/, '');
         return base ? base + '/' + rutaLimpia : rutaLimpia;
     }
 
     function getWishlistPrice(prod) {
-        if (prod.precioNum != null && !isNaN(prod.precioNum)) {
-            return '$' + Number(prod.precioNum).toFixed(2);
-        }
+        if (typeof improgypMostrarPrecios !== 'function' || !improgypMostrarPrecios()) return '';
+        const directo = (typeof improgypPrecioNumero === 'function') ? improgypPrecioNumero(prod.precioNum) : 0;
+        if (directo > 0) return '$' + directo.toFixed(2);
         if (prod.presentaciones && prod.presentaciones.length) {
-            const raw = String(prod.presentaciones[0].precio || '').split('|')[0].trim();
-            if (raw) {
-                return raw.includes('$') ? raw : '$' + raw.replace(/[^0-9.]/g, '');
-            }
+            const n = improgypPrecioNumero(prod.presentaciones[0].precio);
+            if (n > 0) return '$' + n.toFixed(2);
         }
-        return 'Consultar';
+        return '';
     }
 
     function resolveWishlistHandlers() {
@@ -83,22 +84,25 @@
             const safeIdent = escapeJsString(ident);
             const imgUrl = getAbsoluteImgUrl(prod.imagen);
             const price = getWishlistPrice(prod);
+            const tienda = typeof improgypTiendaUrl === 'function'
+                ? improgypTiendaUrl('?p=' + encodeURIComponent(ident))
+                : 'productos.php?p=' + encodeURIComponent(ident);
             const openClick = handlers.open
                 ? `onclick="${handlers.open}('${safeIdent}')"`
-                : `onclick="location.href='productos.php?p=${encodeURIComponent(ident)}'"`;
+                : `onclick="location.href='${tienda}'"`;
             const removeClick = handlers.remove
                 ? `onclick="${handlers.remove}('${safeIdent}')"`
                 : '';
             const cartClick = handlers.addCart
                 ? `onclick="${handlers.addCart}('${safeIdent}')"`
-                : `onclick="location.href='productos.php?p=${encodeURIComponent(ident)}'"`;
+                : `onclick="location.href='${tienda}'"`;
 
             html += `<div class="wishlist-item group">
                 <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(prod.nombre)}" ${openClick} onerror="this.onerror=null; this.src='favicon-app.png?v=5';">
                 <div class="wishlist-item-info" ${openClick}>
                     <div class="wishlist-item-title">${escapeHtml(prod.nombre)}</div>
                     ${prod.codigo ? `<div class="wishlist-item-ref">REF: ${escapeHtml(prod.codigo)}</div>` : ''}
-                    <div class="wishlist-item-price">${escapeHtml(price)}</div>
+                    ${price ? `<div class="wishlist-item-price">${escapeHtml(price)}</div>` : ''}
                 </div>
                 <div class="wishlist-item-actions">
                     ${handlers.remove ? `<button type="button" ${removeClick} title="Eliminar"><i class="fa-solid fa-trash-can text-[10px]"></i></button>` : ''}

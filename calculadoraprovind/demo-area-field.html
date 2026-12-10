@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex" />
+  <title>Demo campo área · PROVIND Calculadora</title>
+  <link rel="stylesheet" href="vendor/fonts/inter.css" />
+  <link rel="stylesheet" href="app.css" />
+  <link rel="stylesheet" href="demo-area-field.css" />
+</head>
+<body class="demo-area-page">
+
+  <header class="demo-area-top">
+    <h1>Demo — destacar «Área a instalar»</h1>
+    <p>Solo maqueta local. <strong>No modifica</strong> <code>index.html</code> ni la app en uso. Compara en el teléfono y elige variante.</p>
+    <p class="demo-area-url">
+      MAMP: <a href="http://localhost:8888/improgyp/calculadoraprovind/demo-area-field.html">localhost<strong>:8888</strong>/improgyp/calculadoraprovind/demo-area-field.html</a>
+      — sin <code>:8888</code> suele fallar.
+    </p>
+    <nav class="demo-area-nav" aria-label="Ir a variante">
+      <a href="#actual">Actual</a>
+      <a href="#opt-a">A</a>
+      <a href="#opt-b">B</a>
+      <a href="#opt-c">C</a>
+      <a href="#opt-d">D</a>
+      <a href="#opt-e">E</a>
+      <a href="#opt-f">F</a>
+      <a href="#opt-g">G</a>
+      <a href="#opt-ad" class="is-rec">A+D</a>
+      <a href="#opt-af" class="is-rec">A+F</a>
+      <a href="#opt-adf" class="is-rec">A+D+F</a>
+    </nav>
+  </header>
+
+  <main class="demo-area-list">
+
+    <!-- Bloque reutilizable: área + chips -->
+    <!-- Actual -->
+    <section class="demo-variant" id="actual">
+      <div class="demo-variant-head">
+        <span class="demo-variant-tag">0</span>
+        <h2>Actual (producción hoy)</h2>
+        <p class="demo-variant-desc">Misma fila y peso visual que otros campos; chips seleccionados compiten con el área.</p>
+      </div>
+      <div class="demo-mini-card">
+        <section class="calc-card calc-card--inputs">
+          <div class="calc-field calc-field--row">
+            <div class="calc-field-copy">
+              <label class="calc-field-box-label" for="d0-area">Área a instalar (m²)</label>
+            </div>
+            <input type="text" class="calc-input-box" id="d0-area" value="253" readonly aria-readonly="true" />
+          </div>
+          <div class="calc-field">
+            <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+            <div class="demo-chip-group">
+              <div class="demo-chip is-on"><span>35,70 m²</span></div>
+              <div class="demo-chip"><span>18,85 m²</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="demo-variant" id="opt-a">
+      <div class="demo-variant-head">
+        <span class="demo-variant-tag">A</span>
+        <h2>Tarjeta celeste</h2>
+        <p class="demo-variant-desc">Rectángulo <code>#0d79b5</code>, bordes 10px, label blanco, input blanco (como sugeriste).</p>
+      </div>
+      <div class="demo-mini-card">
+        <section class="calc-card calc-card--inputs">
+          <div class="calc-field calc-field--row demo-area-hero-a">
+            <div class="calc-field-copy">
+              <label class="calc-field-box-label" for="da-area">Área a instalar (m²)</label>
+            </div>
+            <input type="text" class="calc-input-box" id="da-area" value="253" readonly aria-readonly="true" />
+          </div>
+          <div class="calc-field">
+            <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+            <div class="demo-chip-group">
+              <div class="demo-chip is-on"><span>35,70 m²</span></div>
+              <div class="demo-chip"><span>18,85 m²</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="demo-variant" id="opt-b">
+      <div class="demo-variant-head">
+        <span class="demo-variant-tag">B</span>
+        <h2>Franja suave</h2>
+        <p class="demo-variant-desc">Fondo celeste muy claro + borde izquierdo 3px. Menos “banner”, más discreto.</p>
+      </div>
+      <div class="demo-mini-card">
+        <section class="calc-card calc-card--inputs">
+          <div class="calc-field calc-field--row demo-area-hero-b">
+            <div class="calc-field-copy">
+              <label class="calc-field-box-label" for="db-area">Área a instalar (m²)</label>
+            </div>
+            <input type="text" class="calc-input-box" id="db-area" value="253" readonly aria-readonly="true" />
+          </div>
+          <div class="calc-field">
+            <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+            <div class="demo-chip-group">
+              <div class="demo-chip is-on"><span>35,70 m²</span></div>
+              <div class="demo-chip"><span>18,85 m²</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="demo-variant" id="opt-c">
+      <div class="demo-variant-head">
+        <span class="demo-variant-tag">C</span>
+        <h2>Solo input destacado</h2>
+        <p class="demo-variant-desc">Label igual que hoy; el número lleva borde celeste y halo. Cambio mínimo.</p>
+      </div>
+      <div class="demo-mini-card">
+        <section class="calc-card calc-card--inputs">
+          <div class="calc-field calc-field--row demo-area-hero-c">
+            <div class="calc-field-copy">
+              <label class="calc-field-box-label" for="dc-area">Área a instalar (m²)</label>
+            </div>
+            <input type="text" class="calc-input-box" id="dc-area" value="253" readonly aria-readonly="true" />
+          </div>
+          <div class="calc-field">
+            <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+            <div class="demo-chip-group">
+              <div class="demo-chip is-on"><span>35,70 m²</span></div>
+              <div class="demo-chip"><span>18,85 m²</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="demo-variant" id="opt-d">
+      <div class="demo-variant-head">
+        <span class="demo-variant-tag">D</span>
+        <h2>Micro «Paso 1»</h2>
+        <p class="demo-variant-desc">Etiqueta superior gris (ya existe <code>calc-step-label</code>) sin cambiar colores del bloque.</p>
+      </div>
+      <div class="demo-mini-card">
+        <section class="calc-card calc-card--inputs">
+          <div class="calc-field calc-field--row">
+            <div class="calc-field-copy">
+              <p class="calc-step-label">Paso 1</p>
+              <label class="calc-field-box-label" for="dd-area">Área a instalar (m²)</label>
+            </div>
+            <input type="text" class="calc-input-box" id="dd-area" value="253" readonly aria-readonly="true" />
+          </div>
+          <div class="calc-field">
+            <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+            <div class="demo-chip-group">
+              <div class="demo-chip is-on"><span>35,70 m²</span></div>
+              <div class="demo-chip"><span>18,85 m²</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="demo-variant" id="opt-e">
+      <div class="demo-variant-head">
+        <span class="demo-variant-tag">E</span>
+        <h2>Estado vacío (sin área)</h2>
+        <p class="demo-variant-desc">Input con borde discontinuo y fondo ámbar suave cuando aún no hay m² (alineado al badge «indica área»).</p>
+      </div>
+      <div class="demo-mini-card">
+        <section class="calc-card calc-card--inputs">
+          <div class="calc-field calc-field--row demo-area-hero-e">
+            <div class="calc-field-copy">
+              <label class="calc-field-box-label" for="de-area">Área a instalar (m²)</label>
+            </div>
+            <input type="text" class="calc-input-box" id="de-area" value="" placeholder="ej. 10" readonly aria-readonly="true" />
+          </div>
+          <div class="calc-field">
+            <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+            <div class="demo-chip-group">
+              <div class="demo-chip is-on"><span>35,70 m²</span></div>
+              <div class="demo-chip"><span>18,85 m²</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="demo-variant" id="opt-f">
+      <div class="demo-variant-head">
+        <span class="demo-variant-tag">F</span>
+        <h2>Separador de opciones</h2>
+        <p class="demo-variant-desc">Línea + «Opciones del sistema» entre área y chips (orden mental, área neutra).</p>
+      </div>
+      <div class="demo-mini-card">
+        <section class="calc-card calc-card--inputs">
+          <div class="calc-field calc-field--row">
+            <div class="calc-field-copy">
+              <label class="calc-field-box-label" for="df-area">Área a instalar (m²)</label>
+            </div>
+            <input type="text" class="calc-input-box" id="df-area" value="253" readonly aria-readonly="true" />
+          </div>
+          <div class="demo-options-split" role="presentation"><span>Opciones del sistema</span></div>
+          <div class="calc-field">
+            <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+            <div class="demo-chip-group">
+              <div class="demo-chip is-on"><span>35,70 m²</span></div>
+              <div class="demo-chip"><span>18,85 m²</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="demo-variant" id="opt-g">
+      <div class="demo-variant-head">
+        <span class="demo-variant-tag">G</span>
+        <h2>Bajar ruido de chips</h2>
+        <p class="demo-variant-desc">Área sin cambio; chips activos más suaves (menos halo). El foco sube sin tocar el campo.</p>
+      </div>
+      <div class="demo-mini-card">
+        <section class="calc-card calc-card--inputs demo-chips-soft">
+          <div class="calc-field calc-field--row">
+            <div class="calc-field-copy">
+              <label class="calc-field-box-label" for="dg-area">Área a instalar (m²)</label>
+            </div>
+            <input type="text" class="calc-input-box" id="dg-area" value="253" readonly aria-readonly="true" />
+          </div>
+          <div class="calc-field">
+            <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+            <div class="demo-chip-group">
+              <div class="demo-chip is-on"><span>35,70 m²</span></div>
+              <div class="demo-chip"><span>18,85 m²</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="demo-variant" id="opt-ad">
+      <div class="demo-variant-head">
+        <span class="demo-variant-tag is-rec">A+D</span>
+        <h2>Celeste + Paso 1</h2>
+        <p class="demo-variant-desc">Combinación recomendada ligera: hero celeste + jerarquía de flujo.</p>
+      </div>
+      <div class="demo-mini-card">
+        <section class="calc-card calc-card--inputs">
+          <div class="calc-field calc-field--row demo-area-hero-a">
+            <div class="calc-field-copy">
+              <p class="calc-step-label">Paso 1</p>
+              <label class="calc-field-box-label" for="dad-area">Área a instalar (m²)</label>
+            </div>
+            <input type="text" class="calc-input-box" id="dad-area" value="253" readonly aria-readonly="true" />
+          </div>
+          <div class="calc-field">
+            <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+            <div class="demo-chip-group">
+              <div class="demo-chip is-on"><span>35,70 m²</span></div>
+              <div class="demo-chip"><span>18,85 m²</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="demo-variant" id="opt-af">
+      <div class="demo-variant-head">
+        <span class="demo-variant-tag is-rec">A+F</span>
+        <h2>Celeste + separador</h2>
+        <p class="demo-variant-desc">Hero celeste y bloque de opciones claramente secundario.</p>
+      </div>
+      <div class="demo-mini-card">
+        <section class="calc-card calc-card--inputs">
+          <div class="calc-field calc-field--row demo-area-hero-a">
+            <div class="calc-field-copy">
+              <label class="calc-field-box-label" for="daf-area">Área a instalar (m²)</label>
+            </div>
+            <input type="text" class="calc-input-box" id="daf-area" value="253" readonly aria-readonly="true" />
+          </div>
+          <div class="demo-options-split" role="presentation"><span>Opciones del sistema</span></div>
+          <div class="calc-field">
+            <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+            <div class="demo-chip-group">
+              <div class="demo-chip is-on"><span>35,70 m²</span></div>
+              <div class="demo-chip"><span>18,85 m²</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="demo-variant" id="opt-adf">
+      <div class="demo-variant-head">
+        <span class="demo-variant-tag is-rec">A+D+F</span>
+        <h2>Propuesta completa</h2>
+        <p class="demo-variant-desc">Celeste + Paso 1 + separador. Opcional en producción: estado E solo cuando el campo está vacío.</p>
+      </div>
+      <div class="demo-mini-card">
+        <section class="calc-card calc-card--inputs demo-chips-soft">
+          <div class="calc-field calc-field--row demo-area-hero-a">
+            <div class="calc-field-copy">
+              <p class="calc-step-label">Paso 1</p>
+              <label class="calc-field-box-label" for="dadf-area">Área a instalar (m²)</label>
+            </div>
+            <input type="text" class="calc-input-box" id="dadf-area" value="253" readonly aria-readonly="true" />
+          </div>
+          <div class="demo-options-split" role="presentation"><span>Opciones del sistema</span></div>
+          <div class="calc-field">
+            <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+            <div class="demo-chip-group">
+              <div class="demo-chip is-on"><span>35,70 m²</span></div>
+              <div class="demo-chip"><span>18,85 m²</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="demo-variant" id="opt-adf-empty">
+      <div class="demo-variant-head">
+        <span class="demo-variant-tag is-rec">A+D+F+E</span>
+        <h2>Propuesta completa · vacío</h2>
+        <p class="demo-variant-desc">Misma propuesta con área sin rellenar (estilo E en el input blanco del bloque celeste).</p>
+      </div>
+      <div class="demo-mini-card">
+        <section class="calc-card calc-card--inputs demo-chips-soft">
+          <div class="calc-field calc-field--row demo-area-hero-a demo-area-hero-e">
+            <div class="calc-field-copy">
+              <p class="calc-step-label">Paso 1</p>
+              <label class="calc-field-box-label" for="dadfe-area">Área a instalar (m²)</label>
+            </div>
+            <input type="text" class="calc-input-box" id="dadfe-area" value="" placeholder="ej. 10" readonly aria-readonly="true" />
+          </div>
+          <div class="demo-options-split" role="presentation"><span>Opciones del sistema</span></div>
+          <div class="calc-field">
+            <div class="calc-field-label"><span>Lana de vidrio · formato</span></div>
+            <div class="demo-chip-group">
+              <div class="demo-chip is-on"><span>35,70 m²</span></div>
+              <div class="demo-chip"><span>18,85 m²</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

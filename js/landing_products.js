@@ -8,6 +8,7 @@
     let catalogoLanding = [];
     let catalogoReady = false;
     let currentIdent = null;
+    let modalVariantIndex = 0;
 
     function getBaseUrl() {
         return typeof IMPROGYP_BASE_URL === 'string' ? IMPROGYP_BASE_URL : '';
@@ -17,6 +18,9 @@
         if (!ruta) return 'favicon-app.png?v=5';
         if (String(ruta).startsWith('http')) return ruta;
         const limpia = String(ruta).replace(/^\.\//, '').replace(/^\//, '');
+        if (window.IMPROGYP_ASSET_ORIGIN && typeof improgypAssetUrl === 'function') {
+            return improgypAssetUrl(limpia);
+        }
         return getBaseUrl() + limpia;
     }
 
@@ -42,13 +46,37 @@
         return String(str || '').trim();
     }
 
+    function isProductVariable(prod) {
+        return !!(prod && prod.tipo === 'variable' && Array.isArray(prod.variantes) && prod.variantes.length);
+    }
+
     function productIdent(prod) {
+        if (isProductVariable(prod) && prod.slug) return String(prod.slug).trim();
         return (prod.codigo && String(prod.codigo).trim()) || prod.nombre;
+    }
+
+    function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function activeVariant(prod) {
+        if (!isProductVariable(prod)) return null;
+        return prod.variantes[modalVariantIndex] || prod.variantes[0] || null;
+    }
+
+    function cartIdentFor(prod) {
+        const variante = activeVariant(prod);
+        if (variante && variante.codigo) return String(variante.codigo).trim();
+        return productIdent(prod);
     }
 
     function findProduct(identificador) {
         const id = normalizeIdent(identificador);
         if (!id) return null;
+        for (const p of catalogoLanding) {
+            if (p.slug && normalizeIdent(p.slug) === id) return p;
+            if (isProductVariable(p) && p.variantes.some((v) => normalizeIdent(v.codigo) === id)) return p;
+        }
         const byCodigo = catalogoLanding.find((p) => p.codigo && normalizeIdent(p.codigo) === id);
         if (byCodigo) return byCodigo;
         const byNombre = catalogoLanding.filter((p) => p.nombre === id);
@@ -112,7 +140,8 @@
         if (prod.categoria) {
             params.set('cat', prod.categoria);
         }
-        return 'productos.php?' + params.toString();
+        const page = typeof improgypTiendaUrl === 'function' ? improgypTiendaUrl() : 'productos.php';
+        return page + '?' + params.toString();
     }
 
     function formatModalPrice(precio) {
@@ -170,8 +199,12 @@
     }
 
     function setModalPrice(text) {
+        const block = document.getElementById('modal-price-block');
         const el = document.getElementById('modal-price');
-        if (el) el.textContent = formatModalPrice(text);
+        const n = (typeof improgypPrecioNumero === 'function') ? improgypPrecioNumero(text) : 0;
+        const visible = (typeof improgypMostrarPrecios === 'function') && improgypMostrarPrecios() && n > 0;
+        if (block) block.classList.toggle('hidden', !visible);
+        if (el) el.textContent = visible ? formatModalPrice(text) : '';
     }
 
     window.cambiarPrecioModalLanding = function (precio, btn) {
@@ -190,44 +223,49 @@
         const content = document.getElementById('modal-related-content');
         const icon = document.getElementById('icon-toggle-related');
         if (!content || !icon) return;
+        const btn = document.getElementById('btn-toggle-related');
         const isHidden = content.classList.contains('hidden');
         if (isHidden) {
             content.classList.remove('hidden');
             icon.classList.add('rotate-180');
+            if (btn) btn.setAttribute('aria-expanded', 'true');
         } else {
             content.classList.add('hidden');
             icon.classList.remove('rotate-180');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
         }
     };
 
     function buildRelatedHTML(prod) {
-        const relacionados = catalogoLanding
-            .filter((p) => p.categoria === prod.categoria && productIdent(p) !== productIdent(prod))
-            .sort(() => 0.5 - Math.random())
-            .slice(0, 3);
+        const relacionados = (typeof window.improgypRelacionadosDivision === 'function')
+            ? window.improgypRelacionadosDivision(catalogoLanding, prod, productIdent)
+            : catalogoLanding
+                .filter((p) => p.categoria === prod.categoria && productIdent(p) !== productIdent(prod))
+                .sort(() => 0.5 - Math.random())
+                .slice(0, 2);
 
         if (!relacionados.length) return '';
 
         const items = relacionados.map((r) => {
-            const rIdentificador = (r.codigo || r.nombre).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const rIdentificador = productIdent(r).replace(/'/g, "\\'").replace(/"/g, '&quot;');
             const rImg = getAbsoluteImgUrl(r.imagen);
             return `
                 <div class="group cursor-pointer" onclick="abrirModalProductoLanding('${rIdentificador}')">
                     <div class="aspect-square bg-slate-50 rounded-xl p-2 mb-2 border border-slate-100 group-hover:border-[#1B263B]/30 transition-all">
-                        <img src="${rImg}" alt="" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform" onerror="this.onerror=null; this.src='favicon-app.png?v=5';">
+                        <img src="${rImg}" alt="" class="w-full h-full object-contain group-hover:scale-110 transition-transform" onerror="this.onerror=null; this.src='favicon-app.png?v=5';">
                     </div>
-                    <p class="text-[9px] font-bold text-slate-800 line-clamp-2 leading-tight">${r.nombre}</p>
+                    <p class="text-[12px] font-bold text-slate-800 line-clamp-2 leading-snug">${r.nombre}</p>
                 </div>`;
         }).join('');
 
         return `
-            <div class="mt-6 pt-5 border-t border-slate-100">
-                <button type="button" id="btn-toggle-related" onclick="toggleRelacionadosLanding()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-slate-50 to-white border border-slate-200 text-[#1B263B] font-black text-[12px] flex items-center justify-between hover:border-[#1B263B]/30 hover:shadow-md transition-all group uppercase tracking-widest">
-                    <span class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-amber-500/10 text-amber-600 flex items-center justify-center text-sm"><i class="fa-solid fa-wand-magic-sparkles"></i></span> Complementa tu kit</span>
-                    <i id="icon-toggle-related" class="fa-solid fa-chevron-down text-slate-400 group-hover:text-[#1B263B] transition-transform"></i>
+            <div class="mt-4 pt-4 border-t border-slate-100">
+                <button type="button" id="btn-toggle-related" onclick="toggleRelacionadosLanding()" aria-expanded="false" class="w-full py-1 flex items-center justify-between gap-3 text-left text-[13px] font-bold text-[#1B263B] group">
+                    <span>Complementa tu kit</span>
+                    <i id="icon-toggle-related" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform"></i>
                 </button>
-                <div id="modal-related-content" class="hidden mt-5 fade-in">
-                    <div class="grid grid-cols-3 gap-3">${items}</div>
+                <div id="modal-related-content" class="hidden mt-3 fade-in">
+                    <div class="grid grid-cols-2 gap-3">${items}</div>
                 </div>
             </div>`;
     }
@@ -304,20 +342,35 @@
         }
     };
 
+    window.seleccionarVarianteLanding = function (index) {
+        modalVariantIndex = index;
+        const prod = findProduct(currentIdent);
+        if (!prod) return;
+        pintarOpcionesModal(prod);
+    };
+
     window.agregarAlCarritoLanding = function (identificador) {
         const prod = findProduct(identificador || currentIdent);
         if (!prod) return;
-        const id = productIdent(prod);
+        const variantePedida = isProductVariable(prod)
+            ? prod.variantes.find((v) => normalizeIdent(v.codigo) === normalizeIdent(identificador))
+            : null;
+        const variante = variantePedida || activeVariant(prod);
+        const id = (variante && variante.codigo) ? String(variante.codigo).trim() : productIdent(prod);
         let carrito = readJson(CART_KEY);
         const idx = carrito.findIndex((c) => cartMatchesIdent(c, id));
         if (idx > -1) {
             carrito[idx].cantidad += 1;
         } else {
+            const precioVar = variante ? parsePrecio({ precio: variante.precio }) : 'Consultar';
+            const precioNum = precioVar !== 'Consultar'
+                ? (parseFloat(String(precioVar).replace(/[^0-9.]/g, '')) || 0)
+                : precioNumFromProd(prod);
             carrito.push({
-                nombre: prod.nombre,
-                codigo: prod.codigo || '',
-                imagen: prod.imagen,
-                precioNum: precioNumFromProd(prod),
+                nombre: (variante && variante.etiqueta) ? `${prod.nombre} — ${variante.etiqueta}` : prod.nombre,
+                codigo: (variante && variante.codigo) ? variante.codigo : (prod.codigo || ''),
+                imagen: (variante && variante.imagen) ? variante.imagen : prod.imagen,
+                precioNum: precioNum,
                 cantidad: 1,
             });
         }
@@ -356,12 +409,18 @@
         await loadCatalogo();
         const prod = findProduct(identificador);
         if (!prod) {
-            window.location.href = 'productos.php?p=' + encodeURIComponent(identificador);
+            window.location.href = (typeof improgypTiendaUrl === 'function' ? improgypTiendaUrl('?p=' + encodeURIComponent(identificador)) : 'productos.php?p=' + encodeURIComponent(identificador));
             return;
         }
 
         const shopUrl = buildProductosShopUrl(prod);
         currentIdent = productIdent(prod);
+        if (isProductVariable(prod)) {
+            const vi = prod.variantes.findIndex((v) => normalizeIdent(v.codigo) === normalizeIdent(identificador));
+            modalVariantIndex = vi >= 0 ? vi : 0;
+        } else {
+            modalVariantIndex = 0;
+        }
         if (typeof window.improgypTrackEvent === 'function') {
             window.improgypTrackEvent('Ver Producto', prod.nombre, prod.categoria || 'General');
         }
@@ -369,42 +428,19 @@
         if (!modal) return;
 
         document.getElementById('modal-title').textContent = prod.nombre;
-        document.getElementById('modal-cat').textContent = prod.categoria || '';
-        document.getElementById('modal-marca-label').textContent = prod.marca || 'IMPROGYP';
-
-        const skuEl = document.getElementById('modal-sku-label');
-        if (prod.codigo) {
-            skuEl.textContent = 'REF: ' + prod.codigo;
-            skuEl.classList.remove('hidden');
-        } else {
-            skuEl.textContent = '';
-            skuEl.classList.add('hidden');
+        const catEl = document.getElementById('modal-cat');
+        if (catEl) {
+            catEl.textContent = prod.categoria || '';
+            catEl.classList.toggle('hidden', !prod.categoria);
         }
-
-        document.getElementById('modal-img').src = getAbsoluteImgUrl(prod.imagen);
+        document.getElementById('modal-marca-label').textContent = prod.marca || 'IMPROGYP';
 
         const descEl = document.getElementById('modal-desc');
         if (descEl) {
             descEl.textContent = prod.desc_larga ? prod.desc_larga : 'Sin descripción adicional.';
         }
 
-        let presHTML = '';
-        let precioInicial = 'Consultar';
-        if (prod.presentaciones && prod.presentaciones.length) {
-            prod.presentaciones.forEach((pres, index) => {
-                const precioLimpio = parsePrecio(pres);
-                if (index === 0) precioInicial = precioLimpio;
-                const activeClass = index === 0
-                    ? 'bg-[#1B263B] text-white border-[#1B263B]'
-                    : 'bg-white text-slate-500 border-slate-200 hover:border-[#1B263B] hover:text-[#1B263B]';
-                const safePrecio = precioLimpio.replace(/'/g, "\\'");
-                presHTML += `<button type="button" class="px-3 py-1.5 border rounded-lg text-[11px] font-bold transition-colors ${activeClass}" onclick="cambiarPrecioModalLanding('${safePrecio}', this)">${pres.opcion}</button>`;
-            });
-        } else {
-            presHTML = '<span class="text-[11px] text-slate-400 italic">Presentación única</span>';
-        }
-        document.getElementById('modal-presentations').innerHTML = presHTML;
-        setModalPrice(precioInicial);
+        pintarOpcionesModal(prod);
 
         const shopBtn = document.getElementById('modal-btn-shop');
         if (shopBtn) {
@@ -413,7 +449,7 @@
 
         setupModalShare(prod, shopUrl);
         updateModalWishlistBtn(prod);
-        updateModalAddBtn(currentIdent);
+        updateModalAddBtn(cartIdentFor(prod));
 
         const relatedContainer = document.getElementById('modal-related-container');
         if (relatedContainer) {
@@ -443,7 +479,63 @@
             document.body.style.overflow = '';
         }, 300);
         currentIdent = null;
+        modalVariantIndex = 0;
     };
+
+    function pintarOpcionesModal(prod) {
+        const label = document.getElementById('modal-options-label');
+        const skuEl = document.getElementById('modal-sku-label');
+        const imgEl = document.getElementById('modal-img');
+        let presHTML = '';
+        let precioInicial = 'Consultar';
+        let imagen = prod.imagen;
+        let codigo = prod.codigo || '';
+
+        if (isProductVariable(prod)) {
+            if (label) label.textContent = 'Medidas disponibles';
+            const variante = activeVariant(prod);
+            prod.variantes.forEach((v, index) => {
+                const activeClass = index === modalVariantIndex
+                    ? 'bg-[#1B263B] text-white border-[#1B263B]'
+                    : 'bg-white text-slate-500 border-slate-200 hover:border-[#1B263B] hover:text-[#1B263B]';
+                presHTML += `<button type="button" class="px-3 py-1.5 border rounded-lg text-[11px] font-bold transition-colors ${activeClass}" onclick="seleccionarVarianteLanding(${index})">${escapeHtml(v.etiqueta || v.codigo || '')}</button>`;
+            });
+            if (variante) {
+                precioInicial = parsePrecio({ precio: variante.precio });
+                if (variante.imagen) imagen = variante.imagen;
+                codigo = variante.codigo || '';
+            }
+        } else if (prod.presentaciones && prod.presentaciones.length) {
+            if (label) label.textContent = 'Presentaciones disponibles';
+            prod.presentaciones.forEach((pres, index) => {
+                const precioLimpio = parsePrecio(pres);
+                if (index === 0) precioInicial = precioLimpio;
+                const activeClass = index === 0
+                    ? 'bg-[#1B263B] text-white border-[#1B263B]'
+                    : 'bg-white text-slate-500 border-slate-200 hover:border-[#1B263B] hover:text-[#1B263B]';
+                const safePrecio = precioLimpio.replace(/'/g, "\\'");
+                presHTML += `<button type="button" class="px-3 py-1.5 border rounded-lg text-[11px] font-bold transition-colors ${activeClass}" onclick="cambiarPrecioModalLanding('${safePrecio}', this)">${escapeHtml(pres.opcion)}</button>`;
+            });
+        } else {
+            if (label) label.textContent = 'Presentaciones disponibles';
+            presHTML = '<span class="text-[11px] text-slate-400 italic">Presentación única</span>';
+        }
+
+        const presEl = document.getElementById('modal-presentations');
+        if (presEl) presEl.innerHTML = presHTML;
+        if (skuEl) {
+            if (codigo) {
+                skuEl.textContent = 'REF: ' + codigo;
+                skuEl.classList.remove('hidden');
+            } else {
+                skuEl.textContent = '';
+                skuEl.classList.add('hidden');
+            }
+        }
+        if (imgEl) imgEl.src = getAbsoluteImgUrl(imagen);
+        setModalPrice(precioInicial);
+        updateModalAddBtn(cartIdentFor(prod));
+    }
 
     window.abrirModalProducto = window.abrirModalProductoLanding;
     window.cerrarModalProducto = window.cerrarModalProductoLanding;

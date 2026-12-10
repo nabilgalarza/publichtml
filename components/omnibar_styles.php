@@ -56,7 +56,13 @@
         bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
         pointer-events: none;
     }
-    .omni-bar-container .glass-panel { pointer-events: auto; }
+    .omni-bar-container .glass-panel,
+    .omni-bar-container .omni-mobile-bar { pointer-events: auto; }
+    .omni-mobile-bar {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+    }
     @media (min-width: 768px) {
         .omni-bar-container { display: none !important; }
     }
@@ -76,11 +82,13 @@
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
         z-index: 1990;
         opacity: 0;
+        visibility: hidden;
         pointer-events: none;
         transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
     .ai-bubble.show {
         opacity: 1;
+        visibility: visible;
         pointer-events: auto;
         transform: translateX(-50%) translateY(0);
     }

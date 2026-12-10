@@ -19,7 +19,7 @@ $h = improgyp_landing_section_heading($sec);
                             <?php endif; ?>
                         </h2>
                         <?php if ($h['sub'] !== ''): ?>
-                        <p class="text-slate-500 text-sm md:text-base mt-3 leading-relaxed"><?= htmlspecialchars($h['sub']) ?></p>
+                        <p class="text-slate-500 text-base md:text-lg mt-3 leading-relaxed"><?= htmlspecialchars($h['sub']) ?></p>
                         <?php endif; ?>
                     </div>
                     <?php else: ?>
@@ -27,13 +27,13 @@ $h = improgyp_landing_section_heading($sec);
                         <p class="locales-premium-eyebrow">Cerca de ti</p>
                         <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight"><?= htmlspecialchars($titulo) ?></h2>
                         <?php if ($sub): ?>
-                        <p class="text-slate-500 text-sm md:text-base mt-3 leading-relaxed"><?= htmlspecialchars($sub) ?></p>
+                        <p class="text-slate-500 text-base md:text-lg mt-3 leading-relaxed"><?= htmlspecialchars($sub) ?></p>
                         <?php endif; ?>
                     </div>
                     <?php endif; ?>
 
                     <div id="home-nearest-location-widget" class="locales-premium-widget locales-showroom-widget min-h-[120px]">
-                        <p class="text-sm text-slate-400 font-medium">Cargando sucursal más cercana…</p>
+                        <p class="text-base text-slate-400 font-medium">Cargando sucursal más cercana…</p>
                     </div>
 
                     <button type="button" onclick="typeof abrirModalLocales==='function'&&abrirModalLocales()" class="locales-premium-ghost-btn w-full locales-home-cta locales-home-cta--mobile">

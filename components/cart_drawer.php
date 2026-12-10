@@ -10,7 +10,7 @@
         </div>
         <div id="cart-items-container" class="flex-grow overflow-y-auto custom-scrollbar bg-slate-50/50 p-2"></div>
         <div class="p-4 bg-white border-t border-slate-200 shadow-[0_-10px_20px_rgba(0,0,0,0.02)]">
-            <div class="flex justify-between items-center mb-3">
+            <div id="cart-total-row" class="flex justify-between items-center mb-3">
                 <span class="text-[13px] font-bold text-slate-500">Total Estimado</span>
                 <span class="text-xl font-black text-slate-800" id="cart-subtotal">$0.00</span>
             </div>

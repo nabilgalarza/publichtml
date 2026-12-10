@@ -1,0 +1,264 @@
+/**
+ * Demo local: destacar campo «Área a instalar» — variantes A–G y combinaciones.
+ * Solo usado en demo-area-field.html (no producción).
+ */
+.demo-area-page {
+  --provind-celeste: #0d79b5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  color: #0f172a;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 0%, rgba(14, 117, 174, 0.14), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(27, 38, 59, 0.1), transparent 45%),
+    #e8eef3;
+}
+
+.demo-area-top {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 12px 12px 10px;
+  background: rgba(232, 238, 243, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e2e8f0;
+}
+.demo-area-top h1 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #1b263b;
+  letter-spacing: -0.02em;
+}
+.demo-area-top > p {
+  margin: 0 0 10px;
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.35;
+}
+.demo-area-url {
+  margin: 0 0 10px !important;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  font-size: 10px;
+  line-height: 1.45;
+  word-break: break-all;
+}
+.demo-area-url a {
+  color: var(--provind-celeste);
+  font-weight: 700;
+}
+.demo-area-nav {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.demo-area-nav::-webkit-scrollbar {
+  display: none;
+}
+.demo-area-nav a {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  color: #475569;
+  text-decoration: none;
+}
+.demo-area-nav a.is-rec {
+  border-color: var(--provind-celeste);
+  color: var(--provind-celeste);
+}
+
+.demo-area-list {
+  padding: 12px 10px 40px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.demo-variant {
+  margin-bottom: 22px;
+  scroll-margin-top: 120px;
+}
+.demo-variant-head {
+  margin-bottom: 8px;
+}
+.demo-variant-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #1b263b;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  vertical-align: middle;
+}
+.demo-variant-tag.is-rec {
+  background: var(--provind-celeste);
+}
+.demo-variant-head h2 {
+  display: inline;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 900;
+  color: #1b263b;
+  vertical-align: middle;
+}
+.demo-variant-desc {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.demo-mini-card {
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.demo-mini-card .calc-card--inputs {
+  border-radius: 16px;
+  box-shadow: none;
+  border: none;
+}
+
+/* Chips simplificados (competencia visual) */
+.demo-chip-group {
+  display: flex;
+  width: 100%;
+  gap: 6px;
+}
+.demo-chip {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.demo-chip span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f1f5f9;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  text-align: center;
+}
+.demo-chip.is-on span {
+  background: rgba(14, 117, 174, 0.12);
+  border-color: #0e75ae;
+  color: #0e75ae;
+  box-shadow: 0 0 0 2px rgba(14, 117, 174, 0.12);
+}
+.demo-chips-soft .demo-chip.is-on span {
+  background: rgba(14, 117, 174, 0.07);
+  border-color: rgba(14, 117, 174, 0.35);
+  color: #0e75ae;
+  box-shadow: none;
+  font-weight: 700;
+}
+
+.demo-options-split {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 12px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+.demo-options-split::before,
+.demo-options-split::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+/* ── A: tarjeta celeste ── */
+.demo-area-hero-a {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--provind-celeste);
+}
+.demo-area-hero-a.calc-field--row {
+  margin-bottom: 14px;
+}
+.demo-area-hero-a .calc-field-box-label {
+  color: #fff;
+}
+.demo-area-hero-a .calc-input-box {
+  background: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #0f172a;
+}
+.demo-area-hero-a .calc-input-box:focus {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+.demo-area-hero-a .calc-step-label {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ── B: franja suave + borde izquierdo ── */
+.demo-area-hero-b {
+  margin: 0 0 14px;
+  padding: 10px 12px 10px 11px;
+  border-radius: 10px;
+  background: rgba(13, 121, 181, 0.08);
+  border-left: 3px solid var(--provind-celeste);
+}
+.demo-area-hero-b.calc-field--row {
+  margin-bottom: 14px;
+}
+.demo-area-hero-b .calc-field-box-label {
+  color: #0c4a6e;
+}
+
+/* ── C: solo input destacado ── */
+.demo-area-hero-c .calc-input-box {
+  background: #fff;
+  border-color: var(--provind-celeste);
+  box-shadow: 0 0 0 2px rgba(13, 121, 181, 0.14);
+}
+
+/* ── D: usa calc-step-label en HTML (sin extra CSS) ── */
+
+/* ── E: estado vacío (sin área) ── */
+.demo-area-hero-e .calc-input-box {
+  border-style: dashed;
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(255, 251, 235, 0.85);
+}
+.demo-area-hero-e .calc-input-box::placeholder {
+  color: #b45309;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Vacío dentro de tarjeta celeste (combo A + E) */
+.demo-area-hero-a.demo-area-hero-e .calc-input-box {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.95);
+  background: #fff;
+}
+.demo-area-hero-a.demo-area-hero-e .calc-input-box::placeholder {
+  color: #b45309;
+}
+
+/* ── Combos heredan A cuando llevan demo-area-hero-a ── */
