@@ -3,6 +3,10 @@
 /**
  * Rellena Descripcion vacías en catalogo_IMPROGYP_maestro.csv (cabeceras + simples).
  */
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit;
+}
 define('IMPROGYP_ROOT', dirname(__DIR__));
 $csvPath = $argv[1] ?? IMPROGYP_ROOT . '/docs/catalogo_IMPROGYP_maestro.csv';
 

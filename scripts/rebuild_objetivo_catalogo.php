@@ -3,6 +3,10 @@
 /**
  * Reconstruye catalogo_IMPROGYP_objetivo.json y maestro.csv según familias variable.
  */
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit;
+}
 define('IMPROGYP_ROOT', dirname(__DIR__));
 require_once IMPROGYP_ROOT . '/lib/catalogo_objetivo_variables_config.php';
 require_once IMPROGYP_ROOT . '/lib/bulk_catalogo_maestro.php';

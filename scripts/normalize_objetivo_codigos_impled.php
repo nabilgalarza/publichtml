@@ -3,6 +3,10 @@
 /**
  * Alinea codigos en catalogo_IMPROGYP_objetivo.json con IMPLED-Tabla 1.csv.
  */
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit;
+}
 define('IMPROGYP_ROOT', dirname(__DIR__));
 require_once IMPROGYP_ROOT . '/lib/catalogo_codigos_impled_map.php';
 

@@ -24,6 +24,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+require_once __DIR__ . '/lib/cupo_publico.php';
+$cupoAsesoria = improgyp_cupo_permite('asesoria:' . improgyp_ip_cliente(), 5, 30);
+if (!$cupoAsesoria['ok']) {
+    http_response_code(429);
+    header('Retry-After: ' . (int) $cupoAsesoria['retry']);
+    echo json_encode(['status' => 'error', 'message' => 'Demasiadas solicitudes. Espera un momento e intenta de nuevo.']);
+    exit;
+}
+
 $nombre = trim($_POST['nombre'] ?? '');
 $telefono = trim($_POST['telefono'] ?? '');
 $email = trim($_POST['email'] ?? '');

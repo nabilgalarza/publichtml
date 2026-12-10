@@ -2,7 +2,6 @@
 /**
  * api_blog_ai.php — Generación y mejora de artículos con Gemini (solo admin logueado).
  */
-session_start();
 require_once __DIR__ . '/security_headers.php';
 require_once __DIR__ . '/lib/copy_ia_helpers.php';
 header('Content-Type: application/json; charset=utf-8');

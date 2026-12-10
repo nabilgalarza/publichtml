@@ -44,7 +44,7 @@ if (($_POST['action'] ?? '') === 'actualizar_masivo_csv' && isset($_FILES['archi
             $delim = (strpos($first_line, ';') !== false) ? ';' : ',';
             rewind($handle);
 
-            $headers = fgetcsv($handle, 1000, $delim);
+            $headers = fgetcsv($handle, 0, $delim);
             if ($headers) {
                 require_once IMPROGYP_ROOT . '/lib/bulk_catalogo_maestro.php';
                 if (improgyp_bulk_csv_is_maestro(improgyp_bulk_csv_header_index($headers))) {
@@ -62,7 +62,7 @@ if (($_POST['action'] ?? '') === 'actualizar_masivo_csv' && isset($_FILES['archi
                 }
                 $idx = improgyp_bulk_csv_header_index($headers);
 
-                while (($data = fgetcsv($handle, 1000, $delim)) !== FALSE) {
+                while (($data = fgetcsv($handle, 0, $delim)) !== FALSE) {
                     try {
                         $id = isset($idx['id']) ? (int)($data[$idx['id']] ?? 0) : 0;
                         $nombre = isset($idx['nombre']) ? trim($data[$idx['nombre']] ?? '') : '';
@@ -177,6 +177,8 @@ if (($_POST['action'] ?? '') === 'actualizar_masivo_csv' && isset($_FILES['archi
             improgyp_checkout_config_path(),
             json_encode($cfgPrecios, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n"
         );
+        require_once IMPROGYP_ROOT . '/lib/estatico_export.php';
+        improgyp_exportar_estatico_en_segundo_plano();
         header('Location: dashboard.php?view=catalogo&msg=precios');
         exit;
     }
@@ -215,10 +217,15 @@ if (($_POST['action'] ?? '') === 'actualizar_masivo_csv' && isset($_FILES['archi
                     $finfo = finfo_open(FILEINFO_MIME_TYPE);
                     $mime = finfo_file($finfo, $tmp_name);
                     finfo_close($finfo);
-                    $valid_mimes = ['video/mp4', 'video/webm', 'video/quicktime', 'video/x-matroska'];
+                    $valid_mimes = [
+                        'video/mp4' => 'mp4',
+                        'video/webm' => 'webm',
+                        'video/quicktime' => 'mov',
+                        'video/x-matroska' => 'mkv',
+                    ];
                     
-                    if (in_array($mime, $valid_mimes)) {
-                        $ext = strtolower(pathinfo($_FILES['video_archivo']['name'][$i], PATHINFO_EXTENSION));
+                    if (isset($valid_mimes[$mime])) {
+                        $ext = $valid_mimes[$mime];
                         $nombre_archivo = "v_" . time() . "_" . $i . "." . $ext;
                         if (!is_dir(IMPROGYP_ROOT . '/ads_media')) mkdir(IMPROGYP_ROOT . '/ads_media', 0755, true);
                         
@@ -436,13 +443,25 @@ if (($_POST['action'] ?? '') === 'actualizar_masivo_csv' && isset($_FILES['archi
         $slug = blog_unique_slug($pdo, $titulo, $id);
         $portada = trim($_POST['portada_actual'] ?? 'favicon-app.png?v=5');
         if (!empty($_FILES['portada']['tmp_name']) && is_uploaded_file($_FILES['portada']['tmp_name'])) {
-            $dir = IMPROGYP_ROOT . '/uploads/blog';
-            if (!is_dir($dir)) mkdir($dir, 0755, true);
-            $ext = strtolower(pathinfo($_FILES['portada']['name'], PATHINFO_EXTENSION));
-            if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)) $ext = 'webp';
-            $fname = 'blog_' . time() . '_' . bin2hex(random_bytes(3)) . '.' . $ext;
-            if (move_uploaded_file($_FILES['portada']['tmp_name'], $dir . '/' . $fname)) {
-                $portada = 'uploads/blog/' . $fname;
+            $tmpPortada = $_FILES['portada']['tmp_name'];
+            $finfo = finfo_open(FILEINFO_MIME_TYPE);
+            $mimePortada = $finfo ? finfo_file($finfo, $tmpPortada) : '';
+            if ($finfo) {
+                finfo_close($finfo);
+            }
+            $portadaMimes = [
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/webp' => 'webp',
+                'image/gif' => 'gif',
+            ];
+            if (isset($portadaMimes[$mimePortada]) && @getimagesize($tmpPortada) !== false) {
+                $dir = IMPROGYP_ROOT . '/uploads/blog';
+                if (!is_dir($dir)) mkdir($dir, 0755, true);
+                $fname = 'blog_' . time() . '_' . bin2hex(random_bytes(3)) . '.' . $portadaMimes[$mimePortada];
+                if (move_uploaded_file($tmpPortada, $dir . '/' . $fname)) {
+                    $portada = 'uploads/blog/' . $fname;
+                }
             }
         }
         $data = [

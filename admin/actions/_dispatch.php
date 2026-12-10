@@ -28,6 +28,7 @@ $map = [
     'vaciar_catalogo' => 'catalogo.php',
     'crear_marca' => 'catalogo.php',
     'eliminar_marca' => 'catalogo.php',
+    'guardar_mostrar_precios' => 'catalogo.php',
     'eliminar_impulso_ad' => 'ads.php',
     'guardar_ad' => 'ads.php',
     'guardar_seo' => 'seo.php',

@@ -224,12 +224,12 @@ $articleCanonical = $articulo ? blog_seo_canonical_url($articulo['slug'], $base_
 
 <?php include __DIR__ . '/components/footer.php'; ?>
 <script>window.IMPROGYP_METRICS_PAGE = 'blog';</script>
-<script src="js/improgyp_metrics.js?v=<?= time() ?>"></script>
-<script src="js/header_actions.js?v=<?= time() ?>"></script>
-<script src="js/wishlist_dropdown.js?v=<?= time() ?>"></script>
-<script src="js/omnibar.js?v=<?= time() ?>"></script>
-<script src="js/landing_header.js?v=<?= time() ?>"></script>
-<script src="js/locales_showroom.js?v=<?= time() ?>"></script>
-<script src="js/landing_home.js?v=<?= time() ?>"></script>
+<script src="js/improgyp_metrics.js?v=<?= @filemtime(__DIR__ . '/js/improgyp_metrics.js') ?: 1 ?>"></script>
+<script src="js/header_actions.js?v=<?= @filemtime(__DIR__ . '/js/header_actions.js') ?: 1 ?>"></script>
+<script src="js/wishlist_dropdown.js?v=<?= @filemtime(__DIR__ . '/js/wishlist_dropdown.js') ?: 1 ?>"></script>
+<script src="js/omnibar.js?v=<?= @filemtime(__DIR__ . '/js/omnibar.js') ?: 1 ?>"></script>
+<script src="js/landing_header.js?v=<?= @filemtime(__DIR__ . '/js/landing_header.js') ?: 1 ?>"></script>
+<script src="js/locales_showroom.js?v=<?= @filemtime(__DIR__ . '/js/locales_showroom.js') ?: 1 ?>"></script>
+<script src="js/landing_home.js?v=<?= @filemtime(__DIR__ . '/js/landing_home.js') ?: 1 ?>"></script>
 </body>
 </html>

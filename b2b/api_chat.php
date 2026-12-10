@@ -56,22 +56,6 @@ if (count($_SESSION['chat_requests']) >= $max_requests_session) {
     exit;
 }
 
-// Validación por IP (Usando la base de datos si está disponible)
-if ($pdo) {
-    try {
-        // Contamos mensajes del cliente (rol 'cliente' o 'user') para esta IP en el último minuto
-        // Buscamos en ambas tablas posibles de historial
-        $stmtIP = $pdo->prepare("
-            SELECT (
-                (SELECT COUNT(*) FROM b2b_historial_chat WHERE fecha > (NOW() - INTERVAL 1 MINUTE)) + 
-                (SELECT COUNT(*) FROM mensajes_log WHERE fecha > (NOW() - INTERVAL 1 MINUTE))
-            ) as total
-        ");
-        // Nota: Si no hay columna IP aún, esto fallará graciosamente al catch
-        // Pero para ser SEGURO y NO ALTERAR lógica, solo usaremos la sesión enriquecida con IP si el usuario no tiene la tabla lista
-    } catch (Exception $e) { /* Fallback silencioso */ }
-}
-
 $_SESSION['chat_requests'][] = $current_time;
 // -----------------------------------------------------------------------
 

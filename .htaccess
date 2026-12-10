@@ -1,7 +1,8 @@
-# Calculadora — denegar contadores de rate y dotfiles
+# Seguridad — denegar contadores de rate, carpetas internas y dotfiles
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteRule ^_rate(/|$) - [F,L]
+    RewriteRule ^(lib|components|admin|scripts|docs|cloudflare)(/|$) - [F,L]
 </IfModule>
 <FilesMatch "^\.">
     <IfModule mod_authz_core.c>

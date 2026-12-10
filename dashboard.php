@@ -44,7 +44,6 @@ header('Content-Type: text/html; charset=utf-8');
 
 
 // dashboard.php - IMPROGYP OS
-session_start();
 ini_set('memory_limit', '512M'); // Aumento Global de Memoria para Procesamiento de Imágenes
 date_default_timezone_set('America/Guayaquil');
 require_once __DIR__ . '/security_headers.php';

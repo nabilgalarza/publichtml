@@ -11,6 +11,11 @@
  */
 declare(strict_types=1);
 
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit;
+}
+
 define('IMPROGYP_ROOT', dirname(__DIR__));
 require_once IMPROGYP_ROOT . '/lib/catalogo_export.php';
 

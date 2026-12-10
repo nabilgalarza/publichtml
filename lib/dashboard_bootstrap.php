@@ -24,11 +24,27 @@ function getCleanImgUrl($ruta)
  */
 function borrarFotoFisica($ruta)
 {
-    if (!$ruta || strpos($ruta, 'http') === 0 || $ruta === 'favicon-app.png' || $ruta === 'favicon-app.png?v=5') {
+    if (!is_string($ruta) || $ruta === '' || strpos($ruta, 'http') === 0 || $ruta === 'favicon-app.png' || $ruta === 'favicon-app.png?v=5') {
         return;
     }
-    $ruta_absoluta = IMPROGYP_ROOT . '/' . ltrim($ruta, '/');
-    if (file_exists($ruta_absoluta) && is_file($ruta_absoluta)) {
+    $limpia = ltrim(str_replace('\\', '/', $ruta), '/');
+    if (strpos($limpia, '..') !== false) {
+        return;
+    }
+    $ruta_absoluta = realpath(IMPROGYP_ROOT . '/' . $limpia);
+    if ($ruta_absoluta === false || !is_file($ruta_absoluta)) {
+        return;
+    }
+    $permitidos = ['img_catalogo', 'ads_media', 'uploads', 'img_seo'];
+    $enPermitido = false;
+    foreach ($permitidos as $dir) {
+        $base = realpath(IMPROGYP_ROOT . '/' . $dir);
+        if ($base !== false && strpos($ruta_absoluta, $base . DIRECTORY_SEPARATOR) === 0) {
+            $enPermitido = true;
+            break;
+        }
+    }
+    if ($enPermitido) {
         @unlink($ruta_absoluta);
     }
 }
@@ -83,7 +99,9 @@ function improgyp_dashboard_boot(): array
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         improgyp_dashboard_ensure_schema($pdo, $env);
     } catch (PDOException $e) {
-        die('Error de conexión: ' . $e->getMessage());
+        error_log('[IMPROGYP] Error de conexión BD: ' . $e->getMessage());
+        http_response_code(500);
+        die('Error de conexión con la base de datos.');
     }
 
     return [

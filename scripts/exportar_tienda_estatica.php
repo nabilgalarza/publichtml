@@ -4,6 +4,10 @@
  * Genera index.html y productos.html, arma pages_public y
  * publica el worker improgyp con wrangler.
  */
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit;
+}
 define('IMPROGYP_STATIC_EXPORT', true);
 ini_set('session.save_path', sys_get_temp_dir());
 

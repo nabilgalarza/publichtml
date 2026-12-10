@@ -63,14 +63,14 @@ $secciones = $landing_cfg['secciones'];
 <script>window.IMPROGYP_OPEN_PRODUCT = <?= json_encode($openIdent, JSON_UNESCAPED_UNICODE) ?>;</script>
                                 <?php endif; ?>
 <script>window.IMPROGYP_METRICS_PAGE = 'home';</script>
-<script src="js/improgyp_metrics.js?v=<?= time() ?>"></script>
-<script src="js/header_actions.js?v=<?= time() ?>"></script>
-<script src="js/wishlist_dropdown.js?v=<?= time() ?>"></script>
-<script src="js/omnibar.js?v=<?= time() ?>"></script>
-<script src="js/landing_header.js?v=<?= time() ?>"></script>
-<script src="js/locales_showroom.js?v=<?= time() ?>"></script>
-<script src="js/landing_home.js?v=<?= time() ?>"></script>
-<script src="js/landing_products.js?v=<?= time() ?>"></script>
-<script src="js/landing_carousel.js?v=<?= time() ?>"></script>
+<script src="js/improgyp_metrics.js?v=<?= @filemtime(__DIR__ . '/js/improgyp_metrics.js') ?: 1 ?>"></script>
+<script src="js/header_actions.js?v=<?= @filemtime(__DIR__ . '/js/header_actions.js') ?: 1 ?>"></script>
+<script src="js/wishlist_dropdown.js?v=<?= @filemtime(__DIR__ . '/js/wishlist_dropdown.js') ?: 1 ?>"></script>
+<script src="js/omnibar.js?v=<?= @filemtime(__DIR__ . '/js/omnibar.js') ?: 1 ?>"></script>
+<script src="js/landing_header.js?v=<?= @filemtime(__DIR__ . '/js/landing_header.js') ?: 1 ?>"></script>
+<script src="js/locales_showroom.js?v=<?= @filemtime(__DIR__ . '/js/locales_showroom.js') ?: 1 ?>"></script>
+<script src="js/landing_home.js?v=<?= @filemtime(__DIR__ . '/js/landing_home.js') ?: 1 ?>"></script>
+<script src="js/landing_products.js?v=<?= @filemtime(__DIR__ . '/js/landing_products.js') ?: 1 ?>"></script>
+<script src="js/landing_carousel.js?v=<?= @filemtime(__DIR__ . '/js/landing_carousel.js') ?: 1 ?>"></script>
 </body>
 </html>

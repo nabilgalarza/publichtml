@@ -6,6 +6,10 @@
  * Uso:
  *   php scripts/generar_maestro_desde_objetivo.php [ruta.json] [ruta_salida.csv]
  */
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit;
+}
 define('IMPROGYP_ROOT', dirname(__DIR__));
 require_once IMPROGYP_ROOT . '/lib/bulk_catalogo_maestro.php';
 
