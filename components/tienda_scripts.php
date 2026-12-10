@@ -939,6 +939,12 @@
             catEl.innerText = prod.categoria || '';
             catEl.classList.toggle('hidden', !prod.categoria); 
             document.getElementById('modal-marca-label').innerText = prod.marca || 'IMPROGYP';
+            const modalBadgeEl = document.getElementById('modal-ranking-badge');
+            if (modalBadgeEl) {
+                const badgeModalHtml = htmlBadgeRankingModal(prod);
+                modalBadgeEl.innerHTML = badgeModalHtml;
+                modalBadgeEl.classList.toggle('hidden', !badgeModalHtml);
+            }
             document.getElementById('modal-desc').innerHTML = prod.desc_larga ? prod.desc_larga : "Sin descripción adicional.";
 
             const labelOpts = document.getElementById('modal-options-label');
@@ -1196,10 +1202,22 @@
             const impulsado = (datosRanking.impulsados || []).includes(prod.nombre);
             const tendenciaData = (datosRanking.tendencias || []).find(t => t.nombre === prod.nombre);
             if (impulsado) {
-                return `<div data-fomo="1" class="absolute top-[10px] left-[10px] bg-[#1B263B]/90 backdrop-blur-md text-white text-[10px] font-black px-2 py-1 rounded-md shadow-lg z-10 flex items-center gap-1 border border-[#1B263B]"><i class="fa-solid fa-bolt-lightning text-white"></i> TOP</div>`;
+                return `<div data-fomo="1" title="TOP" aria-label="TOP" class="absolute top-[10px] left-[10px] bg-cyan-500/90 backdrop-blur-md text-white text-xs font-black w-7 h-7 rounded-lg shadow-lg z-10 flex items-center justify-center border border-cyan-400"><i class="fa-solid fa-bolt-lightning text-white" aria-hidden="true"></i></div>`;
             }
-            if (tendenciaData && tendenciaData.clics > 1) {
-                return `<div data-fomo="1" class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-[10px] font-black px-2 py-1 rounded-md shadow-lg z-10 flex items-center gap-1 border border-rose-400"><i class="fa-solid fa-fire text-yellow-300"></i> TENDENCIA</div>`;
+            if (tendenciaData && Number(tendenciaData.clics) > 0) {
+                return `<div data-fomo="1" title="TENDENCIA" aria-label="TENDENCIA" class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-xs font-black w-7 h-7 rounded-lg shadow-lg z-10 flex items-center justify-center border border-rose-400"><i class="fa-solid fa-fire text-yellow-300" aria-hidden="true"></i></div>`;
+            }
+            return '';
+        }
+
+        function htmlBadgeRankingModal(prod) {
+            const impulsado = (datosRanking.impulsados || []).includes(prod.nombre);
+            const tendenciaData = (datosRanking.tendencias || []).find(t => t.nombre === prod.nombre);
+            if (impulsado) {
+                return `<div class="bg-cyan-500/90 backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-md shadow-lg inline-flex items-center gap-1 border border-cyan-400"><i class="fa-solid fa-bolt-lightning text-white" aria-hidden="true"></i> TOP</div>`;
+            }
+            if (tendenciaData && Number(tendenciaData.clics) > 0) {
+                return `<div class="bg-rose-500/90 backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-md shadow-lg inline-flex items-center gap-1 border border-rose-400"><i class="fa-solid fa-fire text-yellow-300" aria-hidden="true"></i> TENDENCIA</div>`;
             }
             return '';
         }
@@ -1339,8 +1357,8 @@
                 return `
                 <article class="flex flex-col h-full relative overflow-hidden cursor-pointer group shadow-lg rounded-[20px] transition-all duration-300 hover:-translate-y-[5px] hover:shadow-2xl border border-slate-700 hover:border-[#1B263B]/50 bg-black min-h-[320px]" onclick="clickAdCard('${safeLink}')">
                     <video src="${videoUrl}" autoplay loop muted playsinline preload="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none z-0"></video>
-                    <div class="absolute top-4 left-4 bg-[#1B263B] text-white text-[10px] font-black px-3 py-1 rounded-md shadow-lg z-20 uppercase tracking-widest flex items-center gap-1">
-                        <i class="fa-solid fa-star"></i> DESTACADO
+                    <div title="DESTACADO" aria-label="DESTACADO" class="absolute top-3 left-3 bg-[#1B263B] text-white text-xs font-black w-7 h-7 rounded-lg shadow-lg z-20 flex items-center justify-center border border-slate-700/70">
+                        <i class="fa-solid fa-star" aria-hidden="true"></i>
                     </div>
                     <div class="absolute inset-x-0 bottom-0 p-4 z-20 flex flex-col justify-end">
                         <button class="w-full bg-slate-900/90 backdrop-blur-sm text-white hover:bg-[#1B263B] hover:text-slate-900 font-bold text-[13px] py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 h-10 md:h-9">

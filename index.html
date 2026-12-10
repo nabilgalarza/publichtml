@@ -1656,10 +1656,19 @@ window.improgypIndiceDivisiones = function () {
     return { categoriaADivision, categoriaOrden };
 };
 
+const IMPROGYP_ACCESORIOS_ULTIMO = new Set(['accesorios', 'fijaciones', 'cintas', 'abrasivos', 'consumibles']);
+
+window.improgypEsCategoriaAccesorio = function (cat) {
+    return IMPROGYP_ACCESORIOS_ULTIMO.has(String(cat || '').trim().toLowerCase());
+};
+
 window.improgypCmpDivision = function (a, b) {
     const idx = window.improgypIndiceDivisiones();
     const catA = a && a.categoria ? a.categoria : '';
     const catB = b && b.categoria ? b.categoria : '';
+    const aAcc = window.improgypEsCategoriaAccesorio(catA);
+    const bAcc = window.improgypEsCategoriaAccesorio(catB);
+    if (aAcc !== bAcc) return aAcc ? 1 : -1;
     const aDiv = idx.categoriaADivision.has(catA) ? idx.categoriaADivision.get(catA) : 9999;
     const bDiv = idx.categoriaADivision.has(catB) ? idx.categoriaADivision.get(catB) : 9999;
     if (aDiv !== bDiv) return aDiv - bDiv;
@@ -3593,7 +3602,7 @@ document.addEventListener('keydown', (e) => {
         </a>
     </div>
 </section>
-<section class="max-w-[1200px] mx-auto px-3 sm:px-6 pb-16">
+<section class="max-w-[1200px] mx-auto px-3 sm:px-6 pb-16" data-home-ranking-section="tendencias" data-limite="8">
     <div class="text-center mb-12">
         <p class="text-[10px] font-black uppercase tracking-[0.25em] text-[#0E75AE] mb-3">En tiempo real</p>
         <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
@@ -3611,144 +3620,144 @@ document.addEventListener('keydown', (e) => {
     <div class="improgyp-carousel-viewport" id="carousel-viewport-tendencias" role="region" aria-roledescription="carrusel" aria-label="Productos">
                 <div class="improgyp-carousel-slide">
             <article class="glass-card improgyp-home-product-card h-full">
-    <div class="product-img-wrapper" data-open-product="20TPBA0638">
-        <div class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-[10px] font-black px-2 py-1 rounded-md shadow-lg z-10 flex items-center gap-1 border border-rose-400"><i class="fa-solid fa-fire text-yellow-300"></i> TENDENCIA</div>        <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20TPBA0638" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20TPBA0638')"><i class="fa-regular fa-heart"></i></button>
-        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1780525335_tornillo_p_plan.webp" alt="Tornillo p/plancha aquapanel p/broca #8x1 1/2&quot;" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
+    <div class="product-img-wrapper" data-open-product="20SAN02">
+                <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20SAN02" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20SAN02')"><i class="fa-regular fa-heart"></i></button>
+        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/20SAN02.webp" alt="Zancos drywall 24&quot; a 40”" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
     </div>
-    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20TPBA0638">
+    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20SAN02">
         <span class="brand-label">IMPLED</span>
-        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Tornillo p/plancha aquapanel p/broca #8x1 1/2&quot;</h4>
-                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Fijaciones</span>
-                        <span class="sku-label self-start mb-2">20TPBA0638</span>
-                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">Tornillo para plancha aquapanel punta broca #8x1 1/2&quot;....</p>
+        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Zancos drywall 24&quot; a 40”</h4>
+                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Herramientas Drywall</span>
+                        <span class="sku-label self-start mb-2">20SAN02</span>
+                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">Zancos drywall regulables de 24&quot; a 40&quot;. Permiten trabajar techos ...</p>
             </div>
-    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20TPBA0638">
+    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20SAN02">
         <i class="fa-solid fa-eye"></i> <span class="ml-1">Ver detalle</span>
     </button>
 </article>
         </div>
                 <div class="improgyp-carousel-slide">
             <article class="glass-card improgyp-home-product-card h-full">
-    <div class="product-img-wrapper" data-open-product="20TPBA0625">
-        <div class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-[10px] font-black px-2 py-1 rounded-md shadow-lg z-10 flex items-center gap-1 border border-rose-400"><i class="fa-solid fa-fire text-yellow-300"></i> TENDENCIA</div>        <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20TPBA0625" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20TPBA0625')"><i class="fa-regular fa-heart"></i></button>
-        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1780525365_tornillo_p_plan.webp" alt="Tornillo p/plancha aquapanel p/broca #8x1&quot;" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
+    <div class="product-img-wrapper" data-open-product="20SAN01">
+                <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20SAN01" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20SAN01')"><i class="fa-regular fa-heart"></i></button>
+        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1780587203_zancos_drywall_.webp" alt="Zancos drywall 18&quot; a 30&quot;" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
     </div>
-    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20TPBA0625">
+    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20SAN01">
         <span class="brand-label">IMPLED</span>
-        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Tornillo p/plancha aquapanel p/broca #8x1&quot;</h4>
-                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Fijaciones</span>
-                        <span class="sku-label self-start mb-2">20TPBA0625</span>
-                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">Tornillo para plancha aquapanel punta broca #8x1&quot;....</p>
+        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Zancos drywall 18&quot; a 30&quot;</h4>
+                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Herramientas Drywall</span>
+                        <span class="sku-label self-start mb-2">20SAN01</span>
+                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">Altura ajustable 18&quot;-30&quot;. Aluminio industrial liviano. Soporta +2...</p>
             </div>
-    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20TPBA0625">
+    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20SAN01">
         <i class="fa-solid fa-eye"></i> <span class="ml-1">Ver detalle</span>
     </button>
 </article>
         </div>
                 <div class="improgyp-carousel-slide">
             <article class="glass-card improgyp-home-product-card h-full">
-    <div class="product-img-wrapper" data-open-product="20TPB0625">
-        <div class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-[10px] font-black px-2 py-1 rounded-md shadow-lg z-10 flex items-center gap-1 border border-rose-400"><i class="fa-solid fa-fire text-yellow-300"></i> TENDENCIA</div>        <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20TPB0625" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20TPB0625')"><i class="fa-regular fa-heart"></i></button>
-        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1780525569_tornillo_p_plan.webp" alt="Tornillo p/plancha p/broca 8x1 1/4&quot;" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
+    <div class="product-img-wrapper" data-open-product="20RASP01">
+                <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20RASP01" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20RASP01')"><i class="fa-regular fa-heart"></i></button>
+        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1780526108_raspador_para_g.webp" alt="Raspador para gypsum" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
     </div>
-    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20TPB0625">
+    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20RASP01">
         <span class="brand-label">IMPLED</span>
-        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Tornillo p/plancha p/broca 8x1 1/4&quot;</h4>
-                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Fijaciones</span>
-                        <span class="sku-label self-start mb-2">20TPB0625</span>
-                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">galvanizado...</p>
+        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Raspador para gypsum</h4>
+                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Herramientas Drywall</span>
+                        <span class="sku-label self-start mb-2">20RASP01</span>
+                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">Cuchillas acero anticorrosivo. Elimina sobrante sin obstruir ni a...</p>
             </div>
-    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20TPB0625">
+    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20RASP01">
         <i class="fa-solid fa-eye"></i> <span class="ml-1">Ver detalle</span>
     </button>
 </article>
         </div>
                 <div class="improgyp-carousel-slide">
             <article class="glass-card improgyp-home-product-card h-full">
-    <div class="product-img-wrapper" data-open-product="20TPB0601">
-        <div class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-[10px] font-black px-2 py-1 rounded-md shadow-lg z-10 flex items-center gap-1 border border-rose-400"><i class="fa-solid fa-fire text-yellow-300"></i> TENDENCIA</div>        <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20TPB0601" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20TPB0601')"><i class="fa-regular fa-heart"></i></button>
-        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1780525546_tornillo_p_panc.webp" alt="Tornillo p/pancha p/ broca 7x1&quot;" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
+    <div class="product-img-wrapper" data-open-product="20PUNZAD">
+                <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20PUNZAD" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20PUNZAD')"><i class="fa-regular fa-heart"></i></button>
+        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1780526085_punzonadora_per.webp" alt="Punzonadora perfiles" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
     </div>
-    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20TPB0601">
+    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20PUNZAD">
         <span class="brand-label">IMPLED</span>
-        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Tornillo p/pancha p/ broca 7x1&quot;</h4>
-                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Fijaciones</span>
-                        <span class="sku-label self-start mb-2">20TPB0601</span>
-                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">galvanizado...</p>
+        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Punzonadora perfiles</h4>
+                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Herramientas Drywall</span>
+                        <span class="sku-label self-start mb-2">20PUNZAD</span>
+                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">Une perfiles drywall de forma segura y permanente. Reduce uso de ...</p>
             </div>
-    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20TPB0601">
+    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20PUNZAD">
         <i class="fa-solid fa-eye"></i> <span class="ml-1">Ver detalle</span>
     </button>
 </article>
         </div>
                 <div class="improgyp-carousel-slide">
             <article class="glass-card improgyp-home-product-card h-full">
-    <div class="product-img-wrapper" data-open-product="20TPACP0702">
-        <div class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-[10px] font-black px-2 py-1 rounded-md shadow-lg z-10 flex items-center gap-1 border border-rose-400"><i class="fa-solid fa-fire text-yellow-300"></i> TENDENCIA</div>        <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20TPACP0702" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20TPACP0702')"><i class="fa-regular fa-heart"></i></button>
-        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1780585506_tornillo_p_plan.webp" alt="Tornillo p/plancha p/aguda #7x2&quot;" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
+    <div class="product-img-wrapper" data-open-product="20MER600">
+                <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20MER600" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20MER600')"><i class="fa-regular fa-heart"></i></button>
+        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1796825235_20mer600.webp" alt="Varilla de extensión para atornillador 24&quot;" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
     </div>
-    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20TPACP0702">
-        <span class="brand-label">IMPLED</span>
-        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Tornillo p/plancha p/aguda #7x2&quot;</h4>
-                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Fijaciones</span>
-                        <span class="sku-label self-start mb-2">20TPACP0702</span>
-                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">para triple plancha yeso 1/2&quot;...</p>
+    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20MER600">
+        <span class="brand-label">MAXXT</span>
+        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Varilla de extensión para atornillador 24&quot;</h4>
+                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Herramientas Drywall</span>
+                        <span class="sku-label self-start mb-2">20MER600</span>
+                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">Potencia tu productividad con la Varilla de extensión para atorni...</p>
             </div>
-    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20TPACP0702">
+    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20MER600">
         <i class="fa-solid fa-eye"></i> <span class="ml-1">Ver detalle</span>
     </button>
 </article>
         </div>
                 <div class="improgyp-carousel-slide">
             <article class="glass-card improgyp-home-product-card h-full">
-    <div class="product-img-wrapper" data-open-product="20TPA0632">
-        <div class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-[10px] font-black px-2 py-1 rounded-md shadow-lg z-10 flex items-center gap-1 border border-rose-400"><i class="fa-solid fa-fire text-yellow-300"></i> TENDENCIA</div>        <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20TPA0632" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20TPA0632')"><i class="fa-regular fa-heart"></i></button>
-        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1780525625_tornillo_p_plan.webp" alt="Tornillo p/plancha p/aguda #7x1 1/4&quot;" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
+    <div class="product-img-wrapper" data-open-product="20MDSG20V">
+                <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20MDSG20V" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20MDSG20V')"><i class="fa-regular fa-heart"></i></button>
+        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1796825234_20mdsg20v.webp" alt="Atornillador Gypsum Inalámbrico" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
     </div>
-    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20TPA0632">
-        <span class="brand-label">IMPLED</span>
-        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Tornillo p/plancha p/aguda #7x1 1/4&quot;</h4>
-                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Fijaciones</span>
-                        <span class="sku-label self-start mb-2">20TPA0632</span>
-                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">para doble plancha yeso 1/2&quot;...</p>
+    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20MDSG20V">
+        <span class="brand-label">MAXXT</span>
+        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Atornillador Gypsum Inalámbrico</h4>
+                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Herramientas Drywall</span>
+                        <span class="sku-label self-start mb-2">20MDSG20V</span>
+                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">Potencia tu productividad con el Atornillador Gypsum Inalámbrico ...</p>
             </div>
-    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20TPA0632">
+    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20MDSG20V">
         <i class="fa-solid fa-eye"></i> <span class="ml-1">Ver detalle</span>
     </button>
 </article>
         </div>
                 <div class="improgyp-carousel-slide">
             <article class="glass-card improgyp-home-product-card h-full">
-    <div class="product-img-wrapper" data-open-product="20TPA0625">
-        <div class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-[10px] font-black px-2 py-1 rounded-md shadow-lg z-10 flex items-center gap-1 border border-rose-400"><i class="fa-solid fa-fire text-yellow-300"></i> TENDENCIA</div>        <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20TPA0625" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20TPA0625')"><i class="fa-regular fa-heart"></i></button>
-        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1780585453_tornillo_p_plan.webp" alt="Tornillo p/plancha p/aguda #6x1&quot;" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
+    <div class="product-img-wrapper" data-open-product="20MDNG20V">
+                <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20MDNG20V" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20MDNG20V')"><i class="fa-regular fa-heart"></i></button>
+        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1796825227_20mdng20v.webp" alt="Clavadora inalámbrica" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
     </div>
-    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20TPA0625">
-        <span class="brand-label">IMPLED</span>
-        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Tornillo p/plancha p/aguda #6x1&quot;</h4>
-                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Fijaciones</span>
-                        <span class="sku-label self-start mb-2">20TPA0625</span>
-                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">para plancha yeso 1/2&quot;...</p>
+    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20MDNG20V">
+        <span class="brand-label">MAXXT</span>
+        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Clavadora inalámbrica</h4>
+                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Herramientas Drywall</span>
+                        <span class="sku-label self-start mb-2">20MDNG20V</span>
+                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">Potencia tu productividad con la Clavadora inalámbrica de MAXXT, ...</p>
             </div>
-    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20TPA0625">
+    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20MDNG20V">
         <i class="fa-solid fa-eye"></i> <span class="ml-1">Ver detalle</span>
     </button>
 </article>
         </div>
                 <div class="improgyp-carousel-slide">
             <article class="glass-card improgyp-home-product-card h-full">
-    <div class="product-img-wrapper" data-open-product="20TORTLL">
-        <div class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-[10px] font-black px-2 py-1 rounded-md shadow-lg z-10 flex items-center gap-1 border border-rose-400"><i class="fa-solid fa-fire text-yellow-300"></i> TENDENCIA</div>        <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20TORTLL" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20TORTLL')"><i class="fa-regular fa-heart"></i></button>
-        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1796825268_20tortll.webp" alt="Tornillo P/plancha P/aguda en tirilla 6 x 1" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
+    <div class="product-img-wrapper" data-open-product="20MDCOT20V">
+                <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="20MDCOT20V" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('20MDCOT20V')"><i class="fa-regular fa-heart"></i></button>
+        <img src="https://lightpink-marten-295632.hostingersite.com/img_catalogo/webp_1796825217_20mdcot20v.webp" alt="Herramienta de corte sin cable" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
     </div>
-    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20TORTLL">
-        <span class="brand-label">IMPLED</span>
-        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Tornillo P/plancha P/aguda en tirilla 6 x 1</h4>
-                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Fijaciones</span>
-                        <span class="sku-label self-start mb-2">20TORTLL</span>
-                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">Caja x 1000 tornillos fosfatado Acelera instalación de yeso. en t...</p>
+    <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="20MDCOT20V">
+        <span class="brand-label">MAXXT</span>
+        <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">Herramienta de corte sin cable</h4>
+                <span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">Herramientas Drywall</span>
+                        <span class="sku-label self-start mb-2">20MDCOT20V</span>
+                <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">Potencia tu productividad con la Herramienta de corte sin cable d...</p>
             </div>
-    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20TORTLL">
+    <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="20MDCOT20V">
         <i class="fa-solid fa-eye"></i> <span class="ml-1">Ver detalle</span>
     </button>
 </article>
@@ -3758,6 +3767,30 @@ document.addEventListener('keydown', (e) => {
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
     </button>
 </div>
+</section>
+<section class="max-w-[1200px] mx-auto px-3 sm:px-6 pb-20 hidden" data-home-ranking-section="mas_vendidos" data-limite="8">
+    <div class="bg-slate-50/80 rounded-3xl py-8 px-2 sm:px-4 md:px-8 md:py-12">
+        <div class="text-center mb-12">
+        <p class="text-[10px] font-black uppercase tracking-[0.25em] text-[#0E75AE] mb-3">Selección comercial</p>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+        Lo que la gente ama                <span class="laser-text block sm:inline">Lo más top</span>
+            </h2>
+        <p class="text-slate-500 text-base md:text-lg mt-3 max-w-2xl mx-auto font-medium leading-relaxed">Descubre los favoritos de nuestros clientes y hazlos tuyos hoy.</p>
+    </div>
+        <div class="flex justify-end -mt-4 mb-6">
+            <a href="productos.html" class="text-base font-black text-[#0E75AE] hover:underline">Ver catálogo →</a>
+        </div>
+        <div class="improgyp-product-carousel" data-carousel="mas-vendidos">
+    <button type="button" class="improgyp-carousel-btn improgyp-carousel-prev" aria-label="Productos anteriores" aria-controls="carousel-viewport-mas-vendidos">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <div class="improgyp-carousel-viewport" id="carousel-viewport-mas-vendidos" role="region" aria-roledescription="carrusel" aria-label="Productos">
+            </div>
+    <button type="button" class="improgyp-carousel-btn improgyp-carousel-next" aria-label="Productos siguientes" aria-controls="carousel-viewport-mas-vendidos">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    </button>
+</div>
+    </div>
 </section>
 <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-14">
     <a href="productos.html" class="rompetrafico rompetrafico--home-cta no-underline text-white rompetrafico-has-image">
@@ -4866,6 +4899,7 @@ document.addEventListener('keydown', (e) => {
     <div class="product-modal-content improgyp-product-modal flex flex-col md:flex-row gap-0 md:gap-6 px-4 py-5 sm:p-5 relative bg-white w-full max-w-3xl mx-2 sm:mx-4 rounded-2xl shadow-2xl custom-scrollbar" onclick="event.stopPropagation()">
         <button type="button" class="absolute top-3 right-3 md:top-4 md:right-4 text-slate-400 hover:text-rose-500 text-xl z-20 w-8 h-8 flex items-center justify-center bg-slate-100 md:bg-transparent rounded-full transition-colors" onclick="typeof cerrarModalProducto==='function'?cerrarModalProducto():(typeof cerrarModalProductoLanding==='function'&&cerrarModalProductoLanding())" aria-label="Cerrar">&times;</button>
         <div class="improgyp-modal-photo w-full md:w-5/12 bg-[#f8fafc] rounded-xl p-3 md:p-4 flex flex-col justify-center items-center relative mb-3 md:mb-0 border border-slate-100 flex-shrink-0">
+            <div id="modal-ranking-badge" class="hidden absolute top-3 left-3 z-20 pointer-events-none"></div>
             <div id="modal-img-stage" class="w-full max-h-48 sm:max-h-56 md:max-h-64 flex items-center justify-center overflow-hidden rounded-lg">
                 <img id="modal-img" src="" alt="" class="w-full max-h-48 sm:max-h-56 md:max-h-64 object-contain" onerror="this.onerror=null; this.src='favicon-app.png?v=5';">
             </div>
@@ -5182,8 +5216,8 @@ document.addEventListener('keydown', (e) => {
 </footer>
 
 <script>window.IMPROGYP_CHECKOUT = {"mostrar_precios":false,"iva_rate":0.15,"logos_base":"logos_bancos/","deuna_logo":"Deuna!_icono.svg.png","advisor_whatsapp":"593991754887","transfer_hint":"Al confirmar por WhatsApp te enviamos los datos de cuenta. Envía el comprobante de transferencia en el chat.","banks_transfer":[{"file":"pichincha.png","name":"Pichincha"},{"file":"pacifico.png","name":"Pacífico"},{"file":"bolivariano.png","name":"Bolivariano"},{"file":"produbanco.png","name":"Produbanco"},{"file":"internacional.png","name":"Internacional"}],"base_url":""};</script>
-<script src="js/cart_checkout.js?v=1796924315"></script>
-<script src="js/checkout_wa.js?v=1796924315"></script>
+<script src="js/cart_checkout.js?v=1796925234"></script>
+<script src="js/checkout_wa.js?v=1796925234"></script>
 <script>window.IMPROGYP_METRICS_PAGE = 'home';</script>
 <script src="js/improgyp_metrics.js?v=1796920762"></script>
 <script src="js/header_actions.js?v=1796920762"></script>
@@ -5192,7 +5226,7 @@ document.addEventListener('keydown', (e) => {
 <script src="js/landing_header.js?v=1781187072"></script>
 <script src="js/locales_showroom.js?v=1796920762"></script>
 <script src="js/landing_home.js?v=1796920762"></script>
-<script src="js/landing_products.js?v=1796920762"></script>
-<script src="js/landing_carousel.js?v=1781187072"></script>
+<script src="js/landing_products.js?v=1796925202"></script>
+<script src="js/landing_carousel.js?v=1796925129"></script>
 </body>
 </html>

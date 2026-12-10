@@ -552,10 +552,19 @@ window.improgypIndiceDivisiones = function () {
     return { categoriaADivision, categoriaOrden };
 };
 
+const IMPROGYP_ACCESORIOS_ULTIMO = new Set(['accesorios', 'fijaciones', 'cintas', 'abrasivos', 'consumibles']);
+
+window.improgypEsCategoriaAccesorio = function (cat) {
+    return IMPROGYP_ACCESORIOS_ULTIMO.has(String(cat || '').trim().toLowerCase());
+};
+
 window.improgypCmpDivision = function (a, b) {
     const idx = window.improgypIndiceDivisiones();
     const catA = a && a.categoria ? a.categoria : '';
     const catB = b && b.categoria ? b.categoria : '';
+    const aAcc = window.improgypEsCategoriaAccesorio(catA);
+    const bAcc = window.improgypEsCategoriaAccesorio(catB);
+    if (aAcc !== bAcc) return aAcc ? 1 : -1;
     const aDiv = idx.categoriaADivision.has(catA) ? idx.categoriaADivision.get(catA) : 9999;
     const bDiv = idx.categoriaADivision.has(catB) ? idx.categoriaADivision.get(catB) : 9999;
     if (aDiv !== bDiv) return aDiv - bDiv;

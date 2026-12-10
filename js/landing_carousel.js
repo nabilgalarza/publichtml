@@ -49,6 +49,10 @@
         document.querySelectorAll('.improgyp-product-carousel').forEach(initCarousel);
     }
 
+    window.improgypRefreshCarousels = function () {
+        document.querySelectorAll('.improgyp-product-carousel').forEach(updateCarouselArrows);
+    };
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initAll);
     } else {

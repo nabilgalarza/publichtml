@@ -9,6 +9,7 @@ $modal_home = ($improgyp_page ?? '') === 'home';
     <div class="product-modal-content improgyp-product-modal flex flex-col md:flex-row gap-0 md:gap-6 px-4 py-5 sm:p-5 relative bg-white w-full max-w-3xl mx-2 sm:mx-4 rounded-2xl shadow-2xl custom-scrollbar" onclick="event.stopPropagation()">
         <button type="button" class="absolute top-3 right-3 md:top-4 md:right-4 text-slate-400 hover:text-rose-500 text-xl z-20 w-8 h-8 flex items-center justify-center bg-slate-100 md:bg-transparent rounded-full transition-colors" onclick="typeof cerrarModalProducto==='function'?cerrarModalProducto():(typeof cerrarModalProductoLanding==='function'&&cerrarModalProductoLanding())" aria-label="Cerrar">&times;</button>
         <div class="improgyp-modal-photo w-full md:w-5/12 bg-[#f8fafc] rounded-xl p-3 md:p-4 flex flex-col justify-center items-center relative mb-3 md:mb-0 border border-slate-100 flex-shrink-0">
+            <div id="modal-ranking-badge" class="hidden absolute top-3 left-3 z-20 pointer-events-none"></div>
             <div id="modal-img-stage" class="w-full max-h-48 sm:max-h-56 md:max-h-64 flex items-center justify-center overflow-hidden rounded-lg">
                 <img id="modal-img" src="" alt="" class="w-full max-h-48 sm:max-h-56 md:max-h-64 object-contain" onerror="this.onerror=null; this.src='favicon-app.png?v=5';">
             </div>

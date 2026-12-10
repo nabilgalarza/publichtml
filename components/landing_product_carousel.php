@@ -5,7 +5,7 @@
  * @var string $carousel_id  id único (tendencias, mas-vendidos)
  * @var string $base_url
  */
-if (empty($productos)) {
+if (empty($productos) && empty($carousel_allow_empty)) {
     return;
 }
 $carousel_id = preg_replace('/[^a-z0-9_-]/i', '', (string) ($carousel_id ?? 'productos'));

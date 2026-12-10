@@ -7,6 +7,7 @@
 
     let catalogoLanding = [];
     let catalogoReady = false;
+    let datosRankingLanding = { impulsados: [], tendencias: [] };
     let currentIdent = null;
     let modalVariantIndex = 0;
 
@@ -182,6 +183,194 @@
         migrateLandingCartWishlist();
         refreshCardWishlistButtons();
         return catalogoLanding;
+    }
+
+    function getRankingBadgeType(prod) {
+        if (!prod) return '';
+        const impulsados = datosRankingLanding.impulsados || [];
+        if (impulsados.includes(prod.nombre)) return 'top';
+        const trend = (datosRankingLanding.tendencias || []).find((t) => t && t.nombre === prod.nombre);
+        if (trend && Number(trend.clics) > 0) return 'tendencia';
+        return '';
+    }
+
+    function cardBadgeHtml(badge) {
+        if (badge === 'top') {
+            return '<div data-fomo="1" title="TOP" aria-label="TOP" class="absolute top-[10px] left-[10px] bg-cyan-500/90 backdrop-blur-md text-white text-xs font-black w-7 h-7 rounded-lg shadow-lg z-10 flex items-center justify-center border border-cyan-400"><i class="fa-solid fa-bolt-lightning text-white" aria-hidden="true"></i></div>';
+        }
+        if (badge === 'tendencia') {
+            return '<div data-fomo="1" title="TENDENCIA" aria-label="TENDENCIA" class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-xs font-black w-7 h-7 rounded-lg shadow-lg z-10 flex items-center justify-center border border-rose-400"><i class="fa-solid fa-fire text-yellow-300" aria-hidden="true"></i></div>';
+        }
+        return '';
+    }
+
+    function modalBadgeHtml(badge) {
+        if (badge === 'top') {
+            return '<div class="bg-cyan-500/90 backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-md shadow-lg inline-flex items-center gap-1 border border-cyan-400"><i class="fa-solid fa-bolt-lightning text-white" aria-hidden="true"></i> TOP</div>';
+        }
+        if (badge === 'tendencia') {
+            return '<div class="bg-rose-500/90 backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-md shadow-lg inline-flex items-center gap-1 border border-rose-400"><i class="fa-solid fa-fire text-yellow-300" aria-hidden="true"></i> TENDENCIA</div>';
+        }
+        return '';
+    }
+
+    function dedupCatalogoOrdenado() {
+        const seen = new Set();
+        const unicos = [];
+        for (const p of catalogoLanding) {
+            if (!p) continue;
+            const key = (p.codigo && String(p.codigo).trim()) || p.nombre || '';
+            if (!key || seen.has(key)) continue;
+            seen.add(key);
+            unicos.push(p);
+        }
+        if (typeof window.improgypCmpDivision === 'function') {
+            unicos.sort(window.improgypCmpDivision);
+        }
+        return unicos;
+    }
+
+    function renderHomeCardSlideHtml(prod, badge) {
+        const ident = productIdent(prod);
+        const safeIdent = escapeHtml(ident);
+        const safeJs = ident.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const img = getAbsoluteImgUrl(prod.imagen || prod.imagen_url || '');
+        const esVar = isProductVariable(prod);
+        let codigoCard = (prod.codigo && String(prod.codigo).trim()) || '';
+        if (!codigoCard && esVar) {
+            const firstCod = prod.variantes.find((v) => v && v.codigo && String(v.codigo).trim());
+            if (firstCod) codigoCard = String(firstCod.codigo).trim();
+        }
+        let precioHtml = '';
+        if (typeof window.improgypMostrarPrecios === 'function' && window.improgypMostrarPrecios()) {
+            if (esVar) {
+                const nums = prod.variantes
+                    .map((v) => parseFloat(String((v && v.precio) || '').replace(/[^\d.]/g, '')))
+                    .filter((n) => !isNaN(n) && n > 0);
+                if (nums.length) precioHtml = 'Desde $' + Math.min(...nums);
+            } else if (prod.presentaciones && prod.presentaciones[0] && prod.presentaciones[0].precio) {
+                const pRaw = String(prod.presentaciones[0].precio).split('|')[0].trim();
+                const n = parseFloat(pRaw.replace(/[^\d.]/g, ''));
+                if (!isNaN(n) && n > 0) precioHtml = pRaw.includes('$') ? pRaw : '$' + pRaw;
+            }
+        }
+        const descRaw = prod.desc_larga ? String(prod.desc_larga) : '';
+        const descCorta = descRaw ? (descRaw.substring(0, 65) + '...') : 'Herramienta profesional.';
+        return `
+        <div class="improgyp-carousel-slide">
+            <article class="glass-card improgyp-home-product-card h-full">
+                <div class="product-img-wrapper" data-open-product="${safeIdent}">
+                    ${cardBadgeHtml(badge)}
+                    <button type="button" class="btn-wishlist improgyp-home-wishlist-btn" data-wishlist-id="${safeIdent}" title="Añadir a deseos" onclick="event.stopPropagation(); typeof toggleWishlistLanding==='function'&&toggleWishlistLanding('${safeJs}')"><i class="fa-regular fa-heart"></i></button>
+                    <img src="${escapeHtml(img)}" alt="${escapeHtml(prod.nombre || '')}" class="product-img cursor-pointer" loading="lazy" onerror="this.onerror=null;this.src='favicon-app.png?v=5';">
+                </div>
+                <div class="flex flex-col flex-grow cursor-pointer improgyp-home-card-body" data-open-product="${safeIdent}">
+                    <span class="brand-label">${escapeHtml(prod.marca || 'IMPROGYP')}</span>
+                    <h4 class="text-slate-900 font-bold mb-1 text-base md:text-lg leading-tight line-clamp-2 min-h-[40px] flex items-center md:h-auto">${escapeHtml(prod.nombre || '')}</h4>
+                    ${prod.categoria ? `<span class="block text-xs md:text-[13px] font-bold uppercase tracking-wide text-slate-400 mb-1.5 leading-tight">${escapeHtml(prod.categoria)}</span>` : ''}
+                    ${codigoCard ? `<span class="sku-label self-start mb-2">${escapeHtml(codigoCard)}</span>` : ''}
+                    <p class="hidden md:block text-base text-slate-500 mb-3 flex-grow leading-relaxed">${escapeHtml(descCorta)}</p>
+                    ${precioHtml ? `<div class="flex justify-between items-end mt-auto mb-3"><div><p class="text-[11px] md:text-xs text-slate-400 font-bold uppercase mb-0.5">Precio</p><span class="text-lg md:text-xl font-black text-slate-800">${escapeHtml(precioHtml)}</span></div></div>` : ''}
+                </div>
+                <button type="button" class="btn-IMPROGYP w-full text-[15px] md:text-sm py-2.5 h-11 md:h-10 mt-auto improgyp-home-card-detail-btn" data-open-product="${safeIdent}">
+                    <i class="fa-solid fa-eye"></i> <span class="ml-1">Ver detalle</span>
+                </button>
+            </article>
+        </div>`;
+    }
+
+    async function hydrateHomeRankingSections() {
+        if (!catalogoLanding.length) return;
+        const secTend = document.querySelector('[data-home-ranking-section="tendencias"]');
+        const secTop = document.querySelector('[data-home-ranking-section="mas_vendidos"]');
+        if (!secTend && !secTop) return;
+
+        try {
+            const rankUrl = (typeof improgypApiUrl === 'function' ? improgypApiUrl('api_ranking.php') : 'api_ranking.php') + '?v=' + Date.now();
+            const res = await fetch(rankUrl);
+            if (res.ok) {
+                const data = await res.json();
+                if (data && typeof data === 'object') {
+                    datosRankingLanding = {
+                        impulsados: Array.isArray(data.impulsados) ? data.impulsados : [],
+                        tendencias: Array.isArray(data.tendencias) ? data.tendencias : []
+                    };
+                }
+            }
+        } catch (e) {
+            /* mantener orden estático inicial si api_ranking no responde */
+        }
+
+        const ordenado = dedupCatalogoOrdenado();
+        const porNombre = new Map();
+        ordenado.forEach((p) => {
+            if (p.nombre && !porNombre.has(p.nombre)) porNombre.set(p.nombre, p);
+        });
+
+        if (secTend) {
+            const limite = Math.max(1, parseInt(secTend.getAttribute('data-limite') || '8', 10) || 8);
+            const viewport = secTend.querySelector('.improgyp-carousel-viewport');
+            if (viewport) {
+                const trends = (datosRankingLanding.tendencias || [])
+                    .filter((t) => t && t.nombre && Number(t.clics) > 0)
+                    .sort((a, b) => Number(b.clics) - Number(a.clics));
+                const elegidos = [];
+                const usados = new Set();
+                for (const row of trends) {
+                    const prod = porNombre.get(row.nombre);
+                    if (!prod) continue;
+                    const key = (prod.codigo && String(prod.codigo).trim()) || prod.nombre;
+                    if (usados.has(key)) continue;
+                    usados.add(key);
+                    const badge = (datosRankingLanding.impulsados || []).includes(prod.nombre) ? 'top' : 'tendencia';
+                    elegidos.push({ prod, badge });
+                    if (elegidos.length >= limite) break;
+                }
+                if (elegidos.length < limite) {
+                    for (const prod of ordenado) {
+                        const key = (prod.codigo && String(prod.codigo).trim()) || prod.nombre;
+                        if (usados.has(key)) continue;
+                        usados.add(key);
+                        elegidos.push({ prod, badge: '' });
+                        if (elegidos.length >= limite) break;
+                    }
+                }
+                if (elegidos.length) {
+                    viewport.innerHTML = elegidos.map((x) => renderHomeCardSlideHtml(x.prod, x.badge)).join('');
+                }
+            }
+        }
+
+        if (secTop) {
+            const limite = Math.max(1, parseInt(secTop.getAttribute('data-limite') || '8', 10) || 8);
+            const viewport = secTop.querySelector('.improgyp-carousel-viewport');
+            if (viewport) {
+                const impulsados = datosRankingLanding.impulsados || [];
+                const elegidos = [];
+                const usados = new Set();
+                for (const nombre of impulsados) {
+                    const prod = porNombre.get(nombre);
+                    if (!prod) continue;
+                    const key = (prod.codigo && String(prod.codigo).trim()) || prod.nombre;
+                    if (usados.has(key)) continue;
+                    usados.add(key);
+                    elegidos.push({ prod, badge: 'top' });
+                    if (elegidos.length >= limite) break;
+                }
+                if (elegidos.length) {
+                    viewport.innerHTML = elegidos.map((x) => renderHomeCardSlideHtml(x.prod, x.badge)).join('');
+                    secTop.classList.remove('hidden');
+                } else {
+                    viewport.innerHTML = '';
+                    secTop.classList.add('hidden');
+                }
+            }
+        }
+
+        refreshCardWishlistButtons();
+        if (typeof window.improgypRefreshCarousels === 'function') {
+            window.improgypRefreshCarousels();
+        }
     }
 
     function refreshCardWishlistButtons() {
@@ -434,6 +623,12 @@
             catEl.classList.toggle('hidden', !prod.categoria);
         }
         document.getElementById('modal-marca-label').textContent = prod.marca || 'IMPROGYP';
+        const modalBadgeEl = document.getElementById('modal-ranking-badge');
+        if (modalBadgeEl) {
+            const badgeHtml = modalBadgeHtml(getRankingBadgeType(prod));
+            modalBadgeEl.innerHTML = badgeHtml;
+            modalBadgeEl.classList.toggle('hidden', !badgeHtml);
+        }
 
         const descEl = document.getElementById('modal-desc');
         if (descEl) {
@@ -562,6 +757,7 @@
     document.addEventListener('DOMContentLoaded', async () => {
         bindHomeProductCards();
         await loadCatalogo();
+        await hydrateHomeRankingSections();
         const openId = window.IMPROGYP_OPEN_PRODUCT;
         if (openId) {
             setTimeout(() => abrirModalProductoLanding(openId), 300);

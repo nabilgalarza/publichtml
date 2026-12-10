@@ -22,10 +22,10 @@ function improgyp_landing_img_url($ruta, $base_url = '') {
 
 function improgyp_landing_card_badge_html($badge) {
     if ($badge === 'top') {
-        return '<div class="absolute top-[10px] left-[10px] bg-[#1B263B]/90 backdrop-blur-md text-white text-[10px] font-black px-2 py-1 rounded-md shadow-lg z-10 flex items-center gap-1 border border-[#1B263B]"><i class="fa-solid fa-bolt-lightning text-white"></i> TOP</div>';
+        return '<div data-fomo="1" title="TOP" aria-label="TOP" class="absolute top-[10px] left-[10px] bg-cyan-500/90 backdrop-blur-md text-white text-xs font-black w-7 h-7 rounded-lg shadow-lg z-10 flex items-center justify-center border border-cyan-400"><i class="fa-solid fa-bolt-lightning text-white" aria-hidden="true"></i></div>';
     }
     if ($badge === 'tendencia') {
-        return '<div class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-[10px] font-black px-2 py-1 rounded-md shadow-lg z-10 flex items-center gap-1 border border-rose-400"><i class="fa-solid fa-fire text-yellow-300"></i> TENDENCIA</div>';
+        return '<div data-fomo="1" title="TENDENCIA" aria-label="TENDENCIA" class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-xs font-black w-7 h-7 rounded-lg shadow-lg z-10 flex items-center justify-center border border-rose-400"><i class="fa-solid fa-fire text-yellow-300" aria-hidden="true"></i></div>';
     }
     return '';
 }
@@ -342,9 +342,90 @@ function improgyp_landing_merge_portada_section(?array $prev, array $updates): a
     return array_merge($base, $updates);
 }
 
+function improgyp_landing_es_categoria_accesorio(string $categoria): bool
+{
+    $norm = mb_strtolower(trim($categoria), 'UTF-8');
+    return in_array($norm, ['accesorios', 'fijaciones', 'cintas', 'abrasivos', 'consumibles'], true);
+}
+
+/** @return array{div:array<string,int>,cat:array<string,int>} */
+function improgyp_landing_indice_divisiones(): array
+{
+    static $idx = null;
+    if ($idx !== null) {
+        return $idx;
+    }
+    $divMap = [];
+    $catMap = [];
+    $path = dirname(__DIR__) . '/config_header.json';
+    if (is_file($path)) {
+        $cfg = json_decode((string) file_get_contents($path), true);
+        $megamenu = is_array($cfg['megamenu'] ?? null) ? $cfg['megamenu'] : [];
+        foreach ($megamenu as $divIndex => $div) {
+            if (!is_array($div)) {
+                continue;
+            }
+            $links = array_merge(
+                is_array($div['linksLeft'] ?? null) ? $div['linksLeft'] : [],
+                is_array($div['linksRight'] ?? null) ? $div['linksRight'] : []
+            );
+            $catOrder = 0;
+            foreach ($links as $item) {
+                if (is_string($item)) {
+                    $item = ['name' => $item, 'linkType' => 'category', 'linkValue' => $item];
+                }
+                if (!is_array($item) || ($item['linkType'] ?? 'category') === 'search') {
+                    continue;
+                }
+                $cat = trim((string) ($item['linkValue'] ?? $item['name'] ?? ''));
+                if ($cat === '' || isset($divMap[$cat])) {
+                    continue;
+                }
+                $divMap[$cat] = (int) $divIndex;
+                $catMap[$cat] = $catOrder++;
+            }
+        }
+    }
+    $idx = ['div' => $divMap, 'cat' => $catMap];
+    return $idx;
+}
+
+/** Ordena catálogo igual que la tienda: divisiones principales primero, accesorios/fijaciones/consumibles siempre al último. */
+function improgyp_landing_ordenar_por_divisiones(array $items): array
+{
+    $idx = improgyp_landing_indice_divisiones();
+    $indexed = [];
+    foreach (array_values($items) as $pos => $p) {
+        $indexed[] = ['pos' => $pos, 'item' => $p];
+    }
+    usort($indexed, static function (array $a, array $b) use ($idx): int {
+        $catA = trim((string) ($a['item']['categoria'] ?? ''));
+        $catB = trim((string) ($b['item']['categoria'] ?? ''));
+        $aAcc = improgyp_landing_es_categoria_accesorio($catA);
+        $bAcc = improgyp_landing_es_categoria_accesorio($catB);
+        if ($aAcc !== $bAcc) {
+            return $aAcc ? 1 : -1;
+        }
+        $aDiv = $idx['div'][$catA] ?? 9999;
+        $bDiv = $idx['div'][$catB] ?? 9999;
+        if ($aDiv !== $bDiv) {
+            return $aDiv <=> $bDiv;
+        }
+        $aCat = $idx['cat'][$catA] ?? 9999;
+        $bCat = $idx['cat'][$catB] ?? 9999;
+        if ($aCat !== $bCat) {
+            return $aCat <=> $bCat;
+        }
+        return $a['pos'] <=> $b['pos'];
+    });
+    return array_column($indexed, 'item');
+}
+
 function improgyp_landing_catalogo_fallback($limite = 8, $badge = '')
 {
-    $items = improgyp_landing_dedup_catalogo(improgyp_landing_load_catalogo());
+    $items = improgyp_landing_ordenar_por_divisiones(
+        improgyp_landing_dedup_catalogo(improgyp_landing_load_catalogo())
+    );
     $out = [];
     foreach ($items as $p) {
         if ($badge !== '') {
@@ -358,39 +439,58 @@ function improgyp_landing_catalogo_fallback($limite = 8, $badge = '')
     return $out;
 }
 
-/** Productos por ranking de tendencias (métricas Ver Producto 48h). */
+/** Productos por ranking de tendencias (métricas Ver Producto 48h) + relleno ordenado por divisiones (sin badge falso). */
 function improgyp_landing_tendencias($limite = 8) {
-    $catalogo = improgyp_landing_dedup_catalogo(improgyp_landing_load_catalogo());
+    $limite = max(1, (int) $limite);
+    $catalogo = improgyp_landing_ordenar_por_divisiones(
+        improgyp_landing_dedup_catalogo(improgyp_landing_load_catalogo())
+    );
     $rank = improgyp_landing_ranking();
     $trends = $rank['tendencias'];
-    if (empty($trends)) {
-        return improgyp_landing_catalogo_fallback((int) $limite, 'tendencia');
-    }
-    usort($trends, static fn($a, $b) => (int) ($b['clics'] ?? 0) <=> (int) ($a['clics'] ?? 0));
     $ordered = [];
     $seen = [];
-    foreach ($trends as $row) {
-        $nombre = $row['nombre'] ?? '';
-        if ($nombre === '') {
-            continue;
-        }
-        foreach ($catalogo as $p) {
-            if (($p['nombre'] ?? '') === $nombre) {
-                $key = $p['codigo'] ?? $p['nombre'];
-                if (!isset($seen[$key])) {
-                    $seen[$key] = true;
-                    $p['_badge'] = 'tendencia';
-                    $p['_clics'] = (int) ($row['clics'] ?? 0);
-                    $ordered[] = $p;
+
+    if (!empty($trends)) {
+        usort($trends, static fn($a, $b) => (int) ($b['clics'] ?? 0) <=> (int) ($a['clics'] ?? 0));
+        foreach ($trends as $row) {
+            $nombre = $row['nombre'] ?? '';
+            $clics = (int) ($row['clics'] ?? 0);
+            if ($nombre === '' || $clics <= 0) {
+                continue;
+            }
+            foreach ($catalogo as $p) {
+                if (($p['nombre'] ?? '') === $nombre) {
+                    $key = (!empty($p['codigo']) && trim((string) $p['codigo']) !== '') ? trim((string) $p['codigo']) : ($p['nombre'] ?? '');
+                    if (!isset($seen[$key])) {
+                        $seen[$key] = true;
+                        $p['_badge'] = 'tendencia';
+                        $p['_clics'] = $clics;
+                        $ordered[] = $p;
+                    }
+                    break;
                 }
+            }
+            if (count($ordered) >= $limite) {
                 break;
             }
         }
-        if (count($ordered) >= (int) $limite) {
-            break;
+    }
+
+    if (count($ordered) < $limite) {
+        foreach ($catalogo as $p) {
+            $key = (!empty($p['codigo']) && trim((string) $p['codigo']) !== '') ? trim((string) $p['codigo']) : ($p['nombre'] ?? '');
+            if ($key === '' || isset($seen[$key])) {
+                continue;
+            }
+            $seen[$key] = true;
+            $ordered[] = $p;
+            if (count($ordered) >= $limite) {
+                break;
+            }
         }
     }
-    return array_slice($ordered, 0, (int) $limite);
+
+    return array_slice($ordered, 0, $limite);
 }
 
 /** Productos impulsados (TOP / más vendidos promocionados). */
