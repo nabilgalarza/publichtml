@@ -198,6 +198,9 @@ if (($_POST['action'] ?? '') === 'actualizar_masivo_csv' && isset($_FILES['archi
     if ($_POST['action'] === 'eliminar_impulso_ad') {
         $nombre = $_POST['nombre_producto'];
         $pdo->prepare("DELETE FROM productos_impulsados WHERE nombre_producto = ?")->execute([$nombre]);
+        if (is_file(IMPROGYP_ROOT . '/cache_ranking.json')) {
+            @unlink(IMPROGYP_ROOT . '/cache_ranking.json');
+        }
         header('Location: dashboard.php?view=ads&msg=impulso_eliminado');
         exit;
     }

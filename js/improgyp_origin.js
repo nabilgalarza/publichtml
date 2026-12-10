@@ -4,8 +4,9 @@
  */
 (function () {
     var cfg = window.IMPROGYP_ORIGIN || {};
-    window.IMPROGYP_API_ORIGIN = String(cfg.api || '').replace(/\/$/, '');
-    window.IMPROGYP_ASSET_ORIGIN = String(cfg.asset || '').replace(/\/$/, '');
+    var esLocal = /^(localhost|127\.0\.0\.1)$/i.test(location.hostname || '');
+    window.IMPROGYP_API_ORIGIN = esLocal ? '' : String(cfg.api || '').replace(/\/$/, '');
+    window.IMPROGYP_ASSET_ORIGIN = esLocal ? '' : String(cfg.asset || '').replace(/\/$/, '');
 
     function join(origin, path) {
         path = String(path || '');

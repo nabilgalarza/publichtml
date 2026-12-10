@@ -350,6 +350,9 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === 'impulsar_producto') {
     $fecha_limite = date('Y-m-d H:i:s', strtotime('+24 hours'));
     $stmt = $pdo->prepare("INSERT INTO productos_impulsados (nombre_producto, fecha_limite) VALUES (?, ?) ON DUPLICATE KEY UPDATE fecha_limite = ?");
     $stmt->execute([$nombre, $fecha_limite, $fecha_limite]);
+    if (is_file(__DIR__ . '/cache_ranking.json')) {
+        @unlink(__DIR__ . '/cache_ranking.json');
+    }
 
     echo json_encode(['status' => 'success', 'fecha_limite' => $fecha_limite]);
     exit;
