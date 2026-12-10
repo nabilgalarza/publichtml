@@ -9,18 +9,18 @@
  * (La calculadora de producción en /calculadora/ mantiene sus cupos propios.)
  */
 
-/** Lecturas de plano por IP — demo sin freno práctico */
-const IMPROGYP_CALC_LECTURA_PER_MIN = 9999;
-const IMPROGYP_CALC_LECTURA_PER_HOUR = 9999;
-const IMPROGYP_CALC_LECTURA_PER_DAY = 9999;
+/** Lecturas de plano por IP */
+const IMPROGYP_CALC_LECTURA_PER_MIN = 8;
+const IMPROGYP_CALC_LECTURA_PER_HOUR = 40;
+const IMPROGYP_CALC_LECTURA_PER_DAY = 80;
 
 /** Mensajes/arranques de chat por IP */
-const IMPROGYP_CALC_CHAT_PER_MIN = 9999;
-const IMPROGYP_CALC_CHAT_PER_HOUR = 9999;
-const IMPROGYP_CALC_CHAT_PER_DAY = 9999;
+const IMPROGYP_CALC_CHAT_PER_MIN = 15;
+const IMPROGYP_CALC_CHAT_PER_HOUR = 80;
+const IMPROGYP_CALC_CHAT_PER_DAY = 200;
 
-/** Tope global de llamadas LLM / día (demo A/B) */
-const IMPROGYP_CALC_LLM_RPD_MAX = 9999;
+/** Tope global de llamadas LLM / día */
+const IMPROGYP_CALC_LLM_RPD_MAX = 150;
 
 /** Tamaño máx. base64 crudo: plano ~6 MB, chat en sesión ~3 MB */
 const IMPROGYP_CALC_IMG_PLANO_B64_MAX = 6 * 1024 * 1024;

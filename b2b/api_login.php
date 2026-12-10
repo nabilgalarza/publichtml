@@ -1,7 +1,16 @@
 <?php
 // api_login.php - Validador de Accesos B2B
 require_once dirname(__DIR__) . '/lib/b2b_config.php';
-session_start();
+require_once dirname(__DIR__) . '/lib/cupo_publico.php';
+$esHttps = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on')
+    || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower((string) $_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https');
+if (session_status() === PHP_SESSION_NONE) {
+    session_start([
+        'cookie_httponly' => true,
+        'cookie_secure' => $esHttps,
+        'cookie_samesite' => 'Lax',
+    ]);
+}
 error_reporting(0);
 ini_set('display_errors', 0);
 header('Content-Type: application/json; charset=utf-8');
@@ -14,22 +23,18 @@ header("X-XSS-Protection: 1; mode=block");
 header("X-Content-Type-Options: nosniff");
 header("Referrer-Policy: strict-origin-when-cross-origin");
 
-// --- 0. PROTECCIÓN ANTI-FUERZA BRUTA (FASE 2) ---
-if (isset($_SESSION['login_attempts']) && $_SESSION['login_attempts'] >= 5) {
-    $tiempo_bloqueo = 600; // 10 minutos
-    $segundos_restantes = ($_SESSION['last_attempt_time'] + $tiempo_bloqueo) - time();
-    
-    if ($segundos_restantes > 0) {
-        $mins = ceil($segundos_restantes / 60);
-        echo json_encode([
-            "success" => false, 
-            "message" => "Demasiados intentos fallidos. Por seguridad, espera $mins minutos o contacta a soporte."
-        ]);
-        exit;
-    } else {
-        // Reiniciar contador tras el tiempo de espera
-        $_SESSION['login_attempts'] = 0;
-    }
+// --- 0. PROTECCIÓN ANTI-FUERZA BRUTA POR IP (FASE 2) ---
+$login_ip_key = 'b2b:' . improgyp_ip_cliente();
+$login_bloqueo = improgyp_login_bloqueado($login_ip_key, 5, 600);
+if ($login_bloqueo['bloqueado']) {
+    http_response_code(429);
+    header('Retry-After: ' . (int) $login_bloqueo['espera']);
+    $mins = (int) ceil($login_bloqueo['espera'] / 60);
+    echo json_encode([
+        "success" => false,
+        "message" => "Demasiados intentos fallidos. Por seguridad, espera $mins minutos o contacta a soporte."
+    ]);
+    exit;
 }
 // 1. Cargar configuración de base de datos (Búsqueda agresiva)
 function cargarEnv($ruta) {
@@ -107,15 +112,22 @@ try {
             echo json_encode(["success" => false, "message" => "Tu acceso mayorista está suspendido. Contacta a IMPROGYP."]);
             exit;
         }
-        // Validación híbrida: Hash para nuevos / Texto Plano para existentes
+        // Validación híbrida: Hash para nuevos / migración automática de texto plano
         if (password_verify($pin, $usuario['pin'])) {
             $login_valido = true;
         } elseif ($pin === $usuario['pin']) {
             $login_valido = true;
+            try {
+                $nuevoHash = improgyp_b2b_hash_pin($pin);
+                $pdo->prepare("UPDATE usuarios_b2b SET pin = ? WHERE ruc = ?")->execute([$nuevoHash, $usuario['ruc']]);
+            } catch (Throwable $eHash) {
+                /* no bloquear login si falla actualización */
+            }
         }
     }
     if ($login_valido) {
         // Seguridad: Limpiar intentos y regenerar ID de sesión
+        improgyp_login_ok($login_ip_key);
         $_SESSION['login_attempts'] = 0;
         session_regenerate_id(true);
 
@@ -157,7 +169,8 @@ try {
             ]
         ]);
     } else {
-        // Registrar intento fallido
+        // Registrar intento fallido por IP
+        improgyp_login_fallo($login_ip_key, 600);
         $_SESSION['login_attempts'] = ($_SESSION['login_attempts'] ?? 0) + 1;
         $_SESSION['last_attempt_time'] = time();
         

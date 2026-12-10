@@ -2,7 +2,9 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteRule ^_rate(/|$) - [F,L]
-    RewriteRule ^(lib|components|admin|scripts|docs|cloudflare)(/|$) - [F,L]
+    RewriteRule ^(lib|admin|scripts|docs|cloudflare)(/|$) - [F,L]
+    RewriteRule ^components/documentacion/assets/[^/]+\.(css|js)$ - [L]
+    RewriteRule ^components(/|$) - [F,L]
 </IfModule>
 <FilesMatch "^\.">
     <IfModule mod_authz_core.c>

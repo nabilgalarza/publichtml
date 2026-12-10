@@ -103,7 +103,7 @@ $articleCanonical = $articulo ? blog_seo_canonical_url($articulo['slug'], $base_
             <p class="text-lg text-slate-600 font-medium mb-8 border-l-4 pl-4" style="border-color:<?= htmlspecialchars($accent) ?>" itemprop="description"><?= htmlspecialchars($articulo['resumen']) ?></p>
             <?php endif; ?>
             <div class="prose prose-slate max-w-none text-slate-700 leading-relaxed" itemprop="articleBody">
-                <?= $articulo['contenido'] ?? '' ?>
+                <?= blog_sanitize_html((string) ($articulo['contenido'] ?? '')) ?>
             </div>
             <div class="blog-article-share">
                 <button type="button" class="blog-share-wa" id="blog-article-wa" data-slug="<?= htmlspecialchars($articulo['slug']) ?>" data-title="<?= htmlspecialchars($articulo['titulo']) ?>" data-resumen="<?= htmlspecialchars($articulo['resumen'] ?? '') ?>">

@@ -46,9 +46,127 @@ if (!$input || empty($input['items'])) {
 
 $ruc_cliente = $_SESSION['b2b_user']['ruc'];
 $nombre_cliente = $_SESSION['b2b_user']['nombre'];
+$descuento_cliente = max(0.0, min(100.0, (float) ($_SESSION['b2b_user']['descuento'] ?? 0)));
 
 if (!improgyp_b2b_ruc_permitido($ruc_cliente)) {
     improgyp_b2b_api_denegado_respuesta();
+}
+
+function improgyp_b2b_precio_num(mixed $valor): ?float {
+    if (is_int($valor) || is_float($valor)) {
+        return round((float) $valor, 2);
+    }
+    $texto = trim((string) $valor);
+    if ($texto === '' || !preg_match('/^\d+(?:\.\d+)?$/', $texto)) {
+        return null;
+    }
+    return round((float) $texto, 2);
+}
+
+function improgyp_b2b_norm(string $txt): string {
+    $txt = mb_strtolower(trim($txt), 'UTF-8');
+    return preg_replace('/\s+/', ' ', $txt) ?? $txt;
+}
+
+/**
+ * Recalcula precios y total en servidor desde catalogo.json aplicando el descuento B2B de sesión.
+ *
+ * @param array<int,mixed> $rawItems
+ * @return array{total:float,items:list<array{producto:string,cantidad:int,precio:string}>}
+ */
+function improgyp_b2b_cotizar_items(array $rawItems, float $descuentoPct): array {
+    $catalogo = json_decode((string) @file_get_contents(dirname(__DIR__) . '/catalogo.json'), true);
+    if (!is_array($catalogo)) {
+        $catalogo = [];
+    }
+    $factor = max(0.0, min(1.0, 1.0 - ($descuentoPct / 100.0)));
+    $total = 0.0;
+    $limpios = [];
+
+    foreach ($rawItems as $item) {
+        if (!is_array($item)) {
+            continue;
+        }
+        $prodTxt = mb_substr(trim(strip_tags((string) ($item['producto'] ?? $item['nombre'] ?? ''))), 0, 200);
+        if ($prodTxt === '') {
+            continue;
+        }
+        $cantidad = (int) preg_replace('/[^\d]/', '', (string) ($item['cantidad'] ?? '1'));
+        $cantidad = max(1, min(9999, $cantidad));
+
+        $needle = improgyp_b2b_norm($prodTxt);
+        $precioBase = null;
+        $nombreOficial = $prodTxt;
+
+        foreach ($catalogo as $prod) {
+            if (!is_array($prod)) {
+                continue;
+            }
+            $nomProd = (string) ($prod['nombre'] ?? '');
+            $codProd = (string) ($prod['codigo'] ?? '');
+            if (is_array($prod['variantes'] ?? null)) {
+                foreach ($prod['variantes'] as $v) {
+                    if (!is_array($v)) {
+                        continue;
+                    }
+                    $codVar = (string) ($v['codigo'] ?? '');
+                    $comp = trim($nomProd . ' — ' . (string) ($v['etiqueta'] ?? ''));
+                    if (
+                        ($codVar !== '' && improgyp_b2b_norm($codVar) === $needle)
+                        || improgyp_b2b_norm($comp) === $needle
+                    ) {
+                        $nombreOficial = $comp;
+                        $precioBase = improgyp_b2b_precio_num($v['precio'] ?? null);
+                        break 2;
+                    }
+                }
+            }
+            if (
+                improgyp_b2b_norm($nomProd) === $needle
+                || ($codProd !== '' && improgyp_b2b_norm($codProd) === $needle)
+            ) {
+                $nombreOficial = $nomProd;
+                if (is_array($prod['presentaciones'] ?? null)) {
+                    foreach ($prod['presentaciones'] as $pres) {
+                        if (!is_array($pres)) {
+                            continue;
+                        }
+                        $precioBase = improgyp_b2b_precio_num($pres['precio'] ?? null);
+                        if ($precioBase !== null) {
+                            break;
+                        }
+                    }
+                }
+                break;
+            }
+        }
+
+        if ($precioBase !== null && $precioBase > 0) {
+            $precioNeto = round($precioBase * $factor, 2);
+            $total += $precioNeto * $cantidad;
+            $precioLabel = '$' . number_format($precioNeto, 2);
+        } else {
+            $precioLabel = 'Por confirmar';
+        }
+
+        $limpios[] = [
+            'producto' => $nombreOficial,
+            'cantidad' => $cantidad,
+            'precio' => $precioLabel,
+        ];
+    }
+
+    return [
+        'total' => round($total, 2),
+        'items' => $limpios,
+    ];
+}
+
+$cotizado = improgyp_b2b_cotizar_items(is_array($input['items']) ? $input['items'] : [], $descuento_cliente);
+if ($cotizado['items'] === []) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Datos de orden incompletos.']);
+    exit;
 }
 
 try {
@@ -59,11 +177,13 @@ try {
     $stmt->execute([
         $ruc_cliente,
         $nombre_cliente,
-        floatval($input['total'] ?? 0),
-        json_encode($input['items'], JSON_UNESCAPED_UNICODE)
+        $cotizado['total'],
+        json_encode($cotizado['items'], JSON_UNESCAPED_UNICODE)
     ]);
 
     echo json_encode(['success' => true, 'order_id' => $pdo->lastInsertId()]);
 } catch (Exception $e) {
-    echo json_encode(['success' => false, 'message' => 'Error al registrar pedido: ' . $e->getMessage()]);
+    error_log('[IMPROGYP B2B] Error al registrar pedido: ' . $e->getMessage());
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => 'Error al registrar pedido. Por favor intente más tarde.']);
 }

@@ -105,7 +105,10 @@
                     try {
                         const response = await fetch('dashboard.php?ajax=generar_copy', {
                             method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-Token': window.IMPROGYP_CSRF_TOKEN || ''
+                            },
                             body: JSON.stringify({
                                 categoria: categoria,
                                 tit_actual: normEl?.value || '',

@@ -41,26 +41,26 @@
                                     <p class="text-[10px] text-slate-400 font-bold uppercase"><?= date('d/m/Y H:i', strtotime($ped['fecha'])) ?></p>
                                 </td>
                                 <td class="p-4 align-top">
-                                    <p class="font-black text-slate-900"><?= htmlspecialchars($ped['nombre_cliente']) ?></p>
-                                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest"><?= $ped['ruc_cliente'] ?></p>
+                                    <p class="font-black text-slate-900"><?= htmlspecialchars((string) $ped['nombre_cliente'], ENT_QUOTES, 'UTF-8') ?></p>
+                                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest"><?= htmlspecialchars((string) $ped['ruc_cliente'], ENT_QUOTES, 'UTF-8') ?></p>
                                 </td>
                                 <td class="p-4 align-top">
                                     <div class="space-y-1">
                                         <?php foreach($items as $it): ?>
                                             <div class="flex items-center gap-2 text-[11px]">
-                                                <span class="w-4 h-4 rounded bg-slate-100 flex items-center justify-center font-black text-[9px]"><?= $it['cantidad'] ?></span>
-                                                <span class="text-slate-600 font-medium"><?= htmlspecialchars($it['producto']) ?></span>
-                                                <span class="text-slate-400 italic">(<?= $it['precio'] ?>)</span>
+                                                <span class="w-4 h-4 rounded bg-slate-100 flex items-center justify-center font-black text-[9px]"><?= htmlspecialchars((string) ($it['cantidad'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+                                                <span class="text-slate-600 font-medium"><?= htmlspecialchars((string) ($it['producto'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+                                                <span class="text-slate-400 italic">(<?= htmlspecialchars((string) ($it['precio'] ?? ''), ENT_QUOTES, 'UTF-8') ?>)</span>
                                             </div>
                                         <?php endforeach; ?>
                                     </div>
                                 </td>
                                 <td class="p-4 align-top">
-                                    <p class="font-black text-[#1B263B] text-lg">$<?= number_format($ped['total'], 2) ?></p>
+                                    <p class="font-black text-[#1B263B] text-lg">$<?= number_format((float) $ped['total'], 2) ?></p>
                                 </td>
                                 <td class="p-4 align-top text-center">
                                     <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest <?= $color ?>">
-                                        <?= $ped['status'] ?>
+                                        <?= htmlspecialchars((string) $ped['status'], ENT_QUOTES, 'UTF-8') ?>
                                     </span>
                                 </td>
                                 <td class="p-4 align-top text-right">

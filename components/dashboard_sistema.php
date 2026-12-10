@@ -122,7 +122,10 @@ $b2b_pilot_rucs_ui = is_array($est_data['b2b_pilot_rucs'] ?? null)
                     btn.disabled = true;
                     
                     try {
-                        const response = await fetch('dashboard.php?ajax=limpiar_cache');
+                        const response = await fetch('dashboard.php?ajax=limpiar_cache', {
+                            method: 'POST',
+                            headers: { 'X-CSRF-Token': window.IMPROGYP_CSRF_TOKEN || '' }
+                        });
                         const data = await response.json();
                         
                         if (data.status === 'success') {

@@ -403,7 +403,10 @@ $b2b_solo_lectura = !improgyp_b2b_admin_puede_gestionar();
                     try {
                         const response = await fetch('dashboard.php?ajax=marcar_gestionado_b2b', {
                             method: 'POST',
-                            headers: {'Content-Type': 'application/json'},
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-Token': window.IMPROGYP_CSRF_TOKEN || ''
+                            },
                             body: JSON.stringify({session_id: sessionId})
                         });
                         const res = await response.json();

@@ -39,6 +39,6 @@ echo json_encode([
         'portada'        => blog_img_url($art['portada'] ?? '', $base),
         'fecha'          => $art['fecha'] ?? '',
         'visitas'        => (int) ($art['visitas'] ?? 0),
-        'contenido'      => $art['contenido'] ?? '',
+        'contenido'      => blog_sanitize_html((string) ($art['contenido'] ?? '')),
     ],
 ], JSON_UNESCAPED_UNICODE);

@@ -230,9 +230,19 @@ require_once __DIR__ . '/lib/catalogo_export.php';
 
 require_once __DIR__ . '/lib/copy_ia_helpers.php';
 
+function improgyp_dashboard_ajax_csrf_ok(string $csrf_token, array $jsonData = []): bool {
+    $provided = (string) ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? $_POST['csrf_token'] ?? ($jsonData['csrf_token'] ?? ''));
+    return $csrf_token !== '' && $provided !== '' && hash_equals($csrf_token, $provided);
+}
+
 if (isset($_GET['ajax']) && $_GET['ajax'] === 'generar_copy') {
     header('Content-Type: application/json; charset=utf-8');
     $data = json_decode(file_get_contents('php://input'), true) ?: [];
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !improgyp_dashboard_ajax_csrf_ok($csrf_token, $data)) {
+        http_response_code(403);
+        echo json_encode(['error' => 'Error de seguridad (CSRF). Recarga la página.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
     $categoria = trim($data['categoria'] ?? '');
     $seccion = trim($data['seccion'] ?? '');
 
@@ -261,6 +271,12 @@ require_once __DIR__ . '/lib/bulk_catalogo_helpers.php';
 
 if (isset($_GET['ajax']) && $_GET['ajax'] === 'bulk_staging_reset') {
     header('Content-Type: application/json; charset=utf-8');
+    $data = json_decode(file_get_contents('php://input'), true) ?: [];
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !improgyp_dashboard_ajax_csrf_ok($csrf_token, $data)) {
+        http_response_code(403);
+        echo json_encode(['error' => 'Error de seguridad (CSRF).'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
     improgyp_bulk_imagen_map_clear();
     $payload = improgyp_bulk_staging_json_payload();
     $payload['status'] = 'success';
@@ -309,7 +325,12 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === 'bulk_imagen_lote') {
 
 if (isset($_GET['ajax']) && $_GET['ajax'] === 'impulsar_producto') {
     header('Content-Type: application/json');
-    $data = json_decode(file_get_contents('php://input'), true);
+    $data = json_decode(file_get_contents('php://input'), true) ?: [];
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !improgyp_dashboard_ajax_csrf_ok($csrf_token, $data)) {
+        http_response_code(403);
+        echo json_encode(['error' => 'Error de seguridad (CSRF). Recarga la página.']);
+        exit;
+    }
     $nombre = trim((string) ($data['nombre'] ?? ''));
     if ($nombre === '') {
         echo json_encode(['error' => 'Nombre de producto vacío']);
@@ -336,7 +357,12 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === 'impulsar_producto') {
 
 if (isset($_GET['ajax']) && $_GET['ajax'] === 'marcar_gestionado_b2b') {
     header('Content-Type: application/json');
-    $data = json_decode(file_get_contents('php://input'), true);
+    $data = json_decode(file_get_contents('php://input'), true) ?: [];
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !improgyp_dashboard_ajax_csrf_ok($csrf_token, $data)) {
+        http_response_code(403);
+        echo json_encode(['error' => 'Error de seguridad (CSRF).']);
+        exit;
+    }
     $session_id = $data['session_id'] ?? '';
     if (!$session_id) { echo json_encode(['error' => 'ID de sesión vacío']); exit; }
     $stmt = $pdo->prepare("UPDATE sesiones_b2b SET gestionado_admin = 1 WHERE session_id = ?");
@@ -347,6 +373,12 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === 'marcar_gestionado_b2b') {
 
 if (isset($_GET['ajax']) && $_GET['ajax'] === 'limpiar_cache') {
     header('Content-Type: application/json');
+    $data = json_decode(file_get_contents('php://input'), true) ?: [];
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !improgyp_dashboard_ajax_csrf_ok($csrf_token, $data)) {
+        http_response_code(403);
+        echo json_encode(['error' => 'Error de seguridad (CSRF).']);
+        exit;
+    }
     $archivos = [
         __DIR__ . '/cache_ranking.json',
         __DIR__ . '/cache_catalogo_lite.json',
@@ -588,6 +620,7 @@ function extraerTextos($html) {
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="components/documentacion/assets/doc.css">
+    <script>window.IMPROGYP_CSRF_TOKEN = <?= json_encode($csrf_token) ?>;</script>
     <style>
         :root {
             --bg-body: #F1F5F9;

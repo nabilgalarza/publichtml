@@ -460,7 +460,10 @@ async function generarCopySeccionIA(seccion, idNorm, idResal, idSub, btnElement)
     try {
         const response = await fetch('dashboard.php?ajax=generar_copy', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': window.IMPROGYP_CSRF_TOKEN || ''
+            },
             body: JSON.stringify({
                 seccion: seccion,
                 tit_actual: normEl?.value || '',
