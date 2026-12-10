@@ -140,7 +140,7 @@ $checkout_advisor_text = rawurlencode('Hola IMPROGYP, necesito asesoría con mi 
                         </a>
                     </div>
                     <div id="check-list" class="checkout-items-scroll custom-scrollbar"></div>
-                    <div class="checkout-totals-block">
+                    <div class="checkout-totals-block" id="checkout-totals-block">
                         <div class="checkout-total-row">
                             <span>Subtotal (sin IVA)</span>
                             <span class="tabular-nums" id="checkout-base">$0.00</span>

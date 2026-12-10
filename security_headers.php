@@ -18,9 +18,11 @@ header("Strict-Transport-Security: max-age=31536000; includeSubDomains");
 
 // 6. Configuración de Sesiones Seguras (PHP 7.3+)
 if (session_status() === PHP_SESSION_NONE) {
+    $esHttps = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on')
+        || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower((string) $_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https');
     session_start([
         'cookie_httponly' => true,
-        'cookie_secure' => (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on'),
+        'cookie_secure' => $esHttps,
         'cookie_samesite' => 'Lax',
     ]);
 }

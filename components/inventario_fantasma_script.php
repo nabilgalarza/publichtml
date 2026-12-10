@@ -7,7 +7,10 @@ async function impulsarProductoIA(nombre, btn) {
     try {
         const response = await fetch('dashboard.php?ajax=impulsar_producto', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': window.IMPROGYP_CSRF_TOKEN || ''
+            },
             credentials: 'same-origin',
             body: JSON.stringify({ nombre: nombre })
         });

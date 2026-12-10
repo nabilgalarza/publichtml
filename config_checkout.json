@@ -1,4 +1,5 @@
 {
+    "mostrar_precios": false,
     "iva_rate": 0.15,
     "logos_base": "logos_bancos/",
     "deuna_logo": "Deuna!_icono.svg.png",

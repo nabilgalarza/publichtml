@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../lib/footer_helpers.php';
+require_once __DIR__ . '/../lib/origen_publico.php';
 require_once __DIR__ . '/../lib/footer_social_helpers.php';
 $omnibar_show_mobile = true;
 include __DIR__ . '/omnibar.php';
@@ -41,7 +42,7 @@ $footer_page_kind = $improgyp_page ?? '';
                     <li><a href="productos.php" class="hover:text-white transition-colors">Asesor con IA</a></li>
                     <li><a href="productos.php?wishlist=1" class="hover:text-white transition-colors">Lista de deseos</a></li>
                     <?php if (function_exists('improgyp_b2b_mostrar_en_tienda') && improgyp_b2b_mostrar_en_tienda()): ?>
-                    <li><a href="b2b/" class="hover:text-white transition-colors">Portal mayoristas</a></li>
+                    <li><a href="<?= htmlspecialchars(improgyp_publico_href('b2b/')) ?>" class="hover:text-white transition-colors">Portal mayoristas</a></li>
                     <?php endif; ?>
                 </ul>
             </div>
@@ -50,7 +51,7 @@ $footer_page_kind = $improgyp_page ?? '';
                 <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-4">Sitio</h4>
                 <ul class="space-y-2.5 text-[13px] font-bold">
                     <?php foreach ($footer_nav as $item):
-                        $link = $item['link'] ?? '#';
+                        $link = improgyp_publico_href((string) ($item['link'] ?? '#'));
                         $text = $item['text'] ?? '';
                         $icon = improgyp_header_site_nav_icon($text);
                         $active = improgyp_footer_nav_item_active($link, $text, $footer_page, $footer_page_kind);
@@ -102,9 +103,9 @@ $footer_page_kind = $improgyp_page ?? '';
             </p>
             <div class="flex flex-wrap justify-center gap-4 text-[11px] font-bold">
                 <a href="productos.php" class="<?= improgyp_footer_link_class(improgyp_footer_bottom_link_active('tienda', $footer_page, $footer_page_kind), 'text-slate-500 hover:text-white transition-colors') ?>">Tienda</a>
-                <a href="blog.php" class="<?= improgyp_footer_link_class(improgyp_footer_bottom_link_active('blog', $footer_page, $footer_page_kind), 'text-slate-500 hover:text-white transition-colors') ?>">Blog</a>
+                <a href="<?= htmlspecialchars(improgyp_publico_href('blog.php')) ?>" class="<?= improgyp_footer_link_class(improgyp_footer_bottom_link_active('blog', $footer_page, $footer_page_kind), 'text-slate-500 hover:text-white transition-colors') ?>">Blog</a>
                 <?php if (function_exists('improgyp_b2b_mostrar_en_tienda') && improgyp_b2b_mostrar_en_tienda()): ?>
-                <a href="b2b/" class="<?= improgyp_footer_link_class(improgyp_footer_bottom_link_active('b2b', $footer_page, $footer_page_kind), 'text-slate-500 hover:text-white transition-colors') ?>">B2B</a>
+                <a href="<?= htmlspecialchars(improgyp_publico_href('b2b/')) ?>" class="<?= improgyp_footer_link_class(improgyp_footer_bottom_link_active('b2b', $footer_page, $footer_page_kind), 'text-slate-500 hover:text-white transition-colors') ?>">B2B</a>
                 <?php endif; ?>
                 <a href="index.php#contacto" class="<?= improgyp_footer_link_class(improgyp_footer_bottom_link_active('contacto', $footer_page, $footer_page_kind), 'text-slate-500 hover:text-white transition-colors') ?>">Contacto</a>
             </div>

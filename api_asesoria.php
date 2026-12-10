@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/security_headers.php';
+require_once __DIR__ . '/lib/origen_publico.php';
+improgyp_origen_cors();
 header('Content-Type: application/json; charset=utf-8');
 
 function cargarEnv($ruta) {
@@ -19,6 +21,15 @@ function cargarEnv($ruta) {
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo json_encode(['status' => 'error', 'message' => 'Método no permitido']);
+    exit;
+}
+
+require_once __DIR__ . '/lib/cupo_publico.php';
+$cupoAsesoria = improgyp_cupo_permite('asesoria:' . improgyp_ip_cliente(), 5, 30);
+if (!$cupoAsesoria['ok']) {
+    http_response_code(429);
+    header('Retry-After: ' . (int) $cupoAsesoria['retry']);
+    echo json_encode(['status' => 'error', 'message' => 'Demasiadas solicitudes. Espera un momento e intenta de nuevo.']);
     exit;
 }
 

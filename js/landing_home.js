@@ -183,7 +183,8 @@
 
             const fd = new FormData(form);
             try {
-                const res = await fetch('api_asesoria.php', { method: 'POST', body: fd });
+                const urlAsesoria = typeof improgypApiUrl === 'function' ? improgypApiUrl('api_asesoria.php') : 'api_asesoria.php';
+                const res = await fetch(urlAsesoria, { method: 'POST', body: fd });
                 const data = await res.json();
                 msg.classList.remove('hidden');
                 if (data.status === 'success') {

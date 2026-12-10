@@ -19,6 +19,7 @@ function improgyp_checkout_config(): array
     }
 
     $defaults = [
+        'mostrar_precios' => false,
         'iva_rate' => 0.15,
         'logos_base' => 'logos_bancos/',
         'deuna_logo' => 'Deuna!_icono.svg.png',
@@ -66,6 +67,11 @@ function improgyp_checkout_banks(): array
     return $out;
 }
 
+function improgyp_mostrar_precios(): bool
+{
+    return !empty(improgyp_checkout_config()['mostrar_precios']);
+}
+
 function improgyp_checkout_logo_url(string $filename, ?string $base_url = null): string
 {
     $base = improgyp_checkout_config()['logos_base'] ?? 'logos_bancos/';
@@ -85,6 +91,7 @@ function improgyp_checkout_js_config(?string $base_url = null): array
 {
     $cfg = improgyp_checkout_config();
     return [
+        'mostrar_precios' => improgyp_mostrar_precios(),
         'iva_rate' => (float) ($cfg['iva_rate'] ?? 0.15),
         'logos_base' => (string) ($cfg['logos_base'] ?? 'logos_bancos/'),
         'deuna_logo' => (string) ($cfg['deuna_logo'] ?? 'Deuna!_icono.svg.png'),

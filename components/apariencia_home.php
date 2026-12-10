@@ -63,10 +63,11 @@ function improgyp_home_preview_heading(array $sec): string
 <div class="max-w-[920px] mx-auto">
     <?php
     $msg = $_GET['msg'] ?? '';
+    include __DIR__ . '/dashboard_pub_flash.php';
     if ($msg === 'home_guardado' || $msg === 'portada_guardada' || $msg === 'secciones_guardadas'):
     ?>
     <div class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 p-4 rounded-xl mb-6 text-sm font-bold">
-        <i class="fa-solid fa-circle-check"></i> Home guardado. Recarga <code class="text-xs">index.php</code> para ver los cambios.
+        <i class="fa-solid fa-circle-check"></i> Configuración del home guardada en <code class="text-xs bg-white/70 px-1 rounded">config_landing.json</code>.
     </div>
     <?php endif; ?>
 
@@ -459,7 +460,10 @@ async function generarCopySeccionIA(seccion, idNorm, idResal, idSub, btnElement)
     try {
         const response = await fetch('dashboard.php?ajax=generar_copy', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': window.IMPROGYP_CSRF_TOKEN || ''
+            },
             body: JSON.stringify({
                 seccion: seccion,
                 tit_actual: normEl?.value || '',

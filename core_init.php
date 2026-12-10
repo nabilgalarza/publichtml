@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/security_headers.php';
 require_once __DIR__ . '/lib/b2b_config.php';
+require_once __DIR__ . '/lib/origen_publico.php';
 // 1. BOTÓN DE PÁNICO (Modo Mantenimiento)
 $ruta_estado = __DIR__ . '/estado_tienda.json';
 $modo_mantenimiento = false;
@@ -88,6 +89,9 @@ $url_actual = $protocolo . "://" . $host . $uri;
 $script_path = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME']));
 $base_path = ($script_path === '/') ? '/' : rtrim($script_path, '/') . '/';
 $base_url = $protocolo . "://" . $host . $base_path;
+if (defined('IMPROGYP_STATIC_EXPORT')) {
+    $base_url = '';
+}
 
 if (!empty($seo_img) && !preg_match("~^(?:f|ht)tps?://~i", $seo_img)) {
     $seo_img = $base_url . ltrim($seo_img, '/');

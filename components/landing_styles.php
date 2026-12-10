@@ -9,7 +9,10 @@
         color: #0f172a;
         overflow-x: hidden;
     }
-    body.landing-page .site-footer { margin-bottom: 0; }
+    body.landing-page .site-footer {
+        margin-bottom: 0;
+        margin-top: 2rem !important;
+    }
     .laser-text {
         background: linear-gradient(90deg, #0E75AE 0%, #1B263B 50%, #0E75AE 100%);
         background-size: 200% auto;
@@ -31,6 +34,76 @@
         height: 400px;
         background: radial-gradient(circle, rgba(14, 117, 174, 0.12) 0%, transparent 70%);
         pointer-events: none;
+    }
+    .landing-slider-viewport {
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        touch-action: pan-x pinch-zoom;
+    }
+    .landing-slider-viewport::-webkit-scrollbar {
+        display: none;
+    }
+    .landing-slider-track {
+        display: flex;
+        height: 100%;
+        min-height: inherit;
+    }
+    .landing-slide {
+        flex: 0 0 100%;
+        width: 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+    .landing-slider-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 35;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: rgba(15, 23, 42, 0.55);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        backdrop-filter: blur(6px);
+        transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .landing-slider-nav:hover {
+        background: rgba(255, 255, 255, 0.95);
+        color: #1B263B;
+        border-color: #fff;
+    }
+    .landing-slider-nav:active {
+        transform: translateY(-50%) scale(0.96);
+    }
+    .landing-slider-prev { left: 0.75rem; }
+    .landing-slider-next { right: 0.75rem; }
+    @media (min-width: 768px) {
+        .landing-slider-nav {
+            width: 2.75rem;
+            height: 2.75rem;
+        }
+        .landing-slider-prev { left: 1rem; }
+        .landing-slider-next { right: 1rem; }
+    }
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
     }
     .glass-card-landing {
         background: rgba(255,255,255,0.92);
@@ -82,7 +155,6 @@
         width: 100%;
         height: 100%;
         object-fit: contain;
-        mix-blend-mode: multiply;
         transition: transform 0.3s ease;
     }
     .landing-page .glass-card:hover .product-img { transform: scale(1.08); }
@@ -116,7 +188,7 @@
         background: rgba(255,255,255,0.95);
         backdrop-filter: blur(4px);
         color: var(--theme-green);
-        font-size: 9px;
+        font-size: 11px;
         font-weight: 800;
         padding: 4px 8px;
         border-radius: 6px;
@@ -125,6 +197,14 @@
         z-index: 2;
         box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         border: 1px solid rgba(27,38,59,0.12);
+    }
+    .landing-page .improgyp-home-product-card .btn-IMPROGYP {
+        font-size: 15px;
+    }
+    @media (min-width: 768px) {
+        .landing-page .improgyp-home-product-card .btn-IMPROGYP {
+            font-size: 14px;
+        }
     }
     .landing-page .fade-in { animation: fadeIn 0.4s ease-in-out; }
     @keyframes fadeIn {
@@ -141,7 +221,7 @@
         min-height: 130px;
         justify-content: center;
     }
-    .cat-tile i { font-size: 1.5rem; margin-bottom: 0.75rem; color: var(--theme-green); }
+    .cat-tile i { font-size: 1.75rem; margin-bottom: 0.75rem; color: var(--theme-green); }
     .product-card-landing .product-img-wrap {
         aspect-ratio: 1;
         background: #fff;
@@ -155,10 +235,9 @@
         width: 100%;
         height: 100%;
         object-fit: contain;
-        mix-blend-mode: multiply;
     }
     .brand-label {
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 800;
         color: var(--theme-green);
         text-transform: uppercase;
@@ -167,13 +246,14 @@
         opacity: 0.85;
     }
     .sku-label {
-        font-size: 10px;
-        font-weight: 600;
-        color: #94a3b8;
-        background: #f1f5f9;
-        padding: 2px 6px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #ffffff;
+        background: #e3601b;
+        padding: 2px 8px;
         border-radius: 4px;
         display: inline-block;
+        letter-spacing: 0.02em;
     }
     .btn-IMPROGYP {
         font-size: 13px;
@@ -225,14 +305,21 @@
     .product-modal-content {
         transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         transform: scale(0.95) translateY(20px);
-        max-height: 92vh;
-        overflow-y: auto;
-        overflow-x: hidden;
+        max-height: min(92dvh, 92vh);
+        overflow: hidden;
     }
     .modal-overlay.show .product-modal-content { transform: scale(1) translateY(0); }
+    .improgyp-modal-body { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+    .improgyp-modal-scroll { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 28px; }
+    .improgyp-modal-scroll-fade { pointer-events: none; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff); }
+    #modal-desc { line-height: 1.55; }
     @media (max-width: 767px) {
-        .modal-overlay { padding: 12px 8px; }
-        .improgyp-product-modal { width: 100%; max-width: none; margin-left: 0; margin-right: 0; }
+        .modal-overlay { padding: 12px 8px; align-items: flex-end; }
+        .improgyp-product-modal { width: 100%; max-width: none; margin-left: 0; margin-right: 0; height: min(92dvh, 92vh); }
+        .improgyp-modal-photo, #modal-img-stage { max-height: none; height: auto; overflow: visible; }
+        #modal-img { width: auto; max-width: 100%; height: auto; max-height: 200px; object-fit: contain; }
+        #modal-desc { line-height: 1.45; }
+        .improgyp-modal-footer { padding-top: 0.75rem; }
     }
     /* Home: pie del modal en 2 filas (acciones + precio/ver tienda) */
     .improgyp-modal-footer--home {
@@ -286,13 +373,13 @@
 
     /* Sucursales + asesoría — layout shell (Showroom: css/locales_showroom.css) */
     .locales-premium-section {
-        padding: 3.5rem 0 4.5rem;
+        padding: 3rem 0 2.25rem;
         background: linear-gradient(180deg, #f8fafc 0%, #ffffff 45%, #f1f5f9 100%);
         border-top: 1px solid rgba(226, 232, 240, 0.8);
         border-bottom: 1px solid rgba(226, 232, 240, 0.6);
     }
     @media (min-width: 768px) {
-        .locales-premium-section { padding: 5rem 0 6rem; }
+        .locales-premium-section { padding: 4rem 0 2.75rem; }
     }
     .locales-premium-shell {
         border-radius: 28px;
@@ -323,7 +410,7 @@
         }
     }
     .locales-premium-eyebrow {
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 0.2em;
         text-transform: uppercase;
@@ -360,7 +447,7 @@
         justify-content: center;
         gap: 0.5rem;
         padding: 0.875rem 1.25rem;
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 800;
         color: #334155;
         background: transparent;
@@ -368,10 +455,26 @@
         border-radius: 14px;
         transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
+    .landing-page #sucursales-home .locales-showroom-name {
+        font-size: 17px;
+    }
+    .landing-page #sucursales-home .locales-showroom-addr {
+        font-size: 13px;
+    }
+    .landing-page #sucursales-home .locales-showroom-hours,
+    .landing-page #sucursales-home .locales-showroom-btn-primary {
+        font-size: 13px;
+    }
+    .landing-page #sucursales-home .locales-showroom-badge {
+        font-size: 12px;
+    }
+    .landing-page #sucursales-home .locales-showroom-dist {
+        font-size: 11px;
+    }
     .locales-premium-ghost-btn:hover {
-        background: #f8fafc;
-        border-color: #cbd5e1;
-        color: #1B263B;
+        background: #fff;
+        border-color: #0E75AE;
+        color: #0E75AE;
     }
     .asesoria-premium-panel {
         position: relative;
@@ -689,8 +792,9 @@
             text-align: center;
         }
         .rt-title { font-size: 2rem; max-width: 13ch; }
-        .rt-desc { font-size: 1rem; max-width: 26ch; margin: 0 auto; }
-        .rt-home-cta-btn { margin-top: 1.3rem; padding: 13px 22px; }
+        .rt-desc { font-size: 1.0625rem; max-width: 28ch; margin: 0 auto; }
+        .rt-home-cta-btn { margin-top: 1.3rem; padding: 13px 22px; font-size: 14px; }
+        .rt-home-cta-btn i { font-size: 14px; }
     }
 
     /* Carrusel productos home (Tendencias / Más vendidos) */

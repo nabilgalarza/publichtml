@@ -1,5 +1,5 @@
 {
     "mantenimiento": false,
-    "b2b_publico_activo": false,
+    "b2b_publico_activo": true,
     "b2b_pilot_rucs": ""
 }

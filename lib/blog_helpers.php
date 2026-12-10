@@ -104,6 +104,99 @@ function blog_img_url($ruta, $base_url = '') {
     return ($base_url ?: '') . ltrim(str_replace('./', '', $ruta), '/');
 }
 
+function blog_sanitize_html(string $html): string {
+    $html = trim($html);
+    if ($html === '') {
+        return '';
+    }
+    $allowedTags = [
+        'p', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'strong', 'b', 'em', 'i', 'u',
+        'br', 'blockquote', 'hr', 'a', 'img', 'span', 'div', 'table', 'thead',
+        'tbody', 'tr', 'th', 'td', 'code', 'pre',
+    ];
+    $dropCompletely = ['script', 'style', 'iframe', 'object', 'embed', 'svg', 'form', 'input', 'button', 'textarea', 'select'];
+    $allowedAttrs = [
+        'a' => ['href', 'title', 'target', 'rel'],
+        'img' => ['src', 'alt', 'title', 'width', 'height', 'loading'],
+        '*' => ['class'],
+    ];
+
+    if (!class_exists('DOMDocument')) {
+        return strip_tags($html, '<' . implode('><', $allowedTags) . '>');
+    }
+
+    $dom = new DOMDocument();
+    $prev = libxml_use_internal_errors(true);
+    $dom->loadHTML('<?xml encoding="utf-8" ?><div id="__blog_root__">' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+    libxml_clear_errors();
+    libxml_use_internal_errors($prev);
+
+    $root = $dom->getElementById('__blog_root__');
+    if (!$root) {
+        return strip_tags($html, '<p><br><strong><em><ul><ol><li><h2><h3>');
+    }
+
+    $cleanNode = static function (DOMNode $node) use (&$cleanNode, $allowedTags, $dropCompletely, $allowedAttrs): void {
+        for ($i = $node->childNodes->length - 1; $i >= 0; $i--) {
+            $child = $node->childNodes->item($i);
+            if (!$child) {
+                continue;
+            }
+            if ($child->nodeType === XML_COMMENT_NODE) {
+                $node->removeChild($child);
+                continue;
+            }
+            if ($child->nodeType !== XML_ELEMENT_NODE) {
+                continue;
+            }
+            /** @var DOMElement $child */
+            $tag = strtolower($child->tagName);
+            if (in_array($tag, $dropCompletely, true)) {
+                $node->removeChild($child);
+                continue;
+            }
+            $cleanNode($child);
+            if (!in_array($tag, $allowedTags, true)) {
+                while ($child->firstChild) {
+                    $node->insertBefore($child->firstChild, $child);
+                }
+                $node->removeChild($child);
+                continue;
+            }
+            $permitidos = array_merge($allowedAttrs['*'], $allowedAttrs[$tag] ?? []);
+            for ($a = $child->attributes->length - 1; $a >= 0; $a--) {
+                $attr = $child->attributes->item($a);
+                if (!$attr) {
+                    continue;
+                }
+                $name = strtolower($attr->name);
+                $val = trim($attr->value);
+                if (strpos($name, 'on') === 0 || !in_array($name, $permitidos, true)) {
+                    $child->removeAttribute($attr->name);
+                    continue;
+                }
+                if ($name === 'href' || $name === 'src') {
+                    $valNorm = preg_replace('/[\x00-\x20]+/', '', $val) ?? '';
+                    if ($valNorm === '' || preg_match('/^(javascript|vbscript|data):/i', $valNorm)) {
+                        $child->removeAttribute($attr->name);
+                        continue;
+                    }
+                }
+                if ($tag === 'a' && $name === 'target' && $val === '_blank') {
+                    $child->setAttribute('rel', 'noopener noreferrer');
+                }
+            }
+        }
+    };
+
+    $cleanNode($root);
+    $out = '';
+    foreach ($root->childNodes as $child) {
+        $out .= $dom->saveHTML($child);
+    }
+    return $out;
+}
+
 function blog_seed_if_empty(PDO $pdo) {
     if ((int) $pdo->query('SELECT COUNT(*) FROM improgyp_blog')->fetchColumn() > 0) return;
     $samples = [

@@ -3,6 +3,8 @@
  * Artículo de blog por slug (JSON) — carga bajo demanda para modal en home.
  */
 require_once __DIR__ . '/security_headers.php';
+require_once __DIR__ . '/lib/origen_publico.php';
+improgyp_origen_cors();
 header('Content-Type: application/json; charset=utf-8');
 
 require_once __DIR__ . '/lib/blog_helpers.php';
@@ -37,6 +39,6 @@ echo json_encode([
         'portada'        => blog_img_url($art['portada'] ?? '', $base),
         'fecha'          => $art['fecha'] ?? '',
         'visitas'        => (int) ($art['visitas'] ?? 0),
-        'contenido'      => $art['contenido'] ?? '',
+        'contenido'      => blog_sanitize_html((string) ($art['contenido'] ?? '')),
     ],
 ], JSON_UNESCAPED_UNICODE);

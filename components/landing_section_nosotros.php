@@ -33,20 +33,20 @@ if ($tNormal === '' && $tResalt === '' && $texto === '') {
             </h2>
             <?php endif; ?>
             <?php if ($texto !== ''): ?>
-            <p class="text-slate-600 text-sm md:text-base leading-relaxed font-medium max-w-xl"><?= nl2br(htmlspecialchars($texto)) ?></p>
+            <p class="text-slate-600 text-base md:text-lg leading-relaxed font-medium max-w-xl"><?= nl2br(htmlspecialchars($texto)) ?></p>
             <?php endif; ?>
             <?php if ($hasStats): ?>
             <div class="landing-nosotros-stats mt-8 md:mt-10">
                 <?php if ($s1v !== '' && $s1l !== ''): ?>
                 <div class="landing-nosotros-stat">
                     <p class="text-2xl md:text-3xl font-black text-[#1B263B] leading-none"><?= htmlspecialchars($s1v) ?></p>
-                    <p class="text-[11px] md:text-xs font-bold text-slate-500 mt-1.5 uppercase tracking-wide"><?= htmlspecialchars($s1l) ?></p>
+                    <p class="text-sm font-bold text-slate-500 mt-1.5 uppercase tracking-wide"><?= htmlspecialchars($s1l) ?></p>
                 </div>
                 <?php endif; ?>
                 <?php if ($s2v !== '' && $s2l !== ''): ?>
                 <div class="landing-nosotros-stat">
                     <p class="text-2xl md:text-3xl font-black text-[#1B263B] leading-none"><?= htmlspecialchars($s2v) ?></p>
-                    <p class="text-[11px] md:text-xs font-bold text-slate-500 mt-1.5 uppercase tracking-wide"><?= htmlspecialchars($s2l) ?></p>
+                    <p class="text-sm font-bold text-slate-500 mt-1.5 uppercase tracking-wide"><?= htmlspecialchars($s2l) ?></p>
                 </div>
                 <?php endif; ?>
             </div>

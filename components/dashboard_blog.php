@@ -180,7 +180,10 @@ document.getElementById('btn-blog-ai-mejorar')?.addEventListener('click', async 
     try {
         const res = await fetch('api_blog_ai.php', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': window.IMPROGYP_CSRF_TOKEN || ''
+            },
             credentials: 'same-origin',
             body: JSON.stringify({ action: 'mejorar', contenido, instruccion: 'Claridad, tono técnico profesional Ecuador' })
         });
@@ -212,7 +215,10 @@ document.getElementById('btn-blog-ai-generar')?.addEventListener('click', async 
     try {
         const res = await fetch('api_blog_ai.php', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': window.IMPROGYP_CSRF_TOKEN || ''
+            },
             credentials: 'same-origin',
             body: JSON.stringify({ action: 'generar', tema, categoria })
         });

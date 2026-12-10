@@ -2,7 +2,6 @@
 /**
  * api_blog_ai.php — Generación y mejora de artículos con Gemini (solo admin logueado).
  */
-session_start();
 require_once __DIR__ . '/security_headers.php';
 require_once __DIR__ . '/lib/copy_ia_helpers.php';
 header('Content-Type: application/json; charset=utf-8');
@@ -37,6 +36,13 @@ if ($apiKey === '') {
 }
 
 $input = json_decode(file_get_contents('php://input'), true) ?: [];
+$csrfEsperado = (string) ($_SESSION['csrf_token'] ?? '');
+$csrfEnviado = (string) ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? $input['csrf_token'] ?? $_POST['csrf_token'] ?? '');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $csrfEsperado === '' || $csrfEnviado === '' || !hash_equals($csrfEsperado, $csrfEnviado)) {
+    http_response_code(403);
+    echo json_encode(['ok' => false, 'error' => 'Error de seguridad (CSRF). Recarga el dashboard.']);
+    exit;
+}
 $action = $input['action'] ?? $_POST['action'] ?? 'generar';
 
 function blog_ai_gemini_request(string $apiKey, string $model, string $prompt): array

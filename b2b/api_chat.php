@@ -32,8 +32,15 @@ $time_window = 60;
 $max_requests_session = 12; 
 $max_requests_ip = 15; // Límite por IP para evitar múltiples sesiones fraudulentas
 
-$ip = $_SERVER['HTTP_CLIENT_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
-if (strpos($ip, ',') !== false) { $ip = trim(explode(',', $ip)[0]); }
+require_once dirname(__DIR__) . '/lib/cupo_publico.php';
+$ip = improgyp_ip_cliente();
+$cupoIa = improgyp_cupo_permite('b2b-asesor:' . $ip, 10, 100);
+if (!$cupoIa['ok']) {
+    http_response_code(429);
+    header('Retry-After: ' . (int) $cupoIa['retry']);
+    echo json_encode(['reply' => 'Demasiadas consultas. Espera un momento y vuelve a preguntar.']);
+    exit;
+}
 
 if (!isset($_SESSION['chat_requests'])) { $_SESSION['chat_requests'] = []; }
 
@@ -47,22 +54,6 @@ if (count($_SESSION['chat_requests']) >= $max_requests_session) {
     http_response_code(429);
     echo json_encode(['reply' => 'Por seguridad, has superado el límite de mensajes rápidos en esta sesión.']);
     exit;
-}
-
-// Validación por IP (Usando la base de datos si está disponible)
-if ($pdo) {
-    try {
-        // Contamos mensajes del cliente (rol 'cliente' o 'user') para esta IP en el último minuto
-        // Buscamos en ambas tablas posibles de historial
-        $stmtIP = $pdo->prepare("
-            SELECT (
-                (SELECT COUNT(*) FROM b2b_historial_chat WHERE fecha > (NOW() - INTERVAL 1 MINUTE)) + 
-                (SELECT COUNT(*) FROM mensajes_log WHERE fecha > (NOW() - INTERVAL 1 MINUTE))
-            ) as total
-        ");
-        // Nota: Si no hay columna IP aún, esto fallará graciosamente al catch
-        // Pero para ser SEGURO y NO ALTERAR lógica, solo usaremos la sesión enriquecida con IP si el usuario no tiene la tabla lista
-    } catch (Exception $e) { /* Fallback silencioso */ }
 }
 
 $_SESSION['chat_requests'][] = $current_time;
@@ -159,44 +150,10 @@ if (count($history) > 6) {
 
 // 1.5 VERIFICACIÓN DE SESIÓN MAESTRA (Eliminada de aquí - Movida a línea 5)
 
-// =========================================================================================
-// SOLUCIÓN DE IMÁGENES ROTAS: INYECCIÓN DE DOMINIO ABSOLUTO CON CACHÉ
-// 2. RECUPERAR INVENTARIO REAL DESDE BD (MARKDOWN OPTIMIZADO)
-$dominioBase = '../'; 
-$catalogoMarkdown = "REPORTE DE INVENTARIO EN TIEMPO REAL [Sincronización: " . date('Y-m-d H:i:s') . "]\n";
-$catalogoMarkdown .= "CUALQUIER DATO AQUÍ SOBREESCRIBE TU MEMORIA ANTERIOR:\n\n";
-
-$countProductos = 0; // Inicializar contador
-if ($pdo) {
-    $stmtCat = $pdo->query("SELECT nombre, marca, codigo, imagen_url as imagen, presentaciones_raw, categoria, desc_larga FROM improgyp_catalogo WHERE publicado = 1 ORDER BY id DESC");
-    while ($row = $stmtCat->fetch(PDO::FETCH_ASSOC)) {
-        $presentaciones = []; 
-        $lineas = explode("\n", $row['presentaciones_raw'] ?? '');
-        $precios_str = "";
-        foreach ($lineas as $l) { 
-            if (!empty(trim($l))) { 
-                $p = explode(":", $l, 2);
-                $opt = trim($p[0]);
-                $prc = trim($p[1] ?? "");
-                $presentaciones[] = ["opcion" => $opt, "precio" => $prc]; 
-                $precios_str .= "{$opt}: {$prc} | ";
-            } 
-        }
-        if (empty($presentaciones)) { $presentaciones[] = ["opcion" => "Presentación Única", "precio" => ""]; }
-
-        $img = $row['imagen'];
-        if (strpos($img, 'http') !== 0) {
-            $rutaLimpia = ltrim($img, './');
-            $img = $dominioBase . $rutaLimpia;
-        }
-
-        $marca = $row['marca'] ?: 'Genérica';
-        $codigo = $row['codigo'] ?: 'S/C';
-        $desc_previa = mb_substr(strip_tags($row['desc_larga'] ?? ''), 0, 120) . "...";
-        $catalogoMarkdown .= "- PRODUCTO: {$row['nombre']} | MARCA: {$marca} | CÓDIGO: {$codigo} | CATEGORIA: {$row['categoria']} | DESC: {$desc_previa} | IMAGEN: {$img} | PRECIOS: " . rtrim($precios_str, ' | ') . "\n";
-    }
-}
-$catalogoJson = $catalogoMarkdown; 
+// Inventario IA desde catalogo_ia.json (derivado de MySQL al guardar en admin). Sin desc_larga.
+require_once dirname(__DIR__) . '/lib/catalogo_export.php';
+$dominioBase = '../';
+$catalogoJson = improgyp_catalogo_ia_reporte_b2b($dominioBase, $pdo instanceof PDO ? $pdo : null);
 // =========================================================================================
 
 // PROMPT B2B (TU VERSIÓN ORIGINAL INTACTA)

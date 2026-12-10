@@ -24,7 +24,8 @@
             return;
         }
         try {
-            navigator.sendBeacon('api_metricas.php', JSON.stringify(payload));
+            const url = typeof improgypApiUrl === 'function' ? improgypApiUrl('api_metricas.php') : 'api_metricas.php';
+            navigator.sendBeacon(url, JSON.stringify(payload));
         } catch (e) { /* ignore */ }
     }
 

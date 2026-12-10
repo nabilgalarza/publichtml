@@ -2,6 +2,7 @@
 .env
 .env.local
 .env.*.local
+drywallmath/.env
 *.sql
 
 # Cachés generados en servidor (se recrean solos)
@@ -17,6 +18,7 @@ copia_seguridad_*/
 
 # Empaquetado ZIP manual (opción B)
 improgyp_deploy.zip
+pages_public/
 ../improgyp_deploy.zip
 
 # SO / IDE
@@ -32,3 +34,7 @@ node_modules/
 
 # Logs
 *.log
+
+# Wrangler / rate-limit runtime
+cloudflare/.wrangler/
+**/_rate/*.json

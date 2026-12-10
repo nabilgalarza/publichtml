@@ -17,6 +17,6 @@ if ($h['normal'] === '' && $h['resalt'] === '') {
         <?php endif; ?>
     </h2>
     <?php if ($h['sub'] !== ''): ?>
-    <p class="text-slate-500 text-sm md:text-base mt-3 max-w-2xl mx-auto font-medium leading-relaxed"><?= htmlspecialchars($h['sub']) ?></p>
+    <p class="text-slate-500 text-base md:text-lg mt-3 max-w-2xl mx-auto font-medium leading-relaxed"><?= htmlspecialchars($h['sub']) ?></p>
     <?php endif; ?>
 </div>

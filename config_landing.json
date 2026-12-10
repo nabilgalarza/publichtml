@@ -18,19 +18,19 @@
             "slides": [
                 {
                     "etiqueta": "Novedades",
-                    "titulo": "Herramientas que elevan tu obra",
-                    "subtitulo": "Catálogo técnico, stock y asesoría en tienda y por WhatsApp.",
-                    "imagen": "ads_media/banner_1775837301_1.webp",
-                    "cta_texto": "Ver catálogo",
-                    "cta_url": "productos.php"
+                    "titulo": "Optimiza tu obra, evita desperdicios.",
+                    "subtitulo": "Calcula cantidades precisas y optimiza tu compra en tiempo real.",
+                    "imagen": "ads_media/slider1_1782325280.webp",
+                    "cta_texto": "Usar calculadora",
+                    "cta_url": "#"
                 },
                 {
                     "etiqueta": "Mayoristas",
-                    "titulo": "Portal B2B IMPROGYP",
-                    "subtitulo": "Precios y cotizaciones para distribuidores registrados.",
-                    "imagen": "ads_media/banner_1775835420_2.webp",
-                    "cta_texto": "Acceder B2B",
-                    "cta_url": "b2b/"
+                    "titulo": "Soluciones completas en Steel Framing y Drywall.",
+                    "subtitulo": "Acceso exclusivo a stock especializado, precios mayoristas y cotizaciones rápidas.",
+                    "imagen": "ads_media/slider2_1782325281.webp",
+                    "cta_texto": "Entrar al portal",
+                    "cta_url": "#"
                 }
             ],
             "autoplay": true,

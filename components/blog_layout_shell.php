@@ -63,6 +63,7 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
     .bl-editorial-wrap, .bl-duo50-wrap { grid-template-columns: 1fr; }
     .bl-duo50-right { grid-template-columns: 1fr 1fr; }
     .bl-grid-3 { grid-template-columns: 1fr 1fr; }
+    .bl-section.bl-section--archive .bl-grid-3 { grid-template-columns: 1fr; }
     .bl-grid-cyber { grid-template-columns: 1fr 1fr; }
     .bl-carousel-track .bl-carousel-item { flex: 0 0 calc((100% - 20px) / 2); }
 }
@@ -70,6 +71,7 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
     .bl-section { padding: 52px 0; }
     .bl-hero-img { height: 220px; }
     .bl-grid-3, .bl-duo50-right, .bl-grid-cyber { grid-template-columns: 1fr; }
+    .bl-section.bl-section--archive .bl-grid-3 { grid-template-columns: 1fr; }
     .bl-carousel-track .bl-carousel-item { flex: 0 0 85%; }
     .bl-header { flex-direction: column; align-items: flex-start; }
 }
@@ -111,10 +113,32 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
     .bl-section.bl-section--home .bl-nav-prev { left: -22px; }
     .bl-section.bl-section--home .bl-nav-next { right: -22px; }
 }
-.bl-section.bl-section--home .bl-grid-3,
-.bl-section.bl-section--archive .bl-grid-3 {
+.bl-section.bl-section--home .bl-grid-3 {
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
+}
+.bl-section.bl-section--home .bl-card-title {
+    font-size: 1.05rem;
+}
+.bl-section.bl-section--home .bl-card-excerpt {
+    font-size: 0.9rem;
+}
+.bl-section.bl-section--home .bl-card-cta,
+.bl-section.bl-section--home .bl-view-all {
+    font-size: 0.88rem;
+}
+.bl-section.bl-section--home .bl-meta,
+.bl-section.bl-section--home .bl-tag {
+    font-size: 0.78rem;
+}
+@media (max-width: 600px) {
+    .bl-section.bl-section--home .bl-card-title { font-size: 1.1rem; }
+    .bl-section.bl-section--home .bl-card-excerpt { font-size: 0.95rem; }
+    .bl-section.bl-section--home .bl-card-cta { font-size: 0.9rem; }
+}
+.bl-section.bl-section--archive .bl-grid-3 {
+    grid-template-columns: 1fr;
+    gap: 18px;
 }
 @media (min-width: 768px) {
     .bl-section.bl-section--home .bl-grid-3 {
@@ -181,7 +205,7 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
         <div class="bl-header">
             <h2 <?= $bl_is_cyber ? 'style="color:white"' : '' ?>><?= $bl_heading_html ?></h2>
             <?php if ($bl_show_view_all): ?>
-            <a href="blog.php" class="bl-view-all" <?= $bl_is_cyber ? 'style="border-color:' . htmlspecialchars($bl_accent) . ';color:' . htmlspecialchars($bl_accent) . '"' : '' ?>>
+            <a href="<?= htmlspecialchars(function_exists('improgyp_publico_href') ? improgyp_publico_href('blog.php') : 'blog.php') ?>" class="bl-view-all" <?= $bl_is_cyber ? 'style="border-color:' . htmlspecialchars($bl_accent) . ';color:' . htmlspecialchars($bl_accent) . '"' : '' ?>>
                 Ver todos los artículos <span style="font-size:.7rem">→</span>
             </a>
             <?php endif; ?>
@@ -208,8 +232,30 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
         return d.innerHTML;
     }
 
+    function assetSrc(path) {
+        if (!path) return CFG.imgFallback;
+        if (typeof improgypAssetUrl === 'function') return improgypAssetUrl(path);
+        return path;
+    }
+
+    function blogHref(slug) {
+        const path = slug ? ('blog.php?slug=' + encodeURIComponent(slug)) : 'blog.php';
+        if (typeof improgypApiUrl === 'function') return improgypApiUrl(path);
+        return path;
+    }
+
+    function absolutizarMedios(html) {
+        if (typeof improgypAssetUrl !== 'function') return html;
+        return String(html).replace(/(src|href)=(["'])(?!https?:|\/\/|data:|mailto:|#)([^"']+)\2/gi, function (_, attr, q, path) {
+            if (/^(uploads\/|img_catalogo\/|ads_media\/|img_seo\/)/.test(path)) {
+                return attr + '=' + q + improgypAssetUrl(path) + q;
+            }
+            return attr + '=' + q + path + q;
+        });
+    }
+
     function imgSrc(art) {
-        return art.portada ? esc(art.portada) : CFG.imgFallback;
+        return esc(assetSrc(art.portada));
     }
 
     function metaHtml(art) {
@@ -229,7 +275,7 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
         if (CFG.openInModal) {
             return `<div class="${className}" data-bl-open-slug="${esc(art.slug)}" role="button" tabindex="0">${inner}</div>`;
         }
-        return `<a href="blog.php?slug=${encodeURIComponent(art.slug)}" class="${className}">${inner}</a>`;
+        return `<a href="${esc(blogHref(art.slug))}" class="${className}">${inner}</a>`;
     }
 
     function cardHtml(art, imgH) {
@@ -324,7 +370,7 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
         const resumenEl = document.getElementById('bl-article-modal-resumen');
         const fullEl = document.getElementById('bl-article-modal-full');
         if (imgEl) {
-            imgEl.src = art.portada || CFG.imgFallback;
+            imgEl.src = assetSrc(art.portada);
             imgEl.alt = art.titulo || '';
             imgEl.onerror = function () { this.onerror = null; this.src = CFG.imgFallback; };
         }
@@ -336,13 +382,13 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
             resumenEl.classList.toggle('is-hidden', !art.resumen);
         }
         if (fullEl) {
-            fullEl.href = 'blog.php?slug=' + encodeURIComponent(art.slug || '');
+            fullEl.href = blogHref(art.slug || '');
             fullEl.setAttribute('title', 'Abrir en página indexable para compartir y SEO');
         }
     }
 
     function articlePublicUrl(slug) {
-        const url = new URL('blog.php', window.location.href);
+        const url = new URL(blogHref(slug), window.location.href);
         url.searchParams.set('slug', slug);
         return url.toString();
     }
@@ -374,11 +420,11 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
         const modal = document.getElementById('bl-article-modal');
         const contentEl = document.getElementById('bl-article-modal-content');
         if (!modal || !contentEl) {
-            window.location.href = 'blog.php?slug=' + encodeURIComponent(slug);
+            window.location.href = blogHref(slug);
             return;
         }
         if (!artMeta) {
-            window.location.href = 'blog.php?slug=' + encodeURIComponent(slug);
+            window.location.href = blogHref(slug);
             return;
         }
 
@@ -399,7 +445,7 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
 
         if (!full || !full.contenido) {
             try {
-                const apiUrl = 'api_blog_articulo.php?slug=' + encodeURIComponent(slug);
+                const apiUrl = (typeof improgypApiUrl === 'function' ? improgypApiUrl('api_blog_articulo.php') : 'api_blog_articulo.php') + '?slug=' + encodeURIComponent(slug);
                 const res = await fetch(apiUrl);
                 const data = await res.json();
                 if (data.success && data.article) {
@@ -407,7 +453,7 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
                     try { sessionStorage.setItem(cacheKey, JSON.stringify(full)); } catch (e) { /* ignore */ }
                 }
             } catch (e) {
-                contentEl.innerHTML = '<p class="bl-article-loading">No se pudo cargar. <a href="blog.php?slug=' + encodeURIComponent(slug) + '">Abrir en el blog</a></p>';
+                contentEl.innerHTML = '<p class="bl-article-loading">No se pudo cargar. <a href="' + esc(blogHref(slug)) + '">Abrir en el blog</a></p>';
                 return;
             }
         }
@@ -418,7 +464,7 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
         }
 
         fillBlogModalMeta(full);
-        contentEl.innerHTML = full.contenido || '<p>Sin contenido.</p>';
+        contentEl.innerHTML = absolutizarMedios(full.contenido || '<p>Sin contenido.</p>');
         const resumenElDone = document.getElementById('bl-article-modal-resumen');
         if (resumenElDone) resumenElDone.classList.add('is-hidden');
         bindModalReadingProgress();
