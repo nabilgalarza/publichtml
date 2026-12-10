@@ -4027,39 +4027,9 @@ document.addEventListener('keydown', (e) => {
         <div class="bl-pagination" id="bl-pagination" hidden></div>
     </div>
 </section>
-    <div class="bl-article-modal hidden" id="bl-article-modal" role="dialog" aria-modal="true" aria-labelledby="bl-article-modal-title" aria-hidden="true">
-    <div class="bl-article-modal-backdrop" data-bl-close-modal></div>
-    <div class="bl-article-modal-panel" onclick="event.stopPropagation()">
-        <button type="button" class="bl-article-modal-close" data-bl-close-modal aria-label="Cerrar">&times;</button>
-        <div class="bl-article-modal-scroll custom-scrollbar" id="bl-article-modal-scroll">
-            <div class="bl-article-modal-progress" id="bl-article-modal-progress" aria-hidden="true"></div>
-            <img id="bl-article-modal-img" src="" alt="" class="bl-article-modal-cover">
-            <div class="bl-article-modal-body">
-                <span id="bl-article-modal-cat" class="bl-tag"></span>
-                <h2 id="bl-article-modal-title" class="bl-article-modal-title"></h2>
-                <div id="bl-article-modal-meta" class="bl-meta"></div>
-                <p id="bl-article-modal-resumen" class="bl-article-modal-resumen"></p>
-                <div id="bl-article-modal-content" class="bl-article-modal-prose">
-                    <p class="bl-article-loading"><i class="fa-solid fa-circle-notch fa-spin"></i> Cargando artículo…</p>
-                </div>
-            </div>
-        </div>
-        <div class="bl-article-modal-footer">
-            <button type="button" id="bl-article-modal-wa" class="bl-article-modal-btn bl-article-modal-btn--wa">
-                <i class="fa-brands fa-whatsapp"></i> WhatsApp
-            </button>
-            <button type="button" id="bl-article-modal-copy" class="bl-article-modal-btn bl-article-modal-btn--ghost">
-                <i class="fa-solid fa-link"></i> Copiar enlace
-            </button>
-            <a id="bl-article-modal-full" href="https://lightpink-marten-295632.hostingersite.com/blog.php" class="bl-article-modal-btn bl-article-modal-btn--primary" target="_blank" rel="noopener">
-                Ver en el blog <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-            </a>
-        </div>
-    </div>
-</div>
 <script>
 (function () {
-    const CFG = {"layout":"carousel","perPage":4,"paginated":false,"homePreview":true,"archiveMode":false,"accent":"#0e75ae","imgFallback":"favicon-app.png?v=5","showDate":true,"showRT":true,"showViews":true,"openInModal":true,"apiBase":"","articles":[{"titulo":"Steel Framing: El futuro de la construcción en seco en Ecuador","slug":"steel-framing-el-futuro-de-la-construcci-on-en-seco-en-ecuador","categoria":"General","tiempo_lectura":"5 min","resumen":"Descubre por qué el steel framing es la evolución natural de la construcción en seco y cómo se está posicionando como el método constructivo del futuro en Ecuador. Conoce sus ventajas y el impacto en la industria.","portada":"uploads\/blog\/blog_1787580717_6ea1dd.jpeg","fecha":"2026-08-24 09:11:57","visitas":2},{"titulo":"Sierra de Cinta MAXXT: Tu Aliada para Cortes Precisos en Drywall","slug":"sierra-de-cinta-maxxt-tu-aliada-para-cortes-precisos-en-drywall","categoria":"General","tiempo_lectura":"4 min","resumen":"Descubre cómo la sierra de cinta con base MAXXT revoluciona el corte de materiales para drywall. Obtén precisión, rapidez y acabados profesionales en tus proyectos de construcción en seco.","portada":"uploads\/blog\/blog_1781291850_5ef2bc.png","fecha":"2026-06-12 14:17:30","visitas":0},{"titulo":"Ranuradora de Pared: Tu Herramienta Clave para Drywall y Construcción Liviana","slug":"ranuradora-de-pared-tu-herramienta-clave-para-drywall-y-construccion-liviana","categoria":"General","tiempo_lectura":"4 min","resumen":"Descubre por qué la ranuradora de pared es indispensable para trabajos de drywall y construcción liviana. Mejora tu eficiencia y precisión con esta herramienta esencial.","portada":"uploads\/blog\/blog_1781291819_4fac37.png","fecha":"2026-06-12 14:16:59","visitas":0},{"titulo":"Extractor de Polvo: ¡La Clave para un Drywall Impecable!","slug":"extractor-de-polvo-la-clave-para-un-drywall-impecable","categoria":"General","tiempo_lectura":"4 min","resumen":"Descubre por qué un extractor de polvo es vital en tus proyectos de construcción en seco. Mejora la calidad del aire, protege tu salud y optimiza tu trabajo con las soluciones de IMPROGYP.","portada":"uploads\/blog\/blog_1781291744_0c821c.png","fecha":"2026-06-12 14:15:44","visitas":1},{"titulo":"Lijadoras de Yeso: La Clave para Acabados Perfectos en Drywall","slug":"lijadoras-de-yeso-la-clave-para-acabados-perfectos-en-drywall","categoria":"Marcas","tiempo_lectura":"4 min","resumen":"Descubre cómo las lijadoras de yeso, herramientas esenciales para instaladores y contratistas, garantizan acabados lisos y profesionales en tus proyectos de drywall. Conoce las opciones MAXXT y elige la ideal para tu obra.","portada":"uploads\/blog\/blog_1781192181_5a1088.png","fecha":"2026-06-10 09:18:44","visitas":2},{"titulo":"Amoladoras: Tu Aliada Indispensable en la Construcción con Drywall","slug":"amoladoras-tu-aliada-indispensable-en-la-construccion-con-drywall","categoria":"Herramientas","tiempo_lectura":"4 min","resumen":"Descubre cómo las amoladoras se han convertido en una herramienta esencial para instaladores y contratistas en la construcción en seco. Aprende a elegir y usar la amoladora correcta para optimizar tus proyectos de drywall.","portada":"uploads\/blog\/blog_1781192239_b9e3e4.png","fecha":"2026-06-10 09:18:44","visitas":1},{"titulo":"Pulverizadores: La Herramienta Clave para Acabados Perfectos en Drywall","slug":"pulverizadores-la-herramienta-clave-para-acabados-perfectos-en-drywall","categoria":"Drywall","tiempo_lectura":"4 min","resumen":"Descubre cómo los pulverizadores modernos revolucionan la aplicación de masillas y acabados en tus proyectos de drywall. Mejora la eficiencia y la calidad con la herramienta adecuada.","portada":"uploads\/blog\/blog_1781192262_063673.png","fecha":"2026-06-10 09:18:44","visitas":2}]};
+    const CFG = {"layout":"carousel","perPage":4,"paginated":false,"homePreview":true,"archiveMode":false,"accent":"#0e75ae","imgFallback":"favicon-app.png?v=5","showDate":true,"showRT":true,"showViews":true,"openInModal":false,"apiBase":"","articles":[{"titulo":"Steel Framing: El futuro de la construcción en seco en Ecuador","slug":"steel-framing-el-futuro-de-la-construcci-on-en-seco-en-ecuador","categoria":"General","tiempo_lectura":"5 min","resumen":"Descubre por qué el steel framing es la evolución natural de la construcción en seco y cómo se está posicionando como el método constructivo del futuro en Ecuador. Conoce sus ventajas y el impacto en la industria.","portada":"uploads\/blog\/blog_1787580717_6ea1dd.jpeg","fecha":"2026-08-24 09:11:57","visitas":2},{"titulo":"Sierra de Cinta MAXXT: Tu Aliada para Cortes Precisos en Drywall","slug":"sierra-de-cinta-maxxt-tu-aliada-para-cortes-precisos-en-drywall","categoria":"General","tiempo_lectura":"4 min","resumen":"Descubre cómo la sierra de cinta con base MAXXT revoluciona el corte de materiales para drywall. Obtén precisión, rapidez y acabados profesionales en tus proyectos de construcción en seco.","portada":"uploads\/blog\/blog_1781291850_5ef2bc.png","fecha":"2026-06-12 14:17:30","visitas":0},{"titulo":"Ranuradora de Pared: Tu Herramienta Clave para Drywall y Construcción Liviana","slug":"ranuradora-de-pared-tu-herramienta-clave-para-drywall-y-construccion-liviana","categoria":"General","tiempo_lectura":"4 min","resumen":"Descubre por qué la ranuradora de pared es indispensable para trabajos de drywall y construcción liviana. Mejora tu eficiencia y precisión con esta herramienta esencial.","portada":"uploads\/blog\/blog_1781291819_4fac37.png","fecha":"2026-06-12 14:16:59","visitas":0},{"titulo":"Extractor de Polvo: ¡La Clave para un Drywall Impecable!","slug":"extractor-de-polvo-la-clave-para-un-drywall-impecable","categoria":"General","tiempo_lectura":"4 min","resumen":"Descubre por qué un extractor de polvo es vital en tus proyectos de construcción en seco. Mejora la calidad del aire, protege tu salud y optimiza tu trabajo con las soluciones de IMPROGYP.","portada":"uploads\/blog\/blog_1781291744_0c821c.png","fecha":"2026-06-12 14:15:44","visitas":1},{"titulo":"Lijadoras de Yeso: La Clave para Acabados Perfectos en Drywall","slug":"lijadoras-de-yeso-la-clave-para-acabados-perfectos-en-drywall","categoria":"Marcas","tiempo_lectura":"4 min","resumen":"Descubre cómo las lijadoras de yeso, herramientas esenciales para instaladores y contratistas, garantizan acabados lisos y profesionales en tus proyectos de drywall. Conoce las opciones MAXXT y elige la ideal para tu obra.","portada":"uploads\/blog\/blog_1781192181_5a1088.png","fecha":"2026-06-10 09:18:44","visitas":2},{"titulo":"Amoladoras: Tu Aliada Indispensable en la Construcción con Drywall","slug":"amoladoras-tu-aliada-indispensable-en-la-construccion-con-drywall","categoria":"Herramientas","tiempo_lectura":"4 min","resumen":"Descubre cómo las amoladoras se han convertido en una herramienta esencial para instaladores y contratistas en la construcción en seco. Aprende a elegir y usar la amoladora correcta para optimizar tus proyectos de drywall.","portada":"uploads\/blog\/blog_1781192239_b9e3e4.png","fecha":"2026-06-10 09:18:44","visitas":1},{"titulo":"Pulverizadores: La Herramienta Clave para Acabados Perfectos en Drywall","slug":"pulverizadores-la-herramienta-clave-para-acabados-perfectos-en-drywall","categoria":"Drywall","tiempo_lectura":"4 min","resumen":"Descubre cómo los pulverizadores modernos revolucionan la aplicación de masillas y acabados en tus proyectos de drywall. Mejora la eficiencia y la calidad con la herramienta adecuada.","portada":"uploads\/blog\/blog_1781192262_063673.png","fecha":"2026-06-10 09:18:44","visitas":2}]};
     const stage = document.getElementById("bl-stage");
     const paginationEl = document.getElementById("bl-pagination");
     if (!stage || !CFG.articles?.length) return;
@@ -4118,9 +4088,9 @@ document.addEventListener('keydown', (e) => {
 
     function articleLinkOpen(art, className, inner) {
         if (CFG.openInModal) {
-            return `<div class="${className}" data-bl-open-slug="${esc(art.slug)}" role="button" tabindex="0">${inner}</div>`;
+            return `<div class="${className}" data-bl-open-slug="${esc(art.slug)}" role="button" tabindex="0" draggable="false">${inner}</div>`;
         }
-        return `<a href="${esc(blogHref(art.slug))}" class="${className}">${inner}</a>`;
+        return `<a href="${esc(blogHref(art.slug))}" class="${className}" draggable="false">${inner}</a>`;
     }
 
     function cardHtml(art, imgH) {
@@ -5212,8 +5182,8 @@ document.addEventListener('keydown', (e) => {
 </footer>
 
 <script>window.IMPROGYP_CHECKOUT = {"mostrar_precios":false,"iva_rate":0.15,"logos_base":"logos_bancos/","deuna_logo":"Deuna!_icono.svg.png","advisor_whatsapp":"593991754887","transfer_hint":"Al confirmar por WhatsApp te enviamos los datos de cuenta. Envía el comprobante de transferencia en el chat.","banks_transfer":[{"file":"pichincha.png","name":"Pichincha"},{"file":"pacifico.png","name":"Pacífico"},{"file":"bolivariano.png","name":"Bolivariano"},{"file":"produbanco.png","name":"Produbanco"},{"file":"internacional.png","name":"Internacional"}],"base_url":""};</script>
-<script src="js/cart_checkout.js?v=1796923286"></script>
-<script src="js/checkout_wa.js?v=1796923286"></script>
+<script src="js/cart_checkout.js?v=1796923854"></script>
+<script src="js/checkout_wa.js?v=1796923854"></script>
 <script>window.IMPROGYP_METRICS_PAGE = 'home';</script>
 <script src="js/improgyp_metrics.js?v=1796920762"></script>
 <script src="js/header_actions.js?v=1796920762"></script>

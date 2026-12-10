@@ -298,9 +298,9 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
 
     function articleLinkOpen(art, className, inner) {
         if (CFG.openInModal) {
-            return `<div class="${className}" data-bl-open-slug="${esc(art.slug)}" role="button" tabindex="0">${inner}</div>`;
+            return `<div class="${className}" data-bl-open-slug="${esc(art.slug)}" role="button" tabindex="0" draggable="false">${inner}</div>`;
         }
-        return `<a href="${esc(blogHref(art.slug))}" class="${className}">${inner}</a>`;
+        return `<a href="${esc(blogHref(art.slug))}" class="${className}" draggable="false">${inner}</a>`;
     }
 
     function cardHtml(art, imgH) {
