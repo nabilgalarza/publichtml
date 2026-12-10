@@ -22,13 +22,14 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
 .bl-stage.is-fading { opacity: .4; transition: opacity .2s; }
 .bl-tag { display: inline-block; padding: 3px 12px; background: rgba(<?= $bl_accent_rgb ?>,.1); color: <?= $bl_accent ?>; border-radius: 20px; font-size: .7rem; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; }
 .bl-meta { display: flex; align-items: center; gap: 10px; font-size: .73rem; color: #94a3b8; font-weight: 600; flex-wrap: wrap; margin-top: 10px; }
-.bl-card { border-radius: 20px; overflow: hidden; background: white; box-shadow: 0 4px 24px rgba(0,0,0,.06); transition: transform .3s, box-shadow .3s; display: flex; flex-direction: column; text-decoration: none; border: 1.5px solid #f1f5f9; height: 100%; }
+.bl-card { border-radius: 20px; overflow: hidden; background: white; box-shadow: 0 4px 24px rgba(0,0,0,.06); transition: transform .3s, box-shadow .3s; display: flex; flex-direction: column; text-decoration: none; border: 1.5px solid #f1f5f9; height: 100%; width: 100%; }
 .bl-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,.12); border-color: rgba(<?= $bl_accent_rgb ?>,.2); }
-.bl-card-img { width: 100%; object-fit: cover; background: #e2e8f0; display: block; }
-.bl-card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
-.bl-card-title { font-family: <?= $bl_font_css ?>; font-size: .95rem; font-weight: 800; color: #1e293b; margin: 8px 0 6px; line-height: 1.4; }
-.bl-card-excerpt { font-size: .82rem; color: #64748b; line-height: 1.6; flex: 1; }
-.bl-card-cta { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 800; color: <?= $bl_accent ?>; margin-top: 12px; }
+.bl-card-img { width: 100%; object-fit: cover; background: #e2e8f0; display: block; flex-shrink: 0; user-select: none; -webkit-user-drag: none; }
+.bl-card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.bl-card-body .bl-tag { align-self: flex-start; }
+.bl-card-title { font-family: <?= $bl_font_css ?>; font-size: .95rem; font-weight: 800; color: #1e293b; margin: 8px 0 6px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.bl-card-excerpt { font-size: .82rem; color: #64748b; line-height: 1.6; flex: 1; margin: 10px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.bl-card-cta { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 800; color: <?= $bl_accent ?>; margin-top: auto; padding-top: 14px; }
 .bl-hero { border-radius: 22px; overflow: hidden; background: white; box-shadow: 0 8px 48px rgba(0,0,0,.1); transition: transform .3s; text-decoration: none; display: block; height: 100%; }
 .bl-hero:hover { transform: translateY(-8px); box-shadow: 0 24px 64px rgba(0,0,0,.15); }
 .bl-hero-img { width: 100%; height: 320px; object-fit: cover; background: #e2e8f0; display: block; }
@@ -40,10 +41,17 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
 .bl-duo50-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
 .bl-duo50-right { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
 .bl-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.bl-carousel-shell { position: relative; padding: 0 48px; }
 .bl-carousel-viewport { overflow: hidden; }
-.bl-carousel-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.bl-carousel-track { display: flex; align-items: stretch; gap: 20px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 8px 2px 12px; cursor: grab; }
+.bl-carousel-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 .bl-carousel-track::-webkit-scrollbar { display: none; }
-.bl-carousel-track .bl-carousel-item { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; min-width: 0; }
+.bl-carousel-track .bl-carousel-item { flex: 0 0 calc((100% - 60px) / 4); scroll-snap-align: start; min-width: 0; display: flex; }
+.bl-carousel-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 6; width: 40px; height: 40px; border-radius: 999px; border: 1px solid #cbd5e1; background: rgba(255,255,255,.96); color: #1B263B; box-shadow: 0 4px 14px rgba(15,23,42,.08); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s, color .2s, border-color .2s, opacity .2s, transform .2s; }
+.bl-carousel-nav:hover:not(:disabled) { background: <?= $bl_accent ?>; color: #fff; border-color: <?= $bl_accent ?>; }
+.bl-carousel-nav:disabled { opacity: .35; cursor: default; }
+.bl-carousel-prev { left: 0; }
+.bl-carousel-next { right: 0; }
 .bl-cyber-section { background: #050514; }
 .bl-grid-cyber { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .bl-cyber-card { border-radius: 16px; overflow: hidden; background: #0d0d2b; border: 1px solid rgba(<?= $bl_accent_rgb ?>,.3); transition: all .3s; display: block; text-decoration: none; height: 100%; }
@@ -59,20 +67,29 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
 .bl-dot { height: 8px; width: 8px; border-radius: 4px; border: none; padding: 0; cursor: pointer; background: <?= $bl_accent ?>; opacity: .25; transition: width .25s, opacity .25s; }
 .bl-dot:hover { opacity: .5; }
 .bl-dot.is-active { width: 24px; opacity: 1; }
+@media (max-width: 1023px) {
+    .bl-carousel-shell { padding: 0 44px; }
+    .bl-carousel-track { gap: 16px; }
+    .bl-carousel-track .bl-carousel-item { flex: 0 0 calc((100% - 32px) / 3); }
+}
 @media (max-width: 960px) {
     .bl-editorial-wrap, .bl-duo50-wrap { grid-template-columns: 1fr; }
     .bl-duo50-right { grid-template-columns: 1fr 1fr; }
     .bl-grid-3 { grid-template-columns: 1fr 1fr; }
     .bl-section.bl-section--archive .bl-grid-3 { grid-template-columns: 1fr; }
     .bl-grid-cyber { grid-template-columns: 1fr 1fr; }
-    .bl-carousel-track .bl-carousel-item { flex: 0 0 calc((100% - 20px) / 2); }
+}
+@media (max-width: 639px) {
+    .bl-carousel-shell { padding: 0 38px; }
+    .bl-carousel-nav { width: 32px; height: 32px; font-size: .78rem; }
+    .bl-carousel-track { gap: 16px; }
+    .bl-carousel-track .bl-carousel-item { flex: 0 0 100%; }
 }
 @media (max-width: 600px) {
     .bl-section { padding: 52px 0; }
     .bl-hero-img { height: 220px; }
     .bl-grid-3, .bl-duo50-right, .bl-grid-cyber { grid-template-columns: 1fr; }
     .bl-section.bl-section--archive .bl-grid-3 { grid-template-columns: 1fr; }
-    .bl-carousel-track .bl-carousel-item { flex: 0 0 85%; }
     .bl-header { flex-direction: column; align-items: flex-start; }
 }
 /* Home: fondo transparente, hover sin recorte (ajustes del chat) */
@@ -86,17 +103,26 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
 .bl-section.bl-section--home .bl-slider-wrap,
 .bl-section.bl-section--home .bl-pages-viewport,
 .bl-section.bl-section--home .bl-pages-track,
-.bl-section.bl-section--home .bl-page-slide,
-.bl-section.bl-section--home .bl-carousel-viewport,
-.bl-section.bl-section--home .bl-carousel-track {
+.bl-section.bl-section--home .bl-page-slide {
     overflow: visible;
     background: transparent;
 }
+.bl-section.bl-section--home .bl-carousel-viewport {
+    overflow: hidden;
+    background: transparent;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+.bl-section.bl-section--home .bl-carousel-track {
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: transparent;
+    padding-top: 8px;
+    padding-bottom: 12px;
+}
 .bl-section.bl-section--home .bl-stage { margin-top: 16px; padding-top: 12px; }
-.bl-section.bl-section--home .bl-pages-viewport,
-.bl-section.bl-section--home .bl-carousel-viewport { padding-top: 14px; padding-bottom: 10px; }
-.bl-section.bl-section--home .bl-page-slide,
-.bl-section.bl-section--home .bl-carousel-track { padding-top: 16px; }
+.bl-section.bl-section--home .bl-pages-viewport { padding-top: 14px; padding-bottom: 10px; }
+.bl-section.bl-section--home .bl-page-slide { padding-top: 16px; }
 .bl-section.bl-section--home .bl-card,
 .bl-section.bl-section--home .bl-hero {
     box-shadow: none;
@@ -254,14 +280,19 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
 
     function metaHtml(art) {
         const parts = [];
-        if (CFG.showDate) {
+        if (CFG.showDate && art.fecha) {
             try {
-                const dt = new Date(art.fecha);
-                parts.push('<span>📅 ' + dt.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }) + '</span>');
+                const raw = String(art.fecha).trim();
+                const dt = new Date(raw.indexOf('T') === -1 ? raw.replace(' ', 'T') : raw);
+                if (!isNaN(dt.getTime())) {
+                    parts.push('<span>📅 ' + dt.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }) + '</span>');
+                } else {
+                    parts.push('<span>📅 ' + esc(raw) + '</span>');
+                }
             } catch (e) { parts.push('<span>📅 ' + esc(art.fecha) + '</span>'); }
         }
-        if (CFG.showRT) parts.push('<span>⏱ ' + esc(art.tiempo_lectura) + '</span>');
-        if (CFG.showViews) parts.push('<span>👁 ' + Number(art.visitas).toLocaleString('es') + '</span>');
+        if (CFG.showRT && art.tiempo_lectura) parts.push('<span>⏱ ' + esc(art.tiempo_lectura) + '</span>');
+        if (CFG.showViews) parts.push('<span>👁 ' + Number(art.visitas || 0).toLocaleString('es') + '</span>');
         return parts.length ? '<div class="bl-meta">' + parts.join('') + '</div>' : '';
     }
 
@@ -275,7 +306,7 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
     function cardHtml(art, imgH) {
         const h = imgH || 180;
         const excerpt = (art.resumen || '').substring(0, 90);
-        const inner = `<img src="${imgSrc(art)}" alt="${esc(art.titulo)}" class="bl-card-img" style="height:${h}px" loading="lazy"
+        const inner = `<img src="${imgSrc(art)}" alt="${esc(art.titulo)}" class="bl-card-img" style="height:${h}px" loading="lazy" draggable="false"
                  onerror="this.onerror=null;this.src='${CFG.imgFallback}'">
             <div class="bl-card-body">
                 <span class="bl-tag">${esc(art.categoria)}</span>
@@ -320,13 +351,23 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
     const articlesBySlug = {};
     CFG.articles.forEach((a) => { if (a.slug) articlesBySlug[a.slug] = a; });
 
+    let suppressClickUntil = 0;
+
     function bindBlogArticleOpens(root) {
         if (!CFG.openInModal || !root) return;
         root.querySelectorAll('[data-bl-open-slug]').forEach((el) => {
             if (el.dataset.blBound) return;
             el.dataset.blBound = '1';
             const open = () => openBlogArticleModal(el.getAttribute('data-bl-open-slug'));
-            el.addEventListener('click', (e) => { e.preventDefault(); open(); });
+            el.addEventListener('click', (e) => {
+                if (Date.now() < suppressClickUntil) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return;
+                }
+                e.preventDefault();
+                open();
+            });
             el.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
             });
@@ -590,50 +631,167 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
     }
 
     function renderCarousel() {
-        const visible = CFG.perPage;
         const total = CFG.articles.length;
-        const pages = Math.max(1, Math.ceil(total / visible));
         const trackId = <?= json_encode($bl_stage_id) ?> + '-track';
+        const prevId = <?= json_encode($bl_stage_id) ?> + '-prev';
+        const nextId = <?= json_encode($bl_stage_id) ?> + '-next';
 
-        stage.innerHTML = '<div class="bl-carousel-viewport"><div class="bl-carousel-track" id="' + trackId + '">' +
-            CFG.articles.map(a => '<div class="bl-carousel-item">' + cardHtml(a, 180) + '</div>').join('') +
-            '</div></div>';
+        stage.innerHTML =
+            '<div class="bl-carousel-shell">' +
+                '<button type="button" class="bl-carousel-nav bl-carousel-prev" id="' + prevId + '" aria-label="Artículos anteriores">' +
+                    '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>' +
+                '</button>' +
+                '<div class="bl-carousel-viewport">' +
+                    '<div class="bl-carousel-track" id="' + trackId + '" role="region" aria-roledescription="carrusel" aria-label="Artículos del blog">' +
+                        CFG.articles.map(a => '<div class="bl-carousel-item">' + cardHtml(a, 180) + '</div>').join('') +
+                    '</div>' +
+                '</div>' +
+                '<button type="button" class="bl-carousel-nav bl-carousel-next" id="' + nextId + '" aria-label="Artículos siguientes">' +
+                    '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>' +
+                '</button>' +
+            '</div>';
 
         const track = document.getElementById(trackId);
+        const prevBtn = document.getElementById(prevId);
+        const nextBtn = document.getElementById(nextId);
         bindBlogArticleOpens(stage);
         if (!track) return;
 
         let activeWindow = 0;
         let scrollTimer = null;
+        let resizeTimer = null;
+
+        function visiblePerView() {
+            const w = window.innerWidth || 1280;
+            if (w >= 1024) return 4;
+            if (w >= 640) return 3;
+            return 1;
+        }
+
+        function totalPages() {
+            return Math.max(1, Math.ceil(total / visiblePerView()));
+        }
+
+        function syncControls() {
+            const pages = totalPages();
+            activeWindow = Math.max(0, Math.min(activeWindow, pages - 1));
+            buildPagination(activeWindow, pages, scrollToWindow);
+            const hideNav = pages <= 1;
+            if (prevBtn) {
+                prevBtn.hidden = hideNav;
+                prevBtn.disabled = activeWindow <= 0;
+            }
+            if (nextBtn) {
+                nextBtn.hidden = hideNav;
+                nextBtn.disabled = activeWindow >= pages - 1;
+            }
+        }
 
         function scrollToWindow(idx) {
+            const visible = visiblePerView();
+            const pages = totalPages();
+            const clamped = Math.max(0, Math.min(idx, pages - 1));
             const items = track.querySelectorAll('.bl-carousel-item');
             if (!items.length) return;
-            const target = items[Math.min(idx * visible, items.length - 1)];
-            if (target) track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: 'smooth' });
-            activeWindow = idx;
-            buildPagination(activeWindow, pages, scrollToWindow);
+            const targetIdx = Math.min(clamped * visible, Math.max(0, items.length - visible));
+            const target = items[targetIdx];
+            if (target) {
+                const left = Math.max(0, target.offsetLeft - track.offsetLeft);
+                track.scrollTo({ left: left, behavior: 'smooth' });
+            }
+            activeWindow = clamped;
+            syncControls();
+        }
+
+        function detectWindowFromScroll() {
+            const visible = visiblePerView();
+            const pages = totalPages();
+            const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+            if (maxScroll <= 4 || pages <= 1) {
+                activeWindow = 0;
+                syncControls();
+                return;
+            }
+            if (track.scrollLeft >= maxScroll - 8) {
+                activeWindow = pages - 1;
+                syncControls();
+                return;
+            }
+            const items = track.querySelectorAll('.bl-carousel-item');
+            let best = 0;
+            let minDist = Infinity;
+            const scrollLeft = track.scrollLeft;
+            items.forEach((el, i) => {
+                const dist = Math.abs((el.offsetLeft - track.offsetLeft) - scrollLeft);
+                if (dist < minDist) { minDist = dist; best = i; }
+            });
+            activeWindow = Math.min(pages - 1, Math.round(best / visible));
+            syncControls();
         }
 
         function onScroll() {
             clearTimeout(scrollTimer);
-            scrollTimer = setTimeout(() => {
-                const items = track.querySelectorAll('.bl-carousel-item');
-                if (!items.length) return;
-                let best = 0;
-                let minDist = Infinity;
-                const scrollLeft = track.scrollLeft;
-                items.forEach((el, i) => {
-                    const dist = Math.abs(el.offsetLeft - track.offsetLeft - scrollLeft);
-                    if (dist < minDist) { minDist = dist; best = i; }
-                });
-                activeWindow = Math.min(pages - 1, Math.floor(best / visible));
-                buildPagination(activeWindow, pages, scrollToWindow);
-            }, 80);
+            scrollTimer = setTimeout(detectWindowFromScroll, 80);
         }
 
+        if (prevBtn) prevBtn.addEventListener('click', () => scrollToWindow(activeWindow - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => scrollToWindow(activeWindow + 1));
+
+        // Drag con mouse (desktop y tablet con puntero)
+        let isMouseDown = false;
+        let dragStartX = 0;
+        let dragStartScroll = 0;
+        let movedPx = 0;
+
+        track.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return;
+            isMouseDown = true;
+            movedPx = 0;
+            dragStartX = e.pageX;
+            dragStartScroll = track.scrollLeft;
+            track.classList.add('is-dragging');
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isMouseDown) return;
+            const dx = e.pageX - dragStartX;
+            movedPx = Math.max(movedPx, Math.abs(dx));
+            if (movedPx > 4) {
+                e.preventDefault();
+                track.scrollLeft = dragStartScroll - dx;
+            }
+        });
+
+        function endMouseDrag() {
+            if (!isMouseDown) return;
+            isMouseDown = false;
+            track.classList.remove('is-dragging');
+            if (movedPx > 6) {
+                suppressClickUntil = Date.now() + 250;
+                detectWindowFromScroll();
+            }
+        }
+
+        window.addEventListener('mouseup', endMouseDrag);
+        track.addEventListener('mouseleave', () => {
+            if (isMouseDown && movedPx > 6) {
+                suppressClickUntil = Date.now() + 250;
+            }
+        });
+        track.addEventListener('click', (e) => {
+            if (Date.now() < suppressClickUntil) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        }, true);
+
         track.addEventListener('scroll', onScroll, { passive: true });
-        buildPagination(0, pages, scrollToWindow);
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(detectWindowFromScroll, 120);
+        });
+
+        syncControls();
     }
 
     if (CFG.layout === 'carousel') {

@@ -37,7 +37,7 @@ function blog_layout_per_page(string $layout): int
         'duo50'     => 3,
         'grid3'     => 3,
         'cyberneon' => 4,
-        'carousel'  => 3,
+        'carousel'  => 4,
         default     => 3,
     };
 }
@@ -55,7 +55,7 @@ function blog_layout_slots(string $layout): int
 
 function blog_home_fetch_limit(): int
 {
-    return 6;
+    return 12;
 }
 
 /** Artículos por página en blog.php (archivo grid). */
