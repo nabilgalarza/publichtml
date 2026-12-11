@@ -2,7 +2,7 @@
 <html lang="es" prefix="og: http://ogp.me/ns#">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <title><?= htmlspecialchars($seo_titulo) ?></title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
@@ -299,7 +299,7 @@
         .omni-bar-container { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: 95%; max-width: 600px; z-index: 50; }
         .omni-input-wrapper { display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 16px; border-radius: 100px; transition: all 0.3s ease; }
         .omni-input-wrapper:focus-within { box-shadow: 0 15px 50px rgba(27, 38, 59, 0.2); border-color: rgba(27, 38, 59, 0.4); }
-        .omni-input { flex-grow: 1; border: none; outline: none; background: transparent; font-size: 14px; color: var(--text-dark); font-family: 'Inter', sans-serif; }
+        .omni-input { flex-grow: 1; min-width: 0; border: none; outline: none; background: transparent; font-size: 14px; color: var(--text-dark); font-family: 'Inter', sans-serif; }
         .omni-input::placeholder { color: #94a3b8; }
         .btn-send { width: 40px; height: 40px; border-radius: 50%; background: var(--theme-green); color: white; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 12px rgba(27, 38, 59, 0.3); flex-shrink: 0;}
         .btn-send:hover { transform: scale(1.05); background: var(--theme-green-hover); }

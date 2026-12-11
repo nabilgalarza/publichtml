@@ -294,6 +294,14 @@ $logo_href = 'index.php';
         .nav-tool svg { width: 23px; height: 23px; }
         .nav-tool-menu { display: none; }
     }
+    /* Evita auto-zoom de iOS Safari al enfocar inputs en móvil sin bloquear pinch-to-zoom */
+    @media (max-width: 767px) {
+        input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="button"]):not([type="submit"]),
+        textarea,
+        select {
+            font-size: 16px !important;
+        }
+    }
 </style>
 <nav id="main-nav" class="fixed top-0 w-full z-40 bg-white/80 backdrop-blur-xl border-b border-slate-200/60 nav-transition" data-header-profile="<?= $is_catalog ? 'catalog' : 'default' ?>">
     <div class="relative max-w-[1240px] mx-auto px-3 md:px-6">
