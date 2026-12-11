@@ -38,3 +38,17 @@ node_modules/
 # Wrangler / rate-limit runtime
 cloudflare/.wrangler/
 **/_rate/*.json
+
+# Datos vivos editados desde el panel admin (no versionar para no pisar producción)
+/ads.json
+/catalogo.json
+/catalogo_ia.json
+/textos_tienda.json
+/locales.json
+/seo.json
+/estado_tienda.json
+/config_landing.json
+/config_header.json
+/config_footer.json
+/config_blog.json
+/config_checkout.json
