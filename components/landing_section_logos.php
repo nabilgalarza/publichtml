@@ -8,7 +8,7 @@ if (empty($logos)) {
 
 $marqueeSeg = max(15, min(120, (int) ($sec['marquee_seg'] ?? 50)));
 ?>
-<section class="marcas-marquee-section max-w-[1200px] mx-auto px-6 py-10 md:py-12 border-t border-slate-100" aria-label="Marcas aliadas">
+<section class="marcas-marquee-section max-w-[1200px] mx-auto px-6 py-5 md:py-6 border-t border-slate-100" aria-label="Marcas aliadas">
     <?php include __DIR__ . '/landing_section_heading.php'; ?>
 
     <div class="marcas-marquee-wrap" style="--marcas-marquee-duration: <?= (int) $marqueeSeg ?>s;">

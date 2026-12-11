@@ -196,7 +196,7 @@
 
     function cardBadgeHtml(badge) {
         if (badge === 'top') {
-            return '<div data-fomo="1" title="TOP" aria-label="TOP" class="absolute top-[10px] left-[10px] bg-cyan-500/90 backdrop-blur-md text-white text-xs font-black w-7 h-7 rounded-lg shadow-lg z-10 flex items-center justify-center border border-cyan-400"><i class="fa-solid fa-bolt-lightning text-white" aria-hidden="true"></i></div>';
+            return '<div data-fomo="1" title="TOP" aria-label="TOP" class="absolute top-[10px] left-[10px] bg-[#0f78b6] backdrop-blur-md text-white text-xs font-black w-7 h-7 rounded-lg shadow-lg z-10 flex items-center justify-center border border-[#3d9fd4]"><i class="fa-solid fa-crown text-white" aria-hidden="true"></i></div>';
         }
         if (badge === 'tendencia') {
             return '<div data-fomo="1" title="TENDENCIA" aria-label="TENDENCIA" class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-xs font-black w-7 h-7 rounded-lg shadow-lg z-10 flex items-center justify-center border border-rose-400"><i class="fa-solid fa-fire text-yellow-300" aria-hidden="true"></i></div>';
@@ -206,7 +206,7 @@
 
     function modalBadgeHtml(badge) {
         if (badge === 'top') {
-            return '<div class="bg-cyan-500/90 backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-md shadow-lg inline-flex items-center gap-1 border border-cyan-400"><i class="fa-solid fa-bolt-lightning text-white" aria-hidden="true"></i> TOP</div>';
+            return '<div class="bg-[#0f78b6] backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-md shadow-lg inline-flex items-center gap-1 border border-[#3d9fd4]"><i class="fa-solid fa-crown text-white" aria-hidden="true"></i> TOP</div>';
         }
         if (badge === 'tendencia') {
             return '<div class="bg-rose-500/90 backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-md shadow-lg inline-flex items-center gap-1 border border-rose-400"><i class="fa-solid fa-fire text-yellow-300" aria-hidden="true"></i> TENDENCIA</div>';

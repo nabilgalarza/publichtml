@@ -886,6 +886,7 @@
     .improgyp-carousel-next { right: 0; }
 
     /* Marcas aliadas — marquee de logos (sin caja; logos sobre fondo de página) */
+    .marcas-marquee-section > .text-center { margin-bottom: 1.5rem; }
     .marcas-marquee-section .marcas-marquee-wrap {
         position: relative;
         margin-top: 0.5rem;
@@ -926,11 +927,11 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 262px;
-        height: 113px;
+        width: 310px;
+        height: 136px;
     }
     @media (min-width: 768px) {
-        .marcas-marquee-item { width: 305px; height: 122px; }
+        .marcas-marquee-item { width: 360px; height: 144px; }
     }
     .marcas-marquee-logo {
         max-width: 100%;

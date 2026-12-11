@@ -157,6 +157,14 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
 .bl-section.bl-section--home .bl-tag {
     font-size: 0.78rem;
 }
+@media (max-width: 639px) {
+    .bl-section.bl-section--home .bl-inner { padding: 0 16px; }
+    .bl-section.bl-section--home .bl-carousel-shell { padding: 0; }
+    .bl-section.bl-section--home .bl-carousel-track { padding-left: 0; padding-right: 0; }
+    .bl-section.bl-section--home .bl-carousel-nav { top: 90px; }
+    .bl-section.bl-section--home .bl-carousel-prev { left: 10px; }
+    .bl-section.bl-section--home .bl-carousel-next { right: 10px; }
+}
 @media (max-width: 600px) {
     .bl-section.bl-section--home .bl-card-title { font-size: 1.1rem; }
     .bl-section.bl-section--home .bl-card-excerpt { font-size: 0.95rem; }

@@ -1895,14 +1895,14 @@ document.addEventListener('keydown', (e) => {
         flex-shrink: 0;
     }
     .checkout-summary-title {
-        font-size: 14px;
+        font-size: 16px;
         font-weight: 900;
         color: #0f172a;
         margin: 0;
         letter-spacing: -0.02em;
     }
     .checkout-summary-meta {
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 700;
         color: #64748b;
         margin: 3px 0 0;
@@ -1911,9 +1911,9 @@ document.addEventListener('keydown', (e) => {
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        padding: 6px 11px;
+        padding: 6px 10px;
         border-radius: 999px;
-        font-size: 10px;
+        font-size: 11px;
         font-weight: 800;
         color: #1d4ed8;
         background: #fff;
@@ -1949,16 +1949,16 @@ document.addEventListener('keydown', (e) => {
     }
     .checkout-item-row {
         display: grid;
-        grid-template-columns: 44px 1fr auto 28px;
+        grid-template-columns: 48px 1fr auto 32px;
         align-items: center;
-        gap: 8px;
-        padding: 9px 10px 9px 12px;
+        gap: 10px;
+        padding: 11px 12px;
         border-bottom: 1px solid #f1f5f9;
     }
     .checkout-item-row:last-child { border-bottom: none; }
     .checkout-item-thumb {
-        width: 44px;
-        height: 44px;
+        width: 48px;
+        height: 48px;
         border-radius: 10px;
         border: 1px solid #e2e8f0;
         background: #fff;
@@ -1967,7 +1967,7 @@ document.addEventListener('keydown', (e) => {
     }
     .checkout-item-body { min-width: 0; }
     .checkout-item-name {
-        font-size: 11px;
+        font-size: 13px;
         font-weight: 800;
         color: #1e293b;
         line-height: 1.3;
@@ -1977,7 +1977,7 @@ document.addEventListener('keydown', (e) => {
         overflow: hidden;
     }
     .checkout-item-meta {
-        font-size: 9px;
+        font-size: 11px;
         font-weight: 700;
         color: #94a3b8;
         margin-top: 2px;
@@ -1986,22 +1986,22 @@ document.addEventListener('keydown', (e) => {
         display: inline-flex;
         align-items: center;
         margin-top: 4px;
-        height: 22px;
+        height: 30px;
         background: #f1f5f9;
         border: 1px solid #e2e8f0;
-        border-radius: 8px;
+        border-radius: 10px;
         padding: 0 2px;
         gap: 0;
     }
     .checkout-qty-btn {
-        width: 22px;
-        height: 20px;
+        width: 26px;
+        height: 26px;
         padding: 0;
         border: none;
-        border-radius: 6px;
+        border-radius: 7px;
         background: #fff;
         color: #64748b;
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 900;
         line-height: 1;
         cursor: pointer;
@@ -2018,10 +2018,10 @@ document.addEventListener('keydown', (e) => {
     }
     .checkout-qty-btn:active { transform: scale(0.94); }
     .checkout-qty-num {
-        min-width: 20px;
+        min-width: 22px;
         padding: 0 4px;
         text-align: center;
-        font-size: 10px;
+        font-size: 13px;
         font-weight: 900;
         color: #1e293b;
         font-variant-numeric: tabular-nums;
@@ -2031,8 +2031,8 @@ document.addEventListener('keydown', (e) => {
     .checkout-item-unit { font-size: 9px; font-weight: 700; color: #94a3b8; }
     .checkout-item-line { font-size: 12px; font-weight: 900; color: #1B263B; margin-top: 1px; }
     .checkout-item-remove {
-        width: 28px;
-        height: 28px;
+        width: 32px;
+        height: 32px;
         padding: 0;
         border: none;
         border-radius: 8px;
@@ -2049,7 +2049,7 @@ document.addEventListener('keydown', (e) => {
         color: #e11d48;
         background: #fff1f2;
     }
-    .checkout-item-remove i { font-size: 11px; pointer-events: none; }
+    .checkout-item-remove i { font-size: 13px; pointer-events: none; }
     .checkout-totals-block {
         flex-shrink: 0;
         background: #fff;
@@ -2184,7 +2184,7 @@ document.addEventListener('keydown', (e) => {
             box-sizing: border-box;
         }
         .checkout-modal-panel {
-            --checkout-mob-bar-h: 62px;
+            --checkout-mob-bar-h: 64px;
             width: 100%;
             max-width: calc(100vw - 24px);
             height: auto;
@@ -2344,6 +2344,7 @@ document.addEventListener('keydown', (e) => {
             display: flex;
             align-items: center;
             gap: 8px;
+            min-height: 44px;
             padding: 8px 12px;
             border-radius: 12px;
             border: 1px solid #e2e8f0;
@@ -2355,9 +2356,9 @@ document.addEventListener('keydown', (e) => {
         }
         .checkout-mob-bar-meta {
             display: block;
-            font-size: 9px;
-            font-weight: 700;
-            color: #64748b;
+            font-size: 13px;
+            font-weight: 800;
+            color: #1B263B;
         }
         .checkout-mob-bar-total {
             font-size: 15px;
@@ -2366,7 +2367,7 @@ document.addEventListener('keydown', (e) => {
         }
         .checkout-mob-bar-open i {
             margin-left: auto;
-            font-size: 11px;
+            font-size: 14px;
             color: #64748b;
             transition: transform 0.25s;
         }
@@ -2380,12 +2381,13 @@ document.addEventListener('keydown', (e) => {
             justify-content: center;
             gap: 6px;
             padding: 0 18px;
-            min-width: 110px;
+            min-width: 108px;
+            min-height: 44px;
             border: none;
             border-radius: 12px;
             background: linear-gradient(135deg, #25d366, #128c7e);
             color: #fff;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 900;
             cursor: pointer;
         }
@@ -4065,7 +4067,7 @@ document.addEventListener('keydown', (e) => {
             const impulsado = (datosRanking.impulsados || []).includes(prod.nombre);
             const tendenciaData = (datosRanking.tendencias || []).find(t => t.nombre === prod.nombre);
             if (impulsado) {
-                return `<div data-fomo="1" title="TOP" aria-label="TOP" class="absolute top-[10px] left-[10px] bg-cyan-500/90 backdrop-blur-md text-white text-xs font-black w-7 h-7 rounded-lg shadow-lg z-10 flex items-center justify-center border border-cyan-400"><i class="fa-solid fa-bolt-lightning text-white" aria-hidden="true"></i></div>`;
+                return `<div data-fomo="1" title="TOP" aria-label="TOP" class="absolute top-[10px] left-[10px] bg-[#0f78b6] backdrop-blur-md text-white text-xs font-black w-7 h-7 rounded-lg shadow-lg z-10 flex items-center justify-center border border-[#3d9fd4]"><i class="fa-solid fa-crown text-white" aria-hidden="true"></i></div>`;
             }
             if (tendenciaData && Number(tendenciaData.clics) > 0) {
                 return `<div data-fomo="1" title="TENDENCIA" aria-label="TENDENCIA" class="absolute top-[10px] left-[10px] bg-rose-500/90 backdrop-blur-md text-white text-xs font-black w-7 h-7 rounded-lg shadow-lg z-10 flex items-center justify-center border border-rose-400"><i class="fa-solid fa-fire text-yellow-300" aria-hidden="true"></i></div>`;
@@ -4077,7 +4079,7 @@ document.addEventListener('keydown', (e) => {
             const impulsado = (datosRanking.impulsados || []).includes(prod.nombre);
             const tendenciaData = (datosRanking.tendencias || []).find(t => t.nombre === prod.nombre);
             if (impulsado) {
-                return `<div class="bg-cyan-500/90 backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-md shadow-lg inline-flex items-center gap-1 border border-cyan-400"><i class="fa-solid fa-bolt-lightning text-white" aria-hidden="true"></i> TOP</div>`;
+                return `<div class="bg-[#0f78b6] backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-md shadow-lg inline-flex items-center gap-1 border border-[#3d9fd4]"><i class="fa-solid fa-crown text-white" aria-hidden="true"></i> TOP</div>`;
             }
             if (tendenciaData && Number(tendenciaData.clics) > 0) {
                 return `<div class="bg-rose-500/90 backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-md shadow-lg inline-flex items-center gap-1 border border-rose-400"><i class="fa-solid fa-fire text-yellow-300" aria-hidden="true"></i> TENDENCIA</div>`;
@@ -4787,7 +4789,7 @@ document.addEventListener('keydown', (e) => {
 </footer>
 
 <script>window.IMPROGYP_CHECKOUT = {"mostrar_precios":false,"iva_rate":0.15,"logos_base":"logos_bancos/","deuna_logo":"Deuna!_icono.svg.png","advisor_whatsapp":"593991754887","transfer_hint":"Al confirmar por WhatsApp te enviamos los datos de cuenta. Envía el comprobante de transferencia en el chat.","banks_transfer":[{"file":"pichincha.png","name":"Pichincha"},{"file":"pacifico.png","name":"Pacífico"},{"file":"bolivariano.png","name":"Bolivariano"},{"file":"produbanco.png","name":"Produbanco"},{"file":"internacional.png","name":"Internacional"}],"base_url":""};</script>
-<script src="js/cart_checkout.js?v=1796927727"></script>
-<script src="js/checkout_wa.js?v=1796927727"></script>
+<script src="js/cart_checkout.js?v=1796947909"></script>
+<script src="js/checkout_wa.js?v=1796947909"></script>
 </body>
 </html>
