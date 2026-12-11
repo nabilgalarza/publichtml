@@ -304,8 +304,11 @@
                 const rankP = fetch(improgypApiUrl('api_ranking.php?v=' + v)).then(r => r.ok ? r.json() : {}).catch(() => ({}));
                 const adsP = fetch('ads.json?v=' + v).then(r => r.ok ? r.json() : {}).catch(() => ({}));
                 const textosP = fetch('textos_tienda.json?v=' + v).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+                const checkoutCfgP = typeof window.improgypCargarConfigCheckout === 'function'
+                    ? window.improgypCargarConfigCheckout()
+                    : Promise.resolve(null);
 
-                const catRes = await catP;
+                const [catRes] = await Promise.all([catP, checkoutCfgP]);
                 catalogoCompleto = (Array.isArray(catRes) ? catRes : []).map(normalizarProductoCatalogo);
                 migrateCartAndWishlistIds();
 

@@ -121,7 +121,7 @@ if (!function_exists('improgyp_publicar_pages_preparar')) {
         foreach ([
             'index.html', 'productos.html', 'catalogo.json', 'catalogo_ia.json', 'ads.json',
             'textos_tienda.json', 'locales.json', 'seo.json', 'estado_tienda.json',
-            'config_landing.json', 'config_header.json', 'origen_publico.json',
+            'config_checkout.json', 'config_landing.json', 'config_header.json', 'origen_publico.json',
             'manifest.json', 'favicon-app.png', 'logo-oscuro.png', 'logo-claro.png',
         ] as $rel) {
             $copiarArchivo($rel);

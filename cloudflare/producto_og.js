@@ -43,20 +43,33 @@ function pasar(request, env) {
   return fetch(request);
 }
 
-/** Pautas vivas: el gestor escribe ads.json en Hostinger. La tienda no usa la copia del deploy. */
-async function pautasDesdePanel(request, env) {
+const JSONS_VIVOS = new Set([
+  '/ads.json',
+  '/catalogo.json',
+  '/textos_tienda.json',
+  '/locales.json',
+  '/estado_tienda.json',
+  '/config_checkout.json',
+]);
+
+const MEDIOS_VIVOS = ['/ads_media/', '/uploads/', '/img_catalogo/', '/img_seo/'];
+
+/** Datos y medios vivos: el panel escribe en Hostinger. La tienda lee en vivo sin usar copias congeladas del deploy. */
+async function datosVivosDesdePanel(request, env) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return null;
   const url = new URL(request.url);
   const path = url.pathname;
   if (path.includes('..')) return null;
-  if (path !== '/ads.json' && !path.startsWith('/ads_media/')) return null;
+  const esJsonVivo = JSONS_VIVOS.has(path);
+  const esMedioVivo = !esJsonVivo && MEDIOS_VIVOS.some((prefix) => path.startsWith(prefix));
+  if (!esJsonVivo && !esMedioVivo) return null;
   const base = String(env.ASSET_ORIGIN || '').replace(/\/$/, '');
   if (!base) return null;
   try {
     const upstream = await fetch(base + path, { cache: 'no-store' });
     if (!upstream.ok) return null;
     const headers = new Headers(upstream.headers);
-    headers.set('cache-control', path === '/ads.json' ? 'no-store' : 'public, max-age=3600');
+    headers.set('cache-control', esJsonVivo ? 'no-store' : 'public, max-age=3600');
     headers.delete('set-cookie');
     return new Response(upstream.body, { status: upstream.status, headers });
   } catch (e) {
@@ -84,8 +97,8 @@ export default {
     if (php) {
       return Response.redirect(php, 302);
     }
-    const pautas = await pautasDesdePanel(request, env);
-    if (pautas) return pautas;
+    const vivo = await datosVivosDesdePanel(request, env);
+    if (vivo) return vivo;
     const id = url.searchParams.get('p');
     const ua = request.headers.get('user-agent') || '';
     if (!id || !BOT.test(ua)) {
@@ -94,8 +107,18 @@ export default {
 
     let catalogo = [];
     try {
-      const res = await pasar(new Request(new URL('/catalogo.json', url.origin).toString()), env);
-      if (res.ok) catalogo = await res.json();
+      const base = String(env.ASSET_ORIGIN || '').replace(/\/$/, '');
+      let res = null;
+      if (base) {
+        try {
+          const liveRes = await fetch(base + '/catalogo.json', { cache: 'no-store' });
+          if (liveRes.ok) res = liveRes;
+        } catch (e) {}
+      }
+      if (!res) {
+        res = await pasar(new Request(new URL('/catalogo.json', url.origin).toString()), env);
+      }
+      if (res && res.ok) catalogo = await res.json();
     } catch (e) {
       return pasar(request, env);
     }

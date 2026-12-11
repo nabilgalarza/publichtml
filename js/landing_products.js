@@ -756,7 +756,10 @@
 
     document.addEventListener('DOMContentLoaded', async () => {
         bindHomeProductCards();
-        await loadCatalogo();
+        const cfgP = typeof window.improgypCargarConfigCheckout === 'function'
+            ? window.improgypCargarConfigCheckout()
+            : Promise.resolve(null);
+        await Promise.all([loadCatalogo(), cfgP]);
         await hydrateHomeRankingSections();
         const openId = window.IMPROGYP_OPEN_PRODUCT;
         if (openId) {

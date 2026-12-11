@@ -39,7 +39,7 @@
     <script>tailwind.config = { corePlugins: { preflight: true } };</script>
     <script>var IMPROGYP_BASE_URL = "";</script>
     <script>window.IMPROGYP_ORIGIN = {"api":"https://lightpink-marten-295632.hostingersite.com","asset":"https://lightpink-marten-295632.hostingersite.com","paginas":"https://improgyp.marketingprovind.workers.dev","estatico":true};</script>
-    <script src="js/improgyp_origin.js?v=1796927285"></script>
+    <script src="js/improgyp_origin.js?v=1796949814"></script>
     <script>window.IMPROGYP_B2B_PUBLICO = true;</script>
         <script>
         window.IMPROGYP_MOSTRAR_PRECIOS = false;
@@ -3169,8 +3169,11 @@ document.addEventListener('keydown', (e) => {
                 const rankP = fetch(improgypApiUrl('api_ranking.php?v=' + v)).then(r => r.ok ? r.json() : {}).catch(() => ({}));
                 const adsP = fetch('ads.json?v=' + v).then(r => r.ok ? r.json() : {}).catch(() => ({}));
                 const textosP = fetch('textos_tienda.json?v=' + v).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+                const checkoutCfgP = typeof window.improgypCargarConfigCheckout === 'function'
+                    ? window.improgypCargarConfigCheckout()
+                    : Promise.resolve(null);
 
-                const catRes = await catP;
+                const [catRes] = await Promise.all([catP, checkoutCfgP]);
                 catalogoCompleto = (Array.isArray(catRes) ? catRes : []).map(normalizarProductoCatalogo);
                 migrateCartAndWishlistIds();
 
@@ -4789,7 +4792,7 @@ document.addEventListener('keydown', (e) => {
 </footer>
 
 <script>window.IMPROGYP_CHECKOUT = {"mostrar_precios":false,"iva_rate":0.15,"logos_base":"logos_bancos/","deuna_logo":"Deuna!_icono.svg.png","advisor_whatsapp":"593991754887","transfer_hint":"Al confirmar por WhatsApp te enviamos los datos de cuenta. Envía el comprobante de transferencia en el chat.","banks_transfer":[{"file":"pichincha.png","name":"Pichincha"},{"file":"pacifico.png","name":"Pacífico"},{"file":"bolivariano.png","name":"Bolivariano"},{"file":"produbanco.png","name":"Produbanco"},{"file":"internacional.png","name":"Internacional"}],"base_url":""};</script>
-<script src="js/cart_checkout.js?v=1796947909"></script>
-<script src="js/checkout_wa.js?v=1796947909"></script>
+<script src="js/cart_checkout.js?v=1796949858"></script>
+<script src="js/checkout_wa.js?v=1796949858"></script>
 </body>
 </html>

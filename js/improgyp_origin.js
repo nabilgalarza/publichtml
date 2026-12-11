@@ -41,6 +41,21 @@
         return window.improgypSitioEstatico() ? 'index.html' : 'index.php';
     };
 
+    var checkoutCfgPromise = null;
+    window.improgypCargarConfigCheckout = function () {
+        if (checkoutCfgPromise) return checkoutCfgPromise;
+        checkoutCfgPromise = fetch('config_checkout.json?v=' + Date.now())
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+                if (data && typeof data === 'object' && typeof data.mostrar_precios === 'boolean') {
+                    window.IMPROGYP_MOSTRAR_PRECIOS = data.mostrar_precios;
+                }
+                return data;
+            })
+            .catch(function () { return null; });
+        return checkoutCfgPromise;
+    };
+
     window.improgypGuardMantenimiento = function () {
         fetch('estado_tienda.json?v=' + Date.now())
             .then(function (r) { return r.ok ? r.json() : null; })

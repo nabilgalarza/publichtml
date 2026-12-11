@@ -805,6 +805,22 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
     if (CFG.layout === 'carousel') {
         if (paginationEl) paginationEl.hidden = false;
         renderCarousel();
+        if (CFG.homePreview) {
+            const blogApiUrl = (typeof improgypApiUrl === 'function' ? improgypApiUrl('api_blog_lista.php') : 'api_blog_lista.php') + '?v=' + Date.now();
+            fetch(blogApiUrl)
+                .then((r) => (r.ok ? r.json() : null))
+                .then((data) => {
+                    if (!data || !data.success || !Array.isArray(data.articles) || !data.articles.length) return;
+                    const prevSig = JSON.stringify(CFG.articles.map((a) => [a.slug, a.titulo, a.portada, a.fecha]));
+                    const nextSig = JSON.stringify(data.articles.map((a) => [a.slug, a.titulo, a.portada, a.fecha]));
+                    if (prevSig === nextSig) return;
+                    CFG.articles = data.articles;
+                    Object.keys(articlesBySlug).forEach((k) => delete articlesBySlug[k]);
+                    CFG.articles.forEach((a) => { if (a.slug) articlesBySlug[a.slug] = a; });
+                    renderCarousel();
+                })
+                .catch(() => {});
+        }
     } else {
         goToPage(0);
     }
