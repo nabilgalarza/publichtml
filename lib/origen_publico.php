@@ -4,6 +4,60 @@
  * api y asset vacíos = mismo servidor (Hostinger o MAMP).
  * paginas = dominio de Cloudflare Pages, para CORS. Vacío = no se envía CORS.
  */
+if (!function_exists('improgyp_marca_edge')) {
+    function improgyp_marca_edge(): string
+    {
+        return 'improgyp-edge';
+    }
+}
+
+if (!function_exists('improgyp_host_es_local')) {
+    /** MAMP: la tienda se ve aquí. En el hosting, index.php redirige al dominio público. */
+    function improgyp_host_es_local(): bool
+    {
+        $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+        $host = explode(':', $host, 2)[0];
+        return $host === 'localhost' || $host === '127.0.0.1';
+    }
+}
+
+if (!function_exists('improgyp_peticion_desde_edge')) {
+    /** La petición la hace el worker de Cloudflare, no un visitante en Hostinger. */
+    function improgyp_peticion_desde_edge(): bool
+    {
+        $marca = (string) ($_SERVER['HTTP_X_IMPROGYP_EDGE'] ?? '');
+        return $marca !== '' && hash_equals(improgyp_marca_edge(), $marca);
+    }
+}
+
+if (!function_exists('improgyp_preparar_vista_edge')) {
+    /**
+     * La página se arma en Hostinger y se ve en el dominio público.
+     * $scriptPublico es /index.php o /productos.php.
+     */
+    function improgyp_preparar_vista_edge(string $scriptPublico): void
+    {
+        if (!improgyp_peticion_desde_edge()) {
+            return;
+        }
+        header('X-Improgyp-Render: edge');
+        $paginas = improgyp_origen_publico()['paginas'];
+        $partes = parse_url($paginas !== '' ? $paginas : 'https://localhost');
+        $host = (string) ($partes['host'] ?? '');
+        if ($host !== '') {
+            $_SERVER['HTTP_HOST'] = $host;
+            $_SERVER['HTTPS'] = 'on';
+            $_SERVER['HTTP_X_FORWARDED_PROTO'] = 'https';
+            $_SERVER['SCRIPT_NAME'] = $scriptPublico;
+            $_SERVER['PHP_SELF'] = $scriptPublico;
+        }
+        $uri = (string) ($_SERVER['HTTP_X_IMPROGYP_URI'] ?? '');
+        if ($uri !== '' && str_starts_with($uri, '/') && !str_contains($uri, '..') && !preg_match('#https?://#i', $uri)) {
+            $_SERVER['REQUEST_URI'] = $uri;
+        }
+    }
+}
+
 if (!function_exists('improgyp_origen_publico')) {
     function improgyp_origen_publico(): array
     {
@@ -32,7 +86,7 @@ if (!function_exists('improgyp_origen_publico')) {
 }
 
 if (!function_exists('improgyp_publico_href')) {
-    /** Reescribe solo rutas que siguen en PHP (panel, B2B, calculadora, blog, APIs). */
+    /** Reescribe rutas del PHP (panel, B2B, calculadoraprovind, blog, APIs). /calculadora/ legacy va al worker. */
     function improgyp_publico_href(string $path): string
     {
         $path = trim($path);
@@ -46,7 +100,7 @@ if (!function_exists('improgyp_publico_href')) {
         $sinQuery = explode('?', $path, 2)[0];
         $sinHash = explode('#', $sinQuery, 2)[0];
         $base = strtolower(ltrim($sinHash, '/'));
-        foreach (['b2b', 'calculadora', 'calculadoraprovind', 'blog.php', 'dashboard.php', 'api_'] as $prefix) {
+        foreach (['b2b', 'calculadoraprovind', 'blog.php', 'dashboard.php', 'api_'] as $prefix) {
             if ($base === $prefix || str_starts_with($base, $prefix)) {
                 return $api . '/' . ltrim($path, '/');
             }

@@ -2,11 +2,14 @@
 <html lang="es" prefix="og: http://ogp.me/ns#">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <title>IMPROGYP | Herramientas y Construcción en Seco</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
     <meta name="description" content="Expertos en drywall, steel framing y herramientas para la construcción en seco. Calidad profesional y asesoría técnica para tus proyectos.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
     
         <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -33,13 +36,10 @@
     <link rel="icon" type="image/png" href="favicon-app.png?v=5"> 
     <link rel="apple-touch-icon" href="favicon-app.png?v=5">
     
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/tienda.css?v=1797362250">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <script>tailwind.config = { corePlugins: { preflight: true } };</script>
     <script>var IMPROGYP_BASE_URL = "";</script>
     <script>window.IMPROGYP_ORIGIN = {"api":"https://lightpink-marten-295632.hostingersite.com","asset":"https://lightpink-marten-295632.hostingersite.com","paginas":"https://improgyp.marketingprovind.workers.dev","estatico":true};</script>
-    <script src="js/improgyp_origin.js?v=1796949814"></script>
     <script>window.IMPROGYP_B2B_PUBLICO = true;</script>
         <script>
         window.IMPROGYP_MOSTRAR_PRECIOS = false;
@@ -51,7 +51,6 @@
         };
     </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
         :root { --bg-color: #f8fafc; --text-dark: #0f172a; --theme-green: #1B263B; --theme-green-hover: #0E75AE; --text-muted: #64748b; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background-color: var(--bg-color); background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 30px 30px; color: var(--text-dark); overflow-x: hidden; padding-bottom: 0; scroll-behavior: smooth; }
@@ -311,12 +310,14 @@
         .btn-wishlist:hover { transform: scale(1.15); color: #f43f5e; }
         .btn-wishlist.active { color: #f43f5e; }
         .btn-wishlist.active i { font-weight: 900; }
-        .btn-IMPROGYP { font-size: 13px; font-weight: 700; color: white; background: var(--theme-green); border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; cursor: pointer; transition: all 0.2s ease; }
-        .btn-IMPROGYP:hover { transform: scale(1.02); background: var(--theme-green-hover); box-shadow: 0 4px 15px rgba(27, 38, 59, 0.4); }
-        .omni-bar-container { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: 95%; max-width: 600px; z-index: 50; }
+        .btn-IMPROGYP { font-size: 13px; font-weight: 700; color: white; background: #e3601b; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; cursor: pointer; transition: all 0.2s ease; }
+        .btn-IMPROGYP:hover { transform: scale(1.02); background: #c45116; box-shadow: 0 4px 15px rgba(227, 96, 27, 0.35); }
+        .omni-bar-container { position: fixed; left: 50%; transform: translateX(-50%); width: 95%; max-width: 600px; z-index: 1985; bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+        .omni-bar-container .omni-mobile-bar { pointer-events: auto; }
+        .omni-mobile-bar { background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22); }
         .omni-input-wrapper { display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 16px; border-radius: 100px; transition: all 0.3s ease; }
         .omni-input-wrapper:focus-within { box-shadow: 0 15px 50px rgba(27, 38, 59, 0.2); border-color: rgba(27, 38, 59, 0.4); }
-        .omni-input { flex-grow: 1; border: none; outline: none; background: transparent; font-size: 14px; color: var(--text-dark); font-family: 'Inter', sans-serif; }
+        .omni-input { flex-grow: 1; min-width: 0; border: none; outline: none; background: transparent; font-size: 14px; color: var(--text-dark); font-family: 'Inter', sans-serif; }
         .omni-input::placeholder { color: #94a3b8; }
         .btn-send { width: 40px; height: 40px; border-radius: 50%; background: var(--theme-green); color: white; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 12px rgba(27, 38, 59, 0.3); flex-shrink: 0;}
         .btn-send:hover { transform: scale(1.05); background: var(--theme-green-hover); }
@@ -407,7 +408,7 @@
         .brand-pill.active { background: var(--theme-green); color: white; border-color: var(--theme-green); box-shadow: 0 4px 12px rgba(27, 38, 59, 0.3); }
         
         .brand-label { font-size: 10px; font-weight: 800; color: var(--theme-green); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; display: block; opacity: 0.8; }
-        .sku-label { font-size: 10px; font-weight: 700; color: #ffffff; background: #e3601b; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; letter-spacing: 0.02em; }
+        .sku-label { font-size: 10px; font-weight: 700; color: #ffffff; background: #1B263B; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; letter-spacing: 0.02em; }
 
         /* Estilos Sucursales */
         .location-card { background: white; border: 1px solid #f1f5f9; border-radius: 20px; padding: 18px; transition: all 0.3s ease; cursor: pointer; }
@@ -493,11 +494,18 @@
     }
     @media (min-width: 768px) {
         .mega-menu-panel {
-        position: absolute;
+            position: absolute;
             top: 0;
-        left: 0;
-            right: 0;
+            left: 0;
+            right: auto;
+            width: max-content;
+            max-width: 100%;
             border-radius: 28px;
+        }
+        .mega-menu-panel.mega-layout-columnas,
+        .mega-menu-panel.mega-panel-ancho {
+            right: 0;
+            width: auto;
         }
     }
     @media (max-width: 767px) {
@@ -530,8 +538,11 @@
     @media (min-width: 768px) {
         .mega-menu-scroll { flex: none; overflow: visible; }
         .mega-menu-body {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: 320px minmax(220px, 340px) 300px;
             min-height: 440px;
+        }
+        .mega-menu-body.mega-body-dos-listas {
+            grid-template-columns: 320px minmax(0, 1fr) minmax(0, 1fr) 300px;
         }
     }
     .sidebar-tab.active {
@@ -541,6 +552,12 @@
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
     }
     .submenu-item { display: block; padding: 4px 0; text-decoration: none; }
+    #megamenu-content-container.mega-centro-doble {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 2rem;
+        align-items: start;
+    }
     .mega-site-footer {
         flex-shrink: 0;
         border-top: 1px solid rgba(226, 232, 240, 0.9);
@@ -568,14 +585,38 @@
         .mega-accordion-trigger {
             width: 100%;
             text-align: left;
-            padding: 0.875rem 0.25rem;
+            padding: 0.35rem 0.25rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 0.5rem;
             background: transparent;
             border: none;
+            color: inherit;
+        }
+        .mega-acc-open,
+        .mega-acc-chevron-btn {
+            background: transparent;
+            border: none;
+            color: inherit;
+            font: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
             cursor: pointer;
+        }
+        .mega-acc-open {
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+            padding: 0.5rem 0;
+        }
+        .mega-acc-chevron-btn {
+            width: 2.25rem;
+            height: 2.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
         .mega-accordion-trigger .mega-acc-chevron {
             transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -608,9 +649,79 @@
         }
         .mega-col-aside { border-left: none !important; }
     }
+    .mega-columnas-desktop,
+    .mega-columnas-ayuda { display: none; }
     @media (min-width: 768px) {
         .mega-accordion-mobile { display: none !important; }
         .mega-aside-mobile { display: none !important; }
+    }
+    @media (min-width: 768px) {
+        .mega-layout-columnas .mega-sidebar-desktop,
+        .mega-layout-columnas #megamenu-content-container,
+        .mega-layout-columnas .mega-col-aside {
+            display: none !important;
+        }
+        .mega-layout-columnas .mega-menu-body {
+            display: block;
+            min-height: 0;
+        }
+        .mega-layout-columnas .mega-columnas-desktop {
+            display: block;
+            padding: 1.5rem 1.35rem 1.1rem;
+        }
+        .mega-layout-columnas .mega-columnas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.35rem 1.75rem;
+        }
+    }
+    @media (min-width: 1280px) {
+        .mega-layout-columnas .mega-columnas-desktop {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 232px;
+            gap: 1.25rem;
+            align-items: start;
+        }
+        .mega-layout-columnas .mega-columnas-grid {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 1rem 1.15rem;
+        }
+    }
+    .mega-col-title {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.4rem;
+        margin: 0 0 0.7rem;
+        padding-bottom: 0.45rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: -0.01em;
+        line-height: 1.25;
+        color: #1B263B;
+    }
+    .mega-col-title i { font-size: 13px; margin-top: 1px; }
+    .mega-col-link {
+        display: block;
+        padding: 0.34rem 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: #64748b;
+        text-decoration: none;
+        transition: color 0.15s ease;
+    }
+    .mega-col-link:hover { color: #0E75AE; }
+    .mega-columnas-aside { display: none; }
+    @media (min-width: 768px) {
+        .mega-layout-columnas .mega-columnas-aside {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+    }
+    @media (min-width: 1280px) {
+        .mega-layout-columnas .mega-columnas-aside { margin-top: 0; }
     }
     [data-mega-trigger].is-mega-open {
         border-color: rgba(14, 117, 174, 0.55);
@@ -619,7 +730,8 @@
         box-shadow: 0 0 0 1px rgba(14, 117, 174, 0.15);
     }
     [data-mega-trigger]:focus-visible,
-    .mega-accordion-trigger:focus-visible,
+    .mega-acc-open:focus-visible,
+    .mega-acc-chevron-btn:focus-visible,
     .sidebar-tab-btn:focus-visible {
         outline: 2px solid #0E75AE;
         outline-offset: 2px;
@@ -688,6 +800,14 @@
         .nav-tool svg { width: 23px; height: 23px; }
         .nav-tool-menu { display: none; }
     }
+    /* Evita auto-zoom de iOS Safari al enfocar inputs en móvil sin bloquear pinch-to-zoom */
+    @media (max-width: 767px) {
+        input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="button"]):not([type="submit"]),
+        textarea,
+        select {
+            font-size: 16px !important;
+        }
+    }
 </style>
 <nav id="main-nav" class="fixed top-0 w-full z-40 bg-white/80 backdrop-blur-xl border-b border-slate-200/60 nav-transition" data-header-profile="catalog">
     <div class="relative max-w-[1240px] mx-auto px-3 md:px-6">
@@ -708,12 +828,12 @@
 
             <div class="hidden md:flex flex-1 max-w-lg mx-2 min-w-0">
                 <div class="glass-panel omni-input-wrapper w-full !py-1.5 !px-4 !bg-slate-100/30 border-slate-200/50">
-    <i class="fa-solid fa-wand-magic-sparkles text-[#1B263B] text-sm" aria-hidden="true"></i>
+    <i class="fa-solid fa-magnifying-glass text-[#1B263B] text-sm" aria-hidden="true"></i>
     <input type="search" id="omni-input-field" class="omni-input omni-input-field" autocomplete="off" enterkeyhint="search"
         placeholder="Busca producto o pregúntale a la IA"
         aria-label="Buscar en catálogo o consultar al asesor IA">
     <button type="button" class="btn-send !w-8 !h-8 !shadow-none" aria-label="Enviar consulta a la IA">
-        <i class="btn-send-icon fa-solid fa-paper-plane text-[10px]"></i>
+        <i class="btn-send-icon fa-solid fa-wand-magic-sparkles text-xs"></i>
     </button>
 </div>
         </div>
@@ -726,7 +846,7 @@
                     </svg>
                 </button>
 
-                <a href="https://lightpink-marten-295632.hostingersite.com/calculadora/" class="nav-tool" title="Calculadora técnica" aria-label="Abrir calculadora técnica">
+                <a href="https://lightpink-marten-295632.hostingersite.com/calculadoraprovind/" class="nav-tool" title="Calculadora técnica" aria-label="Abrir calculadora técnica">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="5" y="3" width="14" height="18" rx="2.25"></rect>
                         <path d="M8 7.25h8"></path>
@@ -790,80 +910,104 @@
 
             <div class="mega-menu-scroll custom-scrollbar">
                 <div class="mega-menu-body">
-                    <!-- Móvil: acordeón -->
+                                        <!-- Móvil: acordeón -->
                     <div class="mega-accordion-mobile md:hidden" role="region" aria-label="Catálogo">
                         <a href="productos.html" onclick="typeof window.hideMegaMenu==='function'&&window.hideMegaMenu()" class="inline-flex items-center gap-2 text-[15px] font-black text-[#1B263B] uppercase tracking-wider mb-1 ml-1 hover:text-[#0E75AE] transition-all">
                             Ver catálogo total <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
                         </a>
-                        <p class="text-[10px] text-slate-400 font-medium mb-2 ml-1">Toca una división para ver categorías <i class="fa-solid fa-chevron-right text-[8px] opacity-60" aria-hidden="true"></i></p>
-                                                <div class="mega-accordion-item" data-division-id="drywall">
-                            <button type="button" class="mega-accordion-trigger text-sm font-black text-slate-600 uppercase tracking-wide" id="mega-acc-trigger-drywall" aria-expanded="false" aria-controls="mega-panel-drywall" onclick="window.toggleMegaAccordion('drywall', event)">
-                                <span class="flex items-center gap-2.5 min-w-0">
-                                    <i class="fa-solid fa-trowel-bricks text-[15px] text-[#0E75AE] shrink-0"></i>
-                                    <span class="truncate">Drywall &amp; Yeso</span>
-                                </span>
-                                <i class="fa-solid fa-chevron-right mega-acc-chevron shrink-0" aria-hidden="true"></i>
-                </button>
-                            <div class="mega-accordion-panel" id="mega-panel-drywall" role="region" aria-labelledby="mega-acc-trigger-drywall">
-                                <div class="mega-accordion-panel-inner" data-panel-content="drywall"></div>
+                        <p class="text-[10px] text-slate-400 font-medium mb-2 ml-1">Toca una división para ver sus categorías.</p>
+                                                <div class="mega-accordion-item" data-division-id="drywall_yeso">
+                            <div class="mega-accordion-trigger text-sm font-black text-slate-600 uppercase tracking-wide" id="mega-acc-trigger-drywall_yeso">
+                                <button type="button" class="mega-acc-open" onclick="window.activarDivision('drywall_yeso', event)">
+                                    <span class="flex items-center gap-2.5 min-w-0">
+                                        <i class="fa-solid fa-trowel-bricks text-[15px] text-[#0E75AE] shrink-0"></i>
+                                        <span class="truncate">Drywall &amp; Yeso</span>
+                                    </span>
+                                </button>
+                                <button type="button" class="mega-acc-chevron-btn" aria-expanded="false" aria-controls="mega-panel-drywall_yeso" aria-label="Ver categorías de Drywall &amp; Yeso" onclick="window.toggleMegaAccordion('drywall_yeso', event)">
+                                    <i class="fa-solid fa-chevron-right mega-acc-chevron shrink-0" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="mega-accordion-panel" id="mega-panel-drywall_yeso" role="region" aria-labelledby="mega-acc-trigger-drywall_yeso">
+                                <div class="mega-accordion-panel-inner" data-panel-content="drywall_yeso"></div>
             </div>
             </div>
                                                 <div class="mega-accordion-item" data-division-id="potencia">
-                            <button type="button" class="mega-accordion-trigger text-sm font-black text-slate-600 uppercase tracking-wide" id="mega-acc-trigger-potencia" aria-expanded="false" aria-controls="mega-panel-potencia" onclick="window.toggleMegaAccordion('potencia', event)">
-                                <span class="flex items-center gap-2.5 min-w-0">
-                                    <i class="fa-solid fa-bolt text-[15px] text-amber-500 shrink-0"></i>
-                                    <span class="truncate">Línea de Potencia</span>
-                                </span>
-                                <i class="fa-solid fa-chevron-right mega-acc-chevron shrink-0" aria-hidden="true"></i>
-                </button>
+                            <div class="mega-accordion-trigger text-sm font-black text-slate-600 uppercase tracking-wide" id="mega-acc-trigger-potencia">
+                                <button type="button" class="mega-acc-open" onclick="window.activarDivision('potencia', event)">
+                                    <span class="flex items-center gap-2.5 min-w-0">
+                                        <i class="fa-solid fa-bolt text-[15px] text-amber-500 shrink-0"></i>
+                                        <span class="truncate">Línea de Potencia</span>
+                                    </span>
+                                </button>
+                                <button type="button" class="mega-acc-chevron-btn" aria-expanded="false" aria-controls="mega-panel-potencia" aria-label="Ver categorías de Línea de Potencia" onclick="window.toggleMegaAccordion('potencia', event)">
+                                    <i class="fa-solid fa-chevron-right mega-acc-chevron shrink-0" aria-hidden="true"></i>
+                                </button>
+                            </div>
                             <div class="mega-accordion-panel" id="mega-panel-potencia" role="region" aria-labelledby="mega-acc-trigger-potencia">
                                 <div class="mega-accordion-panel-inner" data-panel-content="potencia"></div>
             </div>
             </div>
                                                 <div class="mega-accordion-item" data-division-id="aplicacion">
-                            <button type="button" class="mega-accordion-trigger text-sm font-black text-slate-600 uppercase tracking-wide" id="mega-acc-trigger-aplicacion" aria-expanded="false" aria-controls="mega-panel-aplicacion" onclick="window.toggleMegaAccordion('aplicacion', event)">
-                                <span class="flex items-center gap-2.5 min-w-0">
-                                    <i class="fa-solid fa-spray-can-sparkles text-[15px] text-[#0E75AE] shrink-0"></i>
-                                    <span class="truncate">Aplicación &amp; Limpieza</span>
-                                </span>
-                                <i class="fa-solid fa-chevron-right mega-acc-chevron shrink-0" aria-hidden="true"></i>
-                </button>
+                            <div class="mega-accordion-trigger text-sm font-black text-slate-600 uppercase tracking-wide" id="mega-acc-trigger-aplicacion">
+                                <button type="button" class="mega-acc-open" onclick="window.activarDivision('aplicacion', event)">
+                                    <span class="flex items-center gap-2.5 min-w-0">
+                                        <i class="fa-solid fa-spray-can-sparkles text-[15px] text-[#0E75AE] shrink-0"></i>
+                                        <span class="truncate">Aplicación &amp; Limpieza</span>
+                                    </span>
+                                </button>
+                                <button type="button" class="mega-acc-chevron-btn" aria-expanded="false" aria-controls="mega-panel-aplicacion" aria-label="Ver categorías de Aplicación &amp; Limpieza" onclick="window.toggleMegaAccordion('aplicacion', event)">
+                                    <i class="fa-solid fa-chevron-right mega-acc-chevron shrink-0" aria-hidden="true"></i>
+                                </button>
+                            </div>
                             <div class="mega-accordion-panel" id="mega-panel-aplicacion" role="region" aria-labelledby="mega-acc-trigger-aplicacion">
                                 <div class="mega-accordion-panel-inner" data-panel-content="aplicacion"></div>
             </div>
             </div>
                                                 <div class="mega-accordion-item" data-division-id="accesorios">
-                            <button type="button" class="mega-accordion-trigger text-sm font-black text-slate-600 uppercase tracking-wide" id="mega-acc-trigger-accesorios" aria-expanded="false" aria-controls="mega-panel-accesorios" onclick="window.toggleMegaAccordion('accesorios', event)">
-                                <span class="flex items-center gap-2.5 min-w-0">
-                                    <i class="fa-solid fa-gears text-[15px] text-slate-400 shrink-0"></i>
-                                    <span class="truncate">Accesorios &amp; Kits</span>
-                                </span>
-                                <i class="fa-solid fa-chevron-right mega-acc-chevron shrink-0" aria-hidden="true"></i>
-                </button>
+                            <div class="mega-accordion-trigger text-sm font-black text-slate-600 uppercase tracking-wide" id="mega-acc-trigger-accesorios">
+                                <button type="button" class="mega-acc-open" onclick="window.activarDivision('accesorios', event)">
+                                    <span class="flex items-center gap-2.5 min-w-0">
+                                        <i class="fa-solid fa-gears text-[15px] text-slate-400 shrink-0"></i>
+                                        <span class="truncate">Accesorios &amp; Kits</span>
+                                    </span>
+                                </button>
+                                <button type="button" class="mega-acc-chevron-btn" aria-expanded="false" aria-controls="mega-panel-accesorios" aria-label="Ver categorías de Accesorios &amp; Kits" onclick="window.toggleMegaAccordion('accesorios', event)">
+                                    <i class="fa-solid fa-chevron-right mega-acc-chevron shrink-0" aria-hidden="true"></i>
+                                </button>
+                            </div>
                             <div class="mega-accordion-panel" id="mega-panel-accesorios" role="region" aria-labelledby="mega-acc-trigger-accesorios">
                                 <div class="mega-accordion-panel-inner" data-panel-content="accesorios"></div>
             </div>
             </div>
                                                 <div class="mega-accordion-item" data-division-id="herramientas_generales">
-                            <button type="button" class="mega-accordion-trigger text-sm font-black text-slate-600 uppercase tracking-wide" id="mega-acc-trigger-herramientas_generales" aria-expanded="false" aria-controls="mega-panel-herramientas_generales" onclick="window.toggleMegaAccordion('herramientas_generales', event)">
-                                <span class="flex items-center gap-2.5 min-w-0">
-                                    <i class="fa-solid fa-tools text-[15px] text-rose-500 shrink-0"></i>
-                                    <span class="truncate">Herramientas Generales</span>
-                                </span>
-                                <i class="fa-solid fa-chevron-right mega-acc-chevron shrink-0" aria-hidden="true"></i>
-                </button>
+                            <div class="mega-accordion-trigger text-sm font-black text-slate-600 uppercase tracking-wide" id="mega-acc-trigger-herramientas_generales">
+                                <button type="button" class="mega-acc-open" onclick="window.activarDivision('herramientas_generales', event)">
+                                    <span class="flex items-center gap-2.5 min-w-0">
+                                        <i class="fa-solid fa-tools text-[15px] text-rose-500 shrink-0"></i>
+                                        <span class="truncate">Herramientas Generales</span>
+                                    </span>
+                                </button>
+                                <button type="button" class="mega-acc-chevron-btn" aria-expanded="false" aria-controls="mega-panel-herramientas_generales" aria-label="Ver categorías de Herramientas Generales" onclick="window.toggleMegaAccordion('herramientas_generales', event)">
+                                    <i class="fa-solid fa-chevron-right mega-acc-chevron shrink-0" aria-hidden="true"></i>
+                                </button>
+                            </div>
                             <div class="mega-accordion-panel" id="mega-panel-herramientas_generales" role="region" aria-labelledby="mega-acc-trigger-herramientas_generales">
                                 <div class="mega-accordion-panel-inner" data-panel-content="herramientas_generales"></div>
             </div>
             </div>
                                                 <div class="mega-accordion-item" data-division-id="seguridad_industrial">
-                            <button type="button" class="mega-accordion-trigger text-sm font-black text-slate-600 uppercase tracking-wide" id="mega-acc-trigger-seguridad_industrial" aria-expanded="false" aria-controls="mega-panel-seguridad_industrial" onclick="window.toggleMegaAccordion('seguridad_industrial', event)">
-                                <span class="flex items-center gap-2.5 min-w-0">
-                                    <i class="fa-solid fa-user-shield text-[15px] text-emerald-500 shrink-0"></i>
-                                    <span class="truncate">Seguridad Industrial</span>
-                                </span>
-                                <i class="fa-solid fa-chevron-right mega-acc-chevron shrink-0" aria-hidden="true"></i>
-                </button>
+                            <div class="mega-accordion-trigger text-sm font-black text-slate-600 uppercase tracking-wide" id="mega-acc-trigger-seguridad_industrial">
+                                <button type="button" class="mega-acc-open" onclick="window.activarDivision('seguridad_industrial', event)">
+                                    <span class="flex items-center gap-2.5 min-w-0">
+                                        <i class="fa-solid fa-user-shield text-[15px] text-emerald-500 shrink-0"></i>
+                                        <span class="truncate">Seguridad Industrial</span>
+                                    </span>
+                                </button>
+                                <button type="button" class="mega-acc-chevron-btn" aria-expanded="false" aria-controls="mega-panel-seguridad_industrial" aria-label="Ver categorías de Seguridad Industrial" onclick="window.toggleMegaAccordion('seguridad_industrial', event)">
+                                    <i class="fa-solid fa-chevron-right mega-acc-chevron shrink-0" aria-hidden="true"></i>
+                                </button>
+                            </div>
                             <div class="mega-accordion-panel" id="mega-panel-seguridad_industrial" role="region" aria-labelledby="mega-acc-trigger-seguridad_industrial">
                                 <div class="mega-accordion-panel-inner" data-panel-content="seguridad_industrial"></div>
             </div>
@@ -875,33 +1019,33 @@
                         <a href="productos.html" class="inline-flex items-center gap-2 text-[12px] font-black text-[#1B263B] uppercase tracking-wider mb-3 ml-2 hover:text-[#0E75AE] transition-all shrink-0">
                             Ver catálogo total <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
                         </a>
-                                                <button type="button" onmouseover="window.showCategoryContent('drywall')" onclick="window.showCategoryContent('drywall')" class="sidebar-tab w-full text-left px-4 py-3 md:py-3.5 rounded-xl text-sm font-black text-slate-500 flex items-center justify-between sidebar-tab-btn hybrid-tab active" id="tab-drywall">
+                                                <button type="button" onmouseover="window.showCategoryContent('drywall_yeso')" onclick="window.activarDivision('drywall_yeso', event)" class="sidebar-tab w-full text-left px-4 py-3 md:py-3.5 rounded-xl text-sm font-black text-slate-500 flex items-center justify-between sidebar-tab-btn hybrid-tab active" id="tab-drywall_yeso">
                             <span class="flex items-center gap-2.5"><i class="fa-solid fa-trowel-bricks text-[15px] text-[#0E75AE]"></i> Drywall &amp; Yeso</span>
                             <i class="fa-solid fa-chevron-right text-[8px] opacity-60"></i>
                         </button>
-                                                <button type="button" onmouseover="window.showCategoryContent('potencia')" onclick="window.showCategoryContent('potencia')" class="sidebar-tab w-full text-left px-4 py-3 md:py-3.5 rounded-xl text-sm font-black text-slate-500 flex items-center justify-between sidebar-tab-btn hybrid-tab" id="tab-potencia">
+                                                <button type="button" onmouseover="window.showCategoryContent('potencia')" onclick="window.activarDivision('potencia', event)" class="sidebar-tab w-full text-left px-4 py-3 md:py-3.5 rounded-xl text-sm font-black text-slate-500 flex items-center justify-between sidebar-tab-btn hybrid-tab" id="tab-potencia">
                             <span class="flex items-center gap-2.5"><i class="fa-solid fa-bolt text-[15px] text-amber-500"></i> Línea de Potencia</span>
                             <i class="fa-solid fa-chevron-right text-[8px] opacity-60"></i>
                         </button>
-                                                <button type="button" onmouseover="window.showCategoryContent('aplicacion')" onclick="window.showCategoryContent('aplicacion')" class="sidebar-tab w-full text-left px-4 py-3 md:py-3.5 rounded-xl text-sm font-black text-slate-500 flex items-center justify-between sidebar-tab-btn hybrid-tab" id="tab-aplicacion">
+                                                <button type="button" onmouseover="window.showCategoryContent('aplicacion')" onclick="window.activarDivision('aplicacion', event)" class="sidebar-tab w-full text-left px-4 py-3 md:py-3.5 rounded-xl text-sm font-black text-slate-500 flex items-center justify-between sidebar-tab-btn hybrid-tab" id="tab-aplicacion">
                             <span class="flex items-center gap-2.5"><i class="fa-solid fa-spray-can-sparkles text-[15px] text-[#0E75AE]"></i> Aplicación &amp; Limpieza</span>
                             <i class="fa-solid fa-chevron-right text-[8px] opacity-60"></i>
                         </button>
-                                                <button type="button" onmouseover="window.showCategoryContent('accesorios')" onclick="window.showCategoryContent('accesorios')" class="sidebar-tab w-full text-left px-4 py-3 md:py-3.5 rounded-xl text-sm font-black text-slate-500 flex items-center justify-between sidebar-tab-btn hybrid-tab" id="tab-accesorios">
+                                                <button type="button" onmouseover="window.showCategoryContent('accesorios')" onclick="window.activarDivision('accesorios', event)" class="sidebar-tab w-full text-left px-4 py-3 md:py-3.5 rounded-xl text-sm font-black text-slate-500 flex items-center justify-between sidebar-tab-btn hybrid-tab" id="tab-accesorios">
                             <span class="flex items-center gap-2.5"><i class="fa-solid fa-gears text-[15px] text-slate-400"></i> Accesorios &amp; Kits</span>
                             <i class="fa-solid fa-chevron-right text-[8px] opacity-60"></i>
                         </button>
-                                                <button type="button" onmouseover="window.showCategoryContent('herramientas_generales')" onclick="window.showCategoryContent('herramientas_generales')" class="sidebar-tab w-full text-left px-4 py-3 md:py-3.5 rounded-xl text-sm font-black text-slate-500 flex items-center justify-between sidebar-tab-btn hybrid-tab" id="tab-herramientas_generales">
+                                                <button type="button" onmouseover="window.showCategoryContent('herramientas_generales')" onclick="window.activarDivision('herramientas_generales', event)" class="sidebar-tab w-full text-left px-4 py-3 md:py-3.5 rounded-xl text-sm font-black text-slate-500 flex items-center justify-between sidebar-tab-btn hybrid-tab" id="tab-herramientas_generales">
                             <span class="flex items-center gap-2.5"><i class="fa-solid fa-tools text-[15px] text-rose-500"></i> Herramientas Generales</span>
                             <i class="fa-solid fa-chevron-right text-[8px] opacity-60"></i>
                         </button>
-                                                <button type="button" onmouseover="window.showCategoryContent('seguridad_industrial')" onclick="window.showCategoryContent('seguridad_industrial')" class="sidebar-tab w-full text-left px-4 py-3 md:py-3.5 rounded-xl text-sm font-black text-slate-500 flex items-center justify-between sidebar-tab-btn hybrid-tab" id="tab-seguridad_industrial">
+                                                <button type="button" onmouseover="window.showCategoryContent('seguridad_industrial')" onclick="window.activarDivision('seguridad_industrial', event)" class="sidebar-tab w-full text-left px-4 py-3 md:py-3.5 rounded-xl text-sm font-black text-slate-500 flex items-center justify-between sidebar-tab-btn hybrid-tab" id="tab-seguridad_industrial">
                             <span class="flex items-center gap-2.5"><i class="fa-solid fa-user-shield text-[15px] text-emerald-500"></i> Seguridad Industrial</span>
                             <i class="fa-solid fa-chevron-right text-[8px] opacity-60"></i>
                         </button>
                                 </div>
 
-                    <div class="hidden md:grid md:col-span-2 p-4 md:p-8 grid-cols-1 md:grid-cols-2 gap-5 md:gap-8" id="megamenu-content-container"></div>
+                    <div class="hidden md:block p-4 md:p-8" id="megamenu-content-container"></div>
 
                     <!-- Col 4 asistencia -->
                     <div class="mega-col-aside bg-slate-50/40 p-0 md:p-6 border-l border-slate-100 flex flex-col md:justify-between md:gap-5 max-md:border-l-0">
@@ -979,9 +1123,11 @@
                     </div>
 
 <script>
-const categoryDivisionMap = {"drywall":{"titleLeft":"SISTEMAS CONSTRUCTIVOS","titleRight":"HERRAMIENTAS MASTER","linksLeft":[{"name":"Herramientas Drywall","linkType":"category","linkValue":"Herramientas Drywall"},{"name":"Accesorios de obra","linkType":"category","linkValue":"Accesorios"}],"linksRight":[{"name":"Lijadoras orbitales","linkType":"category","linkValue":"Lijadoras Orbitales"},{"name":"Lijadoras de yeso","linkType":"category","linkValue":"Lijadoras de Paneles de Yeso"}]},"potencia":{"titleLeft":"HERRAMIENTAS ELÉCTRICAS","titleRight":"LÍNEA CONCRETO Y OBRA","linksLeft":[{"name":"Taladros percutores","linkType":"category","linkValue":"Taladros Percutores"},{"name":"Amoladoras","linkType":"category","linkValue":"Amoladoras"},{"name":"Mezcladores","linkType":"category","linkValue":"Mezclador de Paletas"}],"linksRight":[{"name":"Línea de concreto","linkType":"category","linkValue":"Línea de Concreto"},{"name":"Cortadoras","linkType":"category","linkValue":"Cortadoras"},{"name":"Herramientas varias","linkType":"category","linkValue":"Herramientas Varias"}]},"aplicacion":{"titleLeft":"SISTEMAS DE APLICACIÓN","titleRight":"TRATAMIENTO Y LIMPIEZA","linksLeft":[{"name":"Pulverizadores","linkType":"category","linkValue":"Pulverizadores de Pintura"},{"name":"Pistolas de silicona","linkType":"category","linkValue":"Pistolas de Silicona"},{"name":"Acabados","linkType":"category","linkValue":"Acabados"},{"name":"Herramientas de Pintura","linkType":"category","linkValue":"Herramientas de Pintura"},{"name":"Revestimientos","linkType":"category","linkValue":"Revestimientos"}],"linksRight":[{"name":"Pistolas de aire caliente","linkType":"category","linkValue":"Pistolas de Aire Caliente"},{"name":"Sopladoras","linkType":"category","linkValue":"Sopladoras"},{"name":"Aspiradoras","linkType":"category","linkValue":"Limpieza al Vacío"}]},"accesorios":{"titleLeft":"CONSUMIBLES PRO","titleRight":"MÁS CATEGORÍAS","linksLeft":[{"name":"Accesorios","linkType":"category","linkValue":"Accesorios"},{"name":"Abrasivos","linkType":"category","linkValue":"Abrasivos"},{"name":"Cintas","linkType":"category","linkValue":"Cintas"},{"name":"Consumibles","linkType":"category","linkValue":"Consumibles"},{"name":"Fijaciones","linkType":"category","linkValue":"Fijaciones"}],"linksRight":[{"name":"Buscar tornillos","linkType":"search","linkValue":"tornillo"},{"name":"Buscar MAXXT","linkType":"search","linkValue":"maxxt"}]},"herramientas_generales":{"titleLeft":"GRUPO IZQUIERDO","titleRight":"GRUPO DERECHO","linksLeft":[{"name":"Nuevo enlace","linkType":"category","linkValue":"Abrasivos"},{"name":"Herramientas","linkType":"category","linkValue":"Herramientas"},{"name":"Herramientas Manuales","linkType":"category","linkValue":"Herramientas Manuales"},{"name":"Herramientas de Medición","linkType":"category","linkValue":"Herramientas de Medición"}],"linksRight":[]},"seguridad_industrial":{"titleLeft":"GRUPO IZQUIERDO","titleRight":"GRUPO DERECHO","linksLeft":[{"name":"Nuevo enlace","linkType":"category","linkValue":"Abrasivos"},{"name":"Seguridad Industrial","linkType":"category","linkValue":"Seguridad Industrial"}],"linksRight":[]}};
+const categoryDivisionMap = {"drywall_yeso":{"title":"Drywall & Yeso","icon":"fa-trowel-bricks","titleLeft":"","titleRight":"","linksLeft":[{"name":"Herramientas drywall","linkType":"category","linkValue":"Herramientas Drywall"},{"name":"Lijadoras de paneles","linkType":"category","linkValue":"Lijadoras de Paneles de Yeso"}],"linksRight":[{"name":"Lijadoras orbitales","linkType":"category","linkValue":"Lijadoras Orbitales"}]},"potencia":{"title":"Línea de Potencia","icon":"fa-bolt","titleLeft":"","titleRight":"","linksLeft":[{"name":"Taladros percutores","linkType":"category","linkValue":"Taladros Percutores"},{"name":"Amoladoras","linkType":"category","linkValue":"Amoladoras"},{"name":"Mezcladores","linkType":"category","linkValue":"Mezclador de Paletas"}],"linksRight":[{"name":"Cortadoras","linkType":"category","linkValue":"Cortadoras"},{"name":"Línea de concreto","linkType":"category","linkValue":"Línea de Concreto"}]},"aplicacion":{"title":"Aplicación & Limpieza","icon":"fa-spray-can-sparkles","titleLeft":"","titleRight":"","linksLeft":[{"name":"Pintura","linkType":"category","linkValue":"Herramientas de Pintura"},{"name":"Pulverizadores","linkType":"category","linkValue":"Pulverizadores de Pintura"},{"name":"Pistolas de silicona","linkType":"category","linkValue":"Pistolas de Silicona"},{"name":"Aire caliente","linkType":"category","linkValue":"Pistolas de Aire Caliente"}],"linksRight":[{"name":"Sopladoras","linkType":"category","linkValue":"Sopladoras"},{"name":"Aspiradoras","linkType":"category","linkValue":"Limpieza al Vacío"},{"name":"Acabados","linkType":"category","linkValue":"Acabados"},{"name":"Revestimientos","linkType":"category","linkValue":"Revestimientos"}]},"accesorios":{"title":"Accesorios & Kits","icon":"fa-gears","titleLeft":"","titleRight":"","linksLeft":[{"name":"Fijaciones","linkType":"category","linkValue":"Fijaciones"},{"name":"Abrasivos","linkType":"category","linkValue":"Abrasivos"},{"name":"Accesorios","linkType":"category","linkValue":"Accesorios"}],"linksRight":[{"name":"Cintas","linkType":"category","linkValue":"Cintas"},{"name":"Consumibles","linkType":"category","linkValue":"Consumibles"}]},"herramientas_generales":{"title":"Herramientas Generales","icon":"fa-tools","titleLeft":"","titleRight":"","linksLeft":[{"name":"Herramientas manuales","linkType":"category","linkValue":"Herramientas Manuales"},{"name":"Medición","linkType":"category","linkValue":"Herramientas de Medición"}],"linksRight":[{"name":"Herramientas","linkType":"category","linkValue":"Herramientas"},{"name":"Herramientas varias","linkType":"category","linkValue":"Herramientas Varias"}]},"seguridad_industrial":{"title":"Seguridad Industrial","icon":"fa-user-shield","titleLeft":"","titleRight":"","linksLeft":[{"name":"Seguridad industrial","linkType":"category","linkValue":"Seguridad Industrial"}],"linksRight":[]}};
 window.categoryDivisionMap = categoryDivisionMap;
-const megamenuFirstId = "drywall";
+window.megamenuFirstId = "drywall_yeso";
+window.improgypDivisionesListas = false;
+window.improgypAliasDivision = {};
 
 window.improgypIndiceDivisiones = function () {
     const map = window.categoryDivisionMap || {};
@@ -1057,11 +1203,47 @@ window.improgypRelacionadosDivision = function (lista, prod, clave) {
     const key = typeof clave === 'function' ? clave : function (p) { return (p && (p.codigo || p.nombre)) || ''; };
     const cat = prod && prod.categoria ? prod.categoria : '';
     const parejas = window.improgypParejasKit[cat] || [];
-    const otros = (lista || []).filter((p) => key(p) !== key(prod));
-    const mezclar = (arr) => arr.slice().sort(() => 0.5 - Math.random());
-    const dePareja = mezclar(otros.filter((p) => parejas.indexOf(p.categoria) !== -1));
-    const misma = mezclar(otros.filter((p) => p.categoria === cat));
-    return dePareja.concat(misma).slice(0, 2);
+    if (!prod || !parejas.length) return [];
+    const norm = function (s) {
+        return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    };
+    const origen = norm((prod.nombre || '') + ' ' + cat);
+    const puentes = [
+        { cuando: ['taladro'], busca: ['taladro', 'broca', 'percutor'] },
+        { cuando: ['bateria', 'inalambric'], busca: ['bateria', 'cargador'] },
+        { cuando: ['lijadora', 'lija'], busca: ['lijadora', 'lija'] },
+        { cuando: ['amoladora', 'pulidora'], busca: ['amoladora', 'desbaste', 'flap', 'disco de corte', 'disco corte'] },
+        { cuando: ['atornillador'], busca: ['atornillador', 'tornillo'] },
+        { cuando: ['clavadora'], busca: ['clavadora', 'clavo'] },
+        { cuando: ['cinta'], busca: ['cinta'] },
+        { cuando: ['aplicador'], busca: ['cinta de papel', 'cinta papel', 'cinta malla', 'cinta velo'] },
+        { cuando: ['pulveriz'], busca: ['pulveriz'] },
+        { cuando: ['silicon', 'calafateo'], busca: ['silicon'] },
+        { cuando: ['sierra', 'tronzadora', 'cortador', 'cortadora'], busca: ['disco de corte', 'disco corte', 'sierra'] },
+        { cuando: ['estilete'], busca: ['estilete'] },
+        { cuando: ['laser'], busca: ['laser'] }
+    ];
+    const busca = [];
+    puentes.forEach(function (puente) {
+        if (!puente.cuando.some(function (w) { return origen.indexOf(w) !== -1; })) return;
+        puente.busca.forEach(function (w) { if (busca.indexOf(w) === -1) busca.push(w); });
+    });
+    if (!busca.length) return [];
+    const puntaje = function (nombre) {
+        let n = 0;
+        busca.forEach(function (w) {
+            if (nombre.indexOf(w) === -1) return;
+            n += (w === 'bateria' || w === 'cargador') ? 1 : 2;
+        });
+        return n;
+    };
+    return (lista || []).filter(function (p) {
+        return key(p) !== key(prod) && parejas.indexOf(p.categoria) !== -1 && puntaje(norm(p.nombre)) > 0;
+    }).sort(function (a, b) {
+        const d = puntaje(norm(b.nombre)) - puntaje(norm(a.nombre));
+        if (d) return d;
+        return norm(a.nombre).localeCompare(norm(b.nombre), 'es');
+    }).slice(0, 2);
 };
 const isLanding = false;
 const MEGA_LAST_DIV_KEY = 'improgyp_mega_last_div';
@@ -1070,31 +1252,62 @@ function isMegaMenuMobile() {
     return window.matchMedia('(max-width: 767px)').matches;
 }
 
+const MEGA_DOS_COLUMNAS_DESDE = 9;
+
+function enlacesVisiblesDivision(mapping) {
+    const links = [].concat(mapping.linksLeft || mapping.catsLeft || [], mapping.linksRight || mapping.catsRight || []);
+    return links.map(item => {
+        if (typeof item === 'string') return { name: item, linkType: 'category', linkValue: item };
+        return item || {};
+    }).filter(item => String(item.name || item.linkValue || '').trim().toLowerCase() !== 'nuevo enlace');
+}
+
+function enlaceDirectoDivision(catId) {
+    const mapping = (window.categoryDivisionMap || {})[catId];
+    if (!mapping) return null;
+    const links = enlacesVisiblesDivision(mapping);
+    if (links.length !== 1) return null;
+    const item = links[0];
+    const name = String(item.name || item.linkValue || '').trim().toLowerCase();
+    const title = String(mapping.title || '').trim().toLowerCase();
+    if (!name || name !== title) return null;
+    return item;
+}
+
+function marcarTabDivision(catId) {
+    document.querySelectorAll('.sidebar-tab-btn').forEach(tab => tab.classList.remove('active'));
+    const activeTab = document.getElementById('tab-' + catId);
+    if (activeTab) activeTab.classList.add('active');
+}
+
 function buildCategoryContentHtml(catId) {
-    const mapping = categoryDivisionMap[catId];
-    if (!mapping) return '';
-    const renderLinks = (links) => {
-        const list = Array.isArray(links) ? links : [];
-        return list.map(item => {
-            if (typeof item === 'string') {
-                item = { name: item, linkType: 'category', linkValue: item };
-            }
-            const name = item.name || item.linkValue || '';
-            const lt = item.linkType === 'search' ? 'search' : 'category';
-            const lv = item.linkValue || name;
-            return `<li><a href="#" class="submenu-item text-[15px] font-bold text-slate-500 hover:text-[#0E75AE] transition-all" data-link-type="${lt}" data-link-value="${String(lv).replace(/"/g, '&quot;')}" onclick="window.filterMegaMenuLinkFromEl(this, event)">${name}</a></li>`;
-        }).join('');
+    const mapping = (window.categoryDivisionMap || {})[catId];
+    if (!mapping || enlaceDirectoDivision(catId)) return '';
+    const renderLinks = (links) => links.map(item => {
+        const name = item.name || item.linkValue || '';
+        const lt = item.linkType === 'search' ? 'search' : 'category';
+        const lv = item.linkValue || name;
+        return `<li><a href="#" class="submenu-item text-[15px] font-bold text-slate-500 hover:text-[#0E75AE] transition-all" data-link-type="${lt}" data-link-value="${String(lv).replace(/"/g, '&quot;')}" onclick="window.filterMegaMenuLinkFromEl(this, event)">${name}</a></li>`;
+    }).join('');
+    const bloque = (title, links) => {
+        if (!links.length) return '';
+        const heading = title
+            ? `<h5 class="text-[14px] font-black text-[#1B263B] uppercase tracking-widest pb-1 border-b border-slate-100">${title}</h5>`
+            : '';
+        return `<div class="space-y-3">${heading}<ul class="space-y-2">${renderLinks(links)}</ul></div>`;
     };
-    const linksLeft = mapping.linksLeft || mapping.catsLeft || [];
-    const linksRight = mapping.linksRight || mapping.catsRight || [];
-    return `<div class="space-y-3"><h5 class="text-[14px] font-black text-[#1B263B] uppercase tracking-widest pb-1 border-b border-slate-100">${mapping.titleLeft}</h5><ul class="space-y-2">${renderLinks(linksLeft)}</ul></div>`
-        + `<div class="space-y-3"><h5 class="text-[14px] font-black text-[#1B263B] uppercase tracking-widest pb-1 border-b border-slate-100">${mapping.titleRight}</h5><ul class="space-y-2">${renderLinks(linksRight)}</ul></div>`;
+    const links = enlacesVisiblesDivision(mapping);
+    if (links.length >= MEGA_DOS_COLUMNAS_DESDE) {
+        const mid = Math.ceil(links.length / 2);
+        return bloque('', links.slice(0, mid)) + bloque('', links.slice(mid));
+    }
+    return bloque('', links);
 }
 
 function closeMegaAccordionItem(item) {
     if (!item) return;
     const panel = item.querySelector('.mega-accordion-panel');
-    const trigger = item.querySelector('.mega-accordion-trigger');
+    const trigger = item.querySelector('.mega-acc-chevron-btn');
     item.classList.remove('is-open');
     if (trigger) trigger.setAttribute('aria-expanded', 'false');
     if (panel) {
@@ -1114,7 +1327,7 @@ function openMegaAccordionItem(item, catId) {
     rememberMegaDivision(catId);
     const inner = item.querySelector('[data-panel-content]');
     const panel = item.querySelector('.mega-accordion-panel');
-    const trigger = item.querySelector('.mega-accordion-trigger');
+    const trigger = item.querySelector('.mega-acc-chevron-btn');
     if (inner) inner.innerHTML = buildCategoryContentHtml(catId);
     item.classList.add('is-open');
     if (trigger) trigger.setAttribute('aria-expanded', 'true');
@@ -1128,8 +1341,27 @@ function openMegaAccordionItem(item, catId) {
     });
 }
 
+function activarDivision(catId, event) {
+    const directo = enlaceDirectoDivision(catId);
+    if (directo) {
+        filterMegaMenuLink(directo.linkType === 'search' ? 'search' : 'category', directo.linkValue || directo.name || '', event);
+        return;
+    }
+    if (isMegaMenuMobile()) {
+        toggleMegaAccordion(catId, event);
+        return;
+    }
+    if (event) event.preventDefault();
+    showCategoryContent(catId);
+}
+
 function toggleMegaAccordion(catId, event) {
     if (event) event.stopPropagation();
+    const directo = enlaceDirectoDivision(catId);
+    if (directo) {
+        filterMegaMenuLink(directo.linkType === 'search' ? 'search' : 'category', directo.linkValue || directo.name || '', event);
+        return;
+    }
     if (!isMegaMenuMobile()) {
         showCategoryContent(catId);
         return;
@@ -1142,20 +1374,38 @@ function toggleMegaAccordion(catId, event) {
 }
 
 function showCategoryContent(catId) {
-    const mapping = categoryDivisionMap[catId];
+    const mapping = (window.categoryDivisionMap || {})[catId];
     if (!mapping) return;
     if (isMegaMenuMobile()) {
+        if (enlaceDirectoDivision(catId)) return;
         document.querySelectorAll('.mega-accordion-item').forEach(el => closeMegaAccordionItem(el));
         const item = document.getElementById('mega-panel-' + catId)?.closest('.mega-accordion-item');
         if (item) openMegaAccordionItem(item, catId);
         return;
     }
+    if (enlaceDirectoDivision(catId)) return;
     const container = document.getElementById('megamenu-content-container');
     if (!container) return;
+    const dosListas = enlacesVisiblesDivision(mapping).length >= MEGA_DOS_COLUMNAS_DESDE;
+    container.classList.toggle('mega-centro-doble', dosListas);
     container.innerHTML = buildCategoryContentHtml(catId);
-    document.querySelectorAll('.sidebar-tab-btn').forEach(tab => tab.classList.remove('active'));
-    const activeTab = document.getElementById('tab-' + catId);
-    if (activeTab) activeTab.classList.add('active');
+    const body = container.closest('.mega-menu-body');
+    const panel = document.getElementById('improgyp-mega-menu');
+    if (body) body.classList.toggle('mega-body-dos-listas', dosListas);
+    if (panel) panel.classList.toggle('mega-panel-ancho', dosListas);
+    marcarTabDivision(catId);
+}
+
+function irADivision(divId, event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    const id = String(divId || '').trim();
+    if (!id) return;
+    hideMegaMenu();
+    const armar = typeof window.improgypTiendaUrl === 'function' ? window.improgypTiendaUrl : null;
+    window.location.href = armar ? armar('?div=' + encodeURIComponent(id)) : ('productos.php?div=' + encodeURIComponent(id));
 }
 
 function filterMegaMenuLinkFromEl(el, event) {
@@ -1176,8 +1426,15 @@ function filterMegaMenuLink(linkType, linkValue, event) {
         }
         if (typeof window.filtrarCategoria === 'function') {
             window.filtrarCategoria(value);
-                return;
-            }
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.delete('div');
+                url.searchParams.delete('q');
+                url.searchParams.set('cat', value);
+                history.replaceState(null, '', url.pathname + url.search + url.hash);
+            } catch (e) {}
+            return;
+        }
         window.location.href = improgypTiendaUrl('?cat=' + encodeURIComponent(value));
             return;
         }
@@ -1212,7 +1469,7 @@ function openMegaMenuMobile() {
     if (!item) item = document.querySelector('.mega-accordion-item');
     if (!item) return;
     document.querySelectorAll('.mega-accordion-item').forEach(el => closeMegaAccordionItem(el));
-    const id = item.getAttribute('data-division-id') || megamenuFirstId;
+    const id = item.getAttribute('data-division-id') || window.megamenuFirstId;
     openMegaAccordionItem(item, id);
 }
 
@@ -1247,7 +1504,7 @@ function openMegaMenuMobile() {
         if (isMegaMenuMobile()) {
             document.querySelectorAll('.mega-accordion-item').forEach(function (el) { closeMegaAccordionItem(el); });
         } else {
-            showCategoryContent(megamenuFirstId);
+            showCategoryContent(window.megamenuFirstId);
         }
         } else {
             hideMegaMenu();
@@ -1284,6 +1541,7 @@ window.toggleMegaMenu = toggleMegaMenu;
 window.hideMegaMenu = hideMegaMenu;
 window.showCategoryContent = showCategoryContent;
 window.toggleMegaAccordion = toggleMegaAccordion;
+window.irADivision = irADivision;
 window.filterMegaMenuLinkFromEl = filterMegaMenuLinkFromEl;
 
     document.addEventListener('click', (e) => {
@@ -1318,6 +1576,7 @@ document.addEventListener('keydown', (e) => {
     if (menu && menu.classList.contains('improgyp-mega-open')) hideMegaMenu();
 });
 </script>
+<script src="js/header_config_live.js?v=1798037559" defer></script>
 
 <style>
     .cart-drawer-overlay {
@@ -2784,8 +3043,14 @@ document.addEventListener('keydown', (e) => {
         <button type="button" class="absolute top-3 right-3 md:top-4 md:right-4 text-slate-400 hover:text-rose-500 text-xl z-20 w-8 h-8 flex items-center justify-center bg-slate-100 md:bg-transparent rounded-full transition-colors" onclick="typeof cerrarModalProducto==='function'?cerrarModalProducto():(typeof cerrarModalProductoLanding==='function'&&cerrarModalProductoLanding())" aria-label="Cerrar">&times;</button>
         <div class="improgyp-modal-photo w-full md:w-5/12 bg-[#f8fafc] rounded-xl p-3 md:p-4 flex flex-col justify-center items-center relative mb-3 md:mb-0 border border-slate-100 flex-shrink-0">
             <div id="modal-ranking-badge" class="hidden absolute top-3 left-3 z-20 pointer-events-none"></div>
-            <div id="modal-img-stage" class="w-full max-h-48 sm:max-h-56 md:max-h-64 flex items-center justify-center overflow-hidden rounded-lg">
-                <img id="modal-img" src="" alt="" class="w-full max-h-48 sm:max-h-56 md:max-h-64 object-contain" onerror="this.onerror=null; this.src='favicon-app.png?v=5';">
+            <div class="improgyp-modal-img-wrap relative w-full">
+                <div id="modal-img-stage" class="w-full max-h-48 sm:max-h-56 md:max-h-64 flex items-center justify-center overflow-hidden rounded-lg">
+                    <img id="modal-img" src="" alt="" class="w-full max-h-48 sm:max-h-56 md:max-h-64 object-contain" onerror="this.onerror=null; this.src='favicon-app.png?v=5';">
+                </div>
+                <button type="button" id="modal-img-zoom-btn" class="improgyp-photo-zoom-hint absolute bottom-1.5 right-1.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/90 hover:bg-[#1B263B] text-slate-600 hover:text-white border border-slate-200/80 shadow-sm text-[11px] font-bold backdrop-blur-sm transition-colors cursor-zoom-in" aria-label="Ampliar foto del producto" title="Ampliar foto">
+                    <i class="fa-solid fa-magnifying-glass-plus text-[11px]" aria-hidden="true"></i>
+                    <span class="hidden sm:inline">Ampliar</span>
+                </button>
             </div>
             <div id="modal-gallery-thumbs" class="hidden flex flex-wrap gap-1.5 mt-3 justify-center w-full"></div>
         </div>
@@ -2821,6 +3086,117 @@ document.addEventListener('keydown', (e) => {
                     </div>
     </div>
 </div>
+<style>
+    #modal-img-stage { cursor: zoom-in; }
+    #improgyp-photo-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 3500;
+        display: flex;
+        flex-direction: column;
+        background: rgba(15, 23, 42, 0.94);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    #improgyp-photo-lightbox.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+    .improgyp-lb-stage {
+        flex: 1 1 auto;
+        min-height: 0;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: zoom-in;
+    }
+    .improgyp-lb-stage.is-zoomed { cursor: grab; }
+    .improgyp-lb-stage.is-dragging { cursor: grabbing; }
+    #improgyp-lb-img {
+        max-width: min(92vw, 920px);
+        max-height: min(76dvh, 76vh);
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+        transform-origin: center center;
+        will-change: transform;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+    .improgyp-lb-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 20;
+        width: 42px;
+        height: 42px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        backdrop-filter: blur(6px);
+        transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+    .improgyp-lb-nav:hover { background: rgba(255, 255, 255, 0.28); }
+    .improgyp-lb-nav.hidden { display: none; }
+    .improgyp-lb-nav--prev { left: 12px; }
+    .improgyp-lb-nav--next { right: 12px; }
+    .improgyp-lb-ctrl-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.12);
+        transition: background-color 0.16s ease, opacity 0.16s ease;
+        cursor: pointer;
+    }
+    .improgyp-lb-ctrl-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.25); }
+    .improgyp-lb-ctrl-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+</style>
+<div id="improgyp-photo-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada del producto" aria-hidden="true">
+    <div class="flex items-center justify-between gap-3 px-4 pt-3 pb-2 text-white shrink-0" style="padding-top: max(12px, env(safe-area-inset-top));">
+        <div class="min-w-0 flex items-center gap-2.5">
+            <span id="improgyp-lb-title" class="text-xs sm:text-sm font-bold text-white/95 truncate"></span>
+            <span id="improgyp-lb-counter" class="hidden shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-white/90"></span>
+        </div>
+        <button type="button" id="improgyp-lb-close" class="w-10 h-10 shrink-0 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl flex items-center justify-center transition-colors cursor-pointer" aria-label="Cerrar vista ampliada" title="Cerrar">&times;</button>
+    </div>
+    <div id="improgyp-lb-stage" class="improgyp-lb-stage">
+        <button type="button" id="improgyp-lb-prev" class="improgyp-lb-nav improgyp-lb-nav--prev hidden" aria-label="Foto anterior"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+        <img id="improgyp-lb-img" src="" alt="" draggable="false">
+        <button type="button" id="improgyp-lb-next" class="improgyp-lb-nav improgyp-lb-nav--next hidden" aria-label="Foto siguiente"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+    </div>
+    <div class="flex flex-col items-center gap-1.5 px-4 pt-2 pb-4 shrink-0" style="padding-bottom: max(16px, env(safe-area-inset-bottom));">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md">
+            <button type="button" id="improgyp-lb-zoom-out" class="improgyp-lb-ctrl-btn" aria-label="Alejar" title="Alejar"><i class="fa-solid fa-minus text-xs"></i></button>
+            <button type="button" id="improgyp-lb-zoom-reset" class="px-2.5 h-9 rounded-full text-xs font-extrabold text-white/95 hover:bg-white/15 tabular-nums transition-colors cursor-pointer" title="Restablecer zoom">100%</button>
+            <button type="button" id="improgyp-lb-zoom-in" class="improgyp-lb-ctrl-btn" aria-label="Acercar" title="Acercar"><i class="fa-solid fa-plus text-xs"></i></button>
+        </div>
+        <p id="improgyp-lb-hint" class="text-[11px] text-white/65 transition-opacity duration-200 select-none">Pellizca con dos dedos o toca dos veces para acercar</p>
+    </div>
+</div>
+<script src="js/product_photo_zoom.js?v=1796952264"></script>
 
     <div class="bottom-sheet-overlay" id="category-bottom-sheet" onclick="toggleBottomSheet()">
         <div class="bottom-sheet" id="bs-panel" onclick="event.stopPropagation()">
@@ -2857,9 +3233,11 @@ document.addEventListener('keydown', (e) => {
     </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+<script src="js/improgyp_origin.js?v=1797362792"></script>
 <script>window.IMPROGYP_METRICS_PAGE = 'tienda';</script>
 <script src="js/improgyp_metrics.js?v=1796920762"></script>
-<script src="js/omnibar.js?v=1796920762"></script>
+<script src="js/omnibar.js?v=1797441443"></script>
 <script src="js/header_actions.js?v=1796920762"></script>
 <script src="js/wishlist_dropdown.js?v=1796920762"></script>
 <script src="js/locales_showroom.js?v=1796920762"></script>
@@ -2879,6 +3257,19 @@ document.addEventListener('keydown', (e) => {
         let improgypModalPresentacionIndex = 0;
         let improgypPendingVariantCodigo = '';
         let improgypModalProdRef = null;
+        let divisionUrlAplicada = '';
+        let scrollResultadosTimer = null;
+        let divisionPendienteTimer = null;
+
+        (function prepararScrollDestino() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('div') || params.get('cat') || params.get('q') || params.get('p') || params.get('wishlist')) {
+                    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+                    window.scrollTo(0, 0);
+                }
+            } catch (e) {}
+        })();
 
         (function marcarDemoMovil() {
             const demo = new URLSearchParams(window.location.search).get('demo');
@@ -3137,6 +3528,51 @@ document.addEventListener('keydown', (e) => {
             return `<div class="flex justify-between items-end mt-auto mb-3"><div><p class="text-[9px] md:text-[10px] text-slate-400 font-bold uppercase mb-0.5">Precio</p><span class="text-[15px] md:text-[17px] font-black text-slate-800">${texto}</span></div></div>`;
         }
 
+        function altoNavTienda() {
+            const nav = document.getElementById('main-nav');
+            if (!nav) return 72;
+            return Math.ceil(nav.getBoundingClientRect().height) || 72;
+        }
+
+        function resultadosEnVista() {
+            const grid = document.getElementById('grid-productos');
+            if (!grid) return false;
+            const rect = grid.getBoundingClientRect();
+            const limite = altoNavTienda() + 8;
+            return rect.top >= limite - 80 && rect.bottom > limite + 80 && rect.top < window.innerHeight * 0.85;
+        }
+
+        function scrollAResultados() {
+            const grid = document.getElementById('grid-productos');
+            const bar = document.getElementById('sticky-cat-bar');
+            const ancla = grid || document.getElementById('titulo-principal');
+            if (!ancla) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+            const barH = grid && bar ? bar.offsetHeight : 0;
+            const top = ancla.getBoundingClientRect().top + window.scrollY - altoNavTienda() - barH - 8;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }
+
+        function scrollAEncabezado() {
+            const ancla = document.getElementById('titulo-principal');
+            if (!ancla) {
+                scrollAResultados();
+                return;
+            }
+            const top = ancla.getBoundingClientRect().top + window.scrollY - altoNavTienda() - 12;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }
+
+        function solicitarScrollResultados(forzar) {
+            if (scrollResultadosTimer) clearTimeout(scrollResultadosTimer);
+            scrollResultadosTimer = setTimeout(() => {
+                scrollResultadosTimer = null;
+                if (forzar || !resultadosEnVista()) scrollAResultados();
+            }, forzar ? 30 : 160);
+        }
+
         function scrollToProductInGrid(identificador) {
             if (!identificador) return;
             const grid = document.getElementById('grid-productos');
@@ -3165,8 +3601,14 @@ document.addEventListener('keydown', (e) => {
         document.addEventListener('DOMContentLoaded', async () => {
             try {
                 const v = Date.now();
-                const catP = fetch('catalogo.json?v=' + v).then(r => r.ok ? r.json() : []).catch(() => []);
-                const rankP = fetch(improgypApiUrl('api_ranking.php?v=' + v)).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+                const catP = fetch('catalogo.json?v=' + v).then(r => r.ok ? r.json() : []).then((data) => {
+                    if (typeof window.improgypCatalogoGuardar === 'function') window.improgypCatalogoGuardar(data);
+                    return data;
+                }).catch(() => []);
+                const rankP = fetch(improgypApiUrl('api_ranking.php?v=' + v)).then(r => r.ok ? r.json() : {}).then((data) => {
+                    if (typeof window.improgypRankingGuardar === 'function') window.improgypRankingGuardar(data);
+                    return data;
+                }).catch(() => ({}));
                 const adsP = fetch('ads.json?v=' + v).then(r => r.ok ? r.json() : {}).catch(() => ({}));
                 const textosP = fetch('textos_tienda.json?v=' + v).then(r => r.ok ? r.json() : {}).catch(() => ({}));
                 const checkoutCfgP = typeof window.improgypCargarConfigCheckout === 'function'
@@ -3195,41 +3637,10 @@ document.addEventListener('keydown', (e) => {
 
                 initLocales();
 
-                const urlParams = new URLSearchParams(window.location.search);
-                const prodName = urlParams.get('p');
-                const catDeep = urlParams.get('cat');
-                const qDeep = urlParams.get('q');
-                const iaqDeep = urlParams.get('iaq') || sessionStorage.getItem('improgyp_pending_ia');
-                const isWishlistDeep = urlParams.get('wishlist');
-
                 if (Array.isArray(catalogoCompleto) && catalogoCompleto.length > 0) {
+                    try { localStorage.removeItem('improgyp_ai_cat'); } catch (e) {}
                     inicializarCategoriasYMarcas();
-                    const productoDeep = prodName ? findProductByIdent(decodeURIComponent(prodName)) : null;
-                    if (isWishlistDeep === '1' && typeof mostrarWishlistCompleta === 'function') {
-                        mostrarWishlistCompleta();
-                    } else if (qDeep) {
-                        const qDec = decodeURIComponent(qDeep);
-                        document.querySelectorAll('.omni-input-field').forEach(el => { el.value = qDec; });
-                        filtrarPorTexto(qDec);
-                    } else if (catDeep) {
-                        filtrarCategoria(decodeURIComponent(catDeep), { scroll: false });
-                    } else if (productoDeep && productoDeep.categoria && productoDeep.categoria !== 'Todos') {
-                        filtrarCategoria(productoDeep.categoria, { scroll: false });
-                    } else {
-                        const catMemoria = localStorage.getItem('improgyp_ai_cat') || localStorage.getItem('improgyp_memoria_cat') || 'Todos';
-                        filtrarCategoria(catMemoria, { scroll: false });
-                    }
-
-                    if (productoDeep && isWishlistDeep !== '1' && !qDeep) {
-                        const prodIdentDeep = productIdent(productoDeep);
-                        scrollToProductInGrid(prodIdentDeep);
-                        abrirModalProducto(prodIdentDeep);
-                    }
-                }
-
-                if (iaqDeep) {
-                    sessionStorage.removeItem('improgyp_pending_ia');
-                    buscarConIA(decodeURIComponent(iaqDeep));
+                    aplicarDestinoDeLaUrl({ ia: true });
                 }
 
                 if (rankRes === null) {
@@ -3249,12 +3660,127 @@ document.addEventListener('keydown', (e) => {
             }
         });
 
+        function normDivisionId(value) {
+            return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+        }
+
+        function resolverIdDivision(divId) {
+            const mapa = window.categoryDivisionMap || {};
+            const pedido = String(divId || '').trim();
+            if (!pedido) return '';
+            if (Object.prototype.hasOwnProperty.call(mapa, pedido)) return pedido;
+            const alias = window.improgypAliasDivision || {};
+            if (alias[pedido] && Object.prototype.hasOwnProperty.call(mapa, alias[pedido])) return alias[pedido];
+            const norm = normDivisionId(pedido);
+            const keys = Object.keys(mapa);
+            const exacto = keys.find((key) => normDivisionId(key) === norm);
+            if (exacto) return exacto;
+            const porTitulo = keys.filter((key) => {
+                const titulo = normDivisionId((mapa[key] || {}).title);
+                return titulo === norm || (norm && titulo.indexOf(norm + '_') === 0);
+            });
+            return porTitulo.length === 1 ? porTitulo[0] : '';
+        }
+
+        function mostrarDivisionDesconocida() {
+            const grid = document.getElementById('grid-productos');
+            const titulo = document.getElementById('titulo-principal');
+            const sub = document.getElementById('subtitulo-principal');
+            if (titulo) titulo.textContent = 'División';
+            if (sub) sub.textContent = 'No encontramos esta división en el catálogo.';
+            if (grid) grid.innerHTML = '<div class="col-span-full text-center py-16 text-slate-500 font-medium">No hay productos para esta división.</div>';
+        }
+
+        function aplicarDivisionDesdeUrl(divId, opciones) {
+            if (divisionPendienteTimer) {
+                clearTimeout(divisionPendienteTimer);
+                divisionPendienteTimer = null;
+            }
+            const canonico = resolverIdDivision(divId);
+            const hacerScroll = !(opciones && opciones.scroll === false) && divisionUrlAplicada !== canonico;
+            if (canonico && filtrarDivision(canonico, { scroll: hacerScroll })) {
+                if (canonico !== divId) {
+                    try {
+                        const url = new URL(window.location.href);
+                        url.searchParams.set('div', canonico);
+                        history.replaceState(null, '', url.pathname + url.search + url.hash);
+                    } catch (e) {}
+                }
+                return;
+            }
+            if (!window.improgypDivisionesListas) {
+                divisionPendienteTimer = setTimeout(() => {
+                    divisionPendienteTimer = null;
+                    window.improgypDivisionesListas = true;
+                    aplicarDivisionDesdeUrl(divId, { scroll: true });
+                }, 4000);
+                return;
+            }
+            const escribiendo = Array.from(document.querySelectorAll('.omni-input-field')).some((el) => (el.value || '').trim() !== '');
+            if (escribiendo) return;
+            mostrarDivisionDesconocida();
+        }
+
+        function aplicarDestinoDeLaUrl(opciones) {
+            const relanzarIa = !opciones || opciones.ia !== false;
+            const urlParams = new URLSearchParams(window.location.search);
+            const prodName = urlParams.get('p');
+            const catDeep = urlParams.get('cat');
+            const divDeep = urlParams.get('div');
+            const qDeep = urlParams.get('q');
+            const iaqDeep = urlParams.get('iaq') || (relanzarIa ? sessionStorage.getItem('improgyp_pending_ia') : '');
+            const isWishlistDeep = urlParams.get('wishlist');
+            const productoDeep = prodName ? findProductByIdent(decodeURIComponent(prodName)) : null;
+
+            if (isWishlistDeep === '1' && typeof mostrarWishlistCompleta === 'function') {
+                mostrarWishlistCompleta();
+            } else if (divDeep) {
+                aplicarDivisionDesdeUrl(decodeURIComponent(divDeep), { scroll: true });
+            } else if (qDeep) {
+                filtrarPorTexto(decodeURIComponent(qDeep), { confirmar: true });
+            } else if (catDeep) {
+                filtrarCategoria(decodeURIComponent(catDeep), { scroll: true });
+            } else if (productoDeep && productoDeep.categoria && productoDeep.categoria !== 'Todos') {
+                filtrarCategoria(productoDeep.categoria, { scroll: false });
+            } else if (!iaqDeep) {
+                const catMemoria = localStorage.getItem('improgyp_memoria_cat') || 'Todos';
+                filtrarCategoria(catMemoria, { scroll: false });
+            }
+
+            if (productoDeep && isWishlistDeep !== '1' && !qDeep && !divDeep) {
+                const prodIdentDeep = productIdent(productoDeep);
+                scrollToProductInGrid(prodIdentDeep);
+                abrirModalProducto(prodIdentDeep);
+            }
+
+            if (relanzarIa && iaqDeep) {
+                sessionStorage.removeItem('improgyp_pending_ia');
+                buscarConIA(decodeURIComponent(iaqDeep));
+            }
+        }
+
+        function alActualizarDivisiones() {
+            if (!Array.isArray(catalogoCompleto) || catalogoCompleto.length === 0) return;
+            const div = new URLSearchParams(window.location.search).get('div');
+            if (!div) return;
+            const escribiendo = Array.from(document.querySelectorAll('.omni-input-field')).some((el) => (el.value || '').trim() !== '');
+            if (escribiendo) return;
+            aplicarDivisionDesdeUrl(decodeURIComponent(div), { scroll: true });
+        }
+
+        window.addEventListener('improgyp:divisiones', alActualizarDivisiones);
+        window.addEventListener('pageshow', (ev) => {
+            if (!ev.persisted) return;
+            if (!Array.isArray(catalogoCompleto) || !catalogoCompleto.length) return;
+            aplicarDestinoDeLaUrl({ ia: false });
+        });
+
         function inicializarCategoriasYMarcas() {
             const categoriasUnicas = [...new Set(catalogoCompleto.map(item => item.categoria))].filter(Boolean)
                 .sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
             const pillsContainer = document.getElementById('category-pills'); 
             const sheetContainer = document.getElementById('mobile-category-list');
-            const catMemoria = localStorage.getItem('improgyp_ai_cat') || localStorage.getItem('improgyp_memoria_cat') || 'Todos';
+            const catMemoria = localStorage.getItem('improgyp_memoria_cat') || 'Todos';
 
             let pillsHTML = `<button data-cat="Todos" class="cat-pill ${catMemoria==='Todos'?'active':''} px-4 py-1.5 rounded-full text-[13px] font-bold cursor-pointer transition-all border border-transparent bg-white text-slate-500 hover:border-[#1B263B] hover:text-[#1B263B] whitespace-nowrap" onclick="filtrarCategoria('Todos')">Todos</button>`;
             let sheetHTML = `<button data-cat="Todos" class="bs-cat-btn ${catMemoria==='Todos'?'active':''}" onclick="filtrarCategoria('Todos')"><span>Todos los productos</span><i class="fa-solid fa-check bs-icon"></i></button>`;
@@ -3597,23 +4123,25 @@ document.addEventListener('keydown', (e) => {
             }
         }
 
-        function filtrarPorTexto(query) {
+        function filtrarPorTexto(query, opciones) {
             improgypGridMode = 'catalog';
+            const texto = String(query || '');
             const normalize = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-            const q = normalize(query.trim());
+            const q = normalize(texto.trim());
+            const mantenerBurbuja = !!(opciones && opciones.mantenerBurbuja);
+            const confirmar = !!(opciones && opciones.confirmar);
             
-            // Sincronizar el valor en el otro buscador
-            document.querySelectorAll('.omni-input-field').forEach(el => { if(el.value !== query) el.value = query; });
+            document.querySelectorAll('.omni-input-field').forEach(el => { if(el.value !== texto) el.value = texto; });
             
             if (q.length === 0) {
                 const catActiva = localStorage.getItem('improgyp_memoria_cat') || 'Todos';
                 let base = catActiva === 'Todos' ? catalogoCompleto : catalogoCompleto.filter(p => p.categoria === catActiva);
                 renderizarGrid(base);
-                cerrarBurbujaIA();
+                if (!mantenerBurbuja) cerrarBurbujaIA();
+                solicitarScrollResultados(confirmar);
                 return;
             }
 
-            // Filtrado en vivo insensible a tildes
             const filtrados = catalogoCompleto.filter(p => 
                 normalize(p.nombre).includes(q) || 
                 normalize(p.categoria).includes(q) ||
@@ -3623,56 +4151,79 @@ document.addEventListener('keydown', (e) => {
             
             renderizarGrid(filtrados);
             if(q.length > 2) {
-                // Sensor Ninja: Búsqueda Live (Throttled)
                 if(window.liveSearchTimer) clearTimeout(window.liveSearchTimer);
                 window.liveSearchTimer = setTimeout(() => {
-                    radarNinja('Búsqueda Live', query, 'Live');
+                    radarNinja('Búsqueda Live', texto, 'Live');
                 }, 1500);
             }
-            if(q.length > 2) cerrarBurbujaIA(); 
+            if(q.length > 2 && !mantenerBurbuja) cerrarBurbujaIA();
+            solicitarScrollResultados(confirmar);
         }
 
         async function buscarConIA(queryDirecto = null, specificInput = null) {
-            const inputField = specificInput || document.querySelector('.omni-input-field'); 
-            const mensajeUsuario = queryDirecto || inputField.value.trim(); if(!mensajeUsuario) return;
+            const inputField = specificInput || document.querySelector('.omni-input-field');
+            const mensajeUsuario = String(queryDirecto || (inputField && inputField.value) || '').trim();
+            if (!mensajeUsuario) return;
             window.lastSearchSource = 'IA: ' + mensajeUsuario;
-            radarNinja('Búsqueda IA', mensajeUsuario, 'AI'); 
-            
-            // Sincronizar todos los inputs con el mismo valor (opcional pero recomendado)
-            document.querySelectorAll('.omni-input-field').forEach(el => el.value = ''); 
+            radarNinja('Búsqueda IA', mensajeUsuario, 'AI');
 
-            const iconBtns = document.querySelectorAll('.btn-send-icon'); 
-            const bubble = document.getElementById('ai-bubble'); 
+            document.querySelectorAll('.omni-input-field').forEach(el => { if (el.value !== mensajeUsuario) el.value = mensajeUsuario; });
+
+            const iconBtns = document.querySelectorAll('.btn-send-icon');
+            const bubble = document.getElementById('ai-bubble');
             const bubbleText = document.getElementById('ai-bubble-text');
-            
-            inputField.disabled = true; 
-            iconBtns.forEach(btn => btn.className = 'fa-solid fa-circle-notch fa-spin'); 
-            bubble.classList.add('show');
-            bubble.setAttribute('aria-hidden', 'false');
-            bubbleText.innerHTML = '<span class="text-slate-400"><i class="fa-solid fa-brain fa-pulse mr-2"></i>Analizando el catálogo...</span>';
+            if (inputField) inputField.disabled = true;
+            iconBtns.forEach(btn => {
+                const size = btn.classList.contains('text-xs') ? 'text-xs' : 'text-sm';
+                btn.className = 'btn-send-icon fa-solid fa-circle-notch fa-spin ' + size;
+            });
+            if (bubble && bubbleText) {
+                bubble.classList.add('show');
+                bubble.setAttribute('aria-hidden', 'false');
+                bubbleText.innerHTML = '<span class="text-slate-400"><i class="fa-solid fa-brain fa-pulse mr-2"></i>Analizando el catálogo...</span>';
+            }
+            const dejarCoincidencias = (nota) => {
+                filtrarPorTexto(mensajeUsuario, { confirmar: true, mantenerBurbuja: true });
+                if (bubbleText && nota) bubbleText.innerHTML += nota;
+            };
             try {
-                const catalogoLigero = catalogoCompleto.map(p => ({ nombre: p.nombre, categoria: p.categoria }));
                 const response = await fetch(improgypApiUrl('api_tienda.php'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mensaje: mensajeUsuario }) });
-                const data = await response.json(); 
-                // Sanitizar respuesta de la IA antes de renderizar (Seguridad Fase 1)
-                const mensajeLimpio = DOMPurify.sanitize(data.mensaje_voz, { ALLOWED_TAGS: ['b', 'i', 'strong', 'br', 'span'], ALLOWED_ATTR: ['class'] });
-                bubbleText.innerHTML = mensajeLimpio;
-                if(data.skus_recomendados && data.skus_recomendados.length > 0) {
+                const data = await response.json();
+                const mensajeLimpio = DOMPurify.sanitize(data.mensaje_voz || '', { ALLOWED_TAGS: ['b', 'i', 'strong', 'br', 'span'], ALLOWED_ATTR: ['class'] });
+                if (bubbleText) bubbleText.innerHTML = mensajeLimpio;
+                const skus = Array.isArray(data.skus_recomendados) ? data.skus_recomendados : [];
+                const productosRecomendados = skus.length ? catalogoCompleto.filter(p =>
+                    skus.includes(p.nombre)
+                    || (p.codigo && skus.includes(p.codigo))
+                    || (isProductVariable(p) && p.variantes.some((v) => skus.includes(v.codigo)))
+                ) : [];
+                if (productosRecomendados.length > 0) {
                     improgypGridMode = 'ai';
-                    const productosRecomendados = catalogoCompleto.filter(p =>
-                        data.skus_recomendados.includes(p.nombre)
-                        || (p.codigo && data.skus_recomendados.includes(p.codigo))
-                        || (isProductVariable(p) && p.variantes.some((v) => data.skus_recomendados.includes(v.codigo)))
-                    );
-                    const tituloH1 = document.getElementById('titulo-principal'); tituloH1.classList.remove('fade-in'); void tituloH1.offsetWidth; tituloH1.classList.add('fade-in');
-                    tituloH1.innerHTML = `Selección <br class="hidden md:block"> <span class="laser-text">Inteligente.</span>`; document.getElementById('subtitulo-principal').innerHTML = `Resultados recomendados específicamente para ti.`;
-                    document.querySelectorAll('.cat-pill').forEach(btn => { btn.classList.remove('active', 'border-transparent'); btn.classList.add('border-slate-200'); }); document.querySelectorAll('.bs-cat-btn').forEach(btn => btn.classList.remove('active')); document.getElementById('mobile-cat-label').innerText = "Selección de la IA";
-                    if(productosRecomendados.length > 0) {
-                        localStorage.setItem('improgyp_ai_cat', productosRecomendados[0].categoria);
-                    }
-                    renderizarGrid(productosRecomendados); window.scrollTo({ top: 0, behavior: 'smooth' });
-                } else if (data.skus_recomendados && data.skus_recomendados.length === 0) { bubbleText.innerHTML += "<br><span class='text-[11px] text-rose-500 font-bold mt-2 block'>No encontré productos exactos para esto, intenta otra búsqueda.</span>"; }
-            } catch(error) { bubbleText.innerHTML = "Hubo una desconexión temporal. Intenta de nuevo."; } finally { iconBtns.forEach(btn => btn.className = (btn.classList.contains('text-[10px]') ? 'fa-solid fa-paper-plane text-[10px]' : 'fa-solid fa-paper-plane text-sm')); inputField.disabled = false; inputField.focus(); }
+                    const tituloH1 = document.getElementById('titulo-principal');
+                    tituloH1.classList.remove('fade-in'); void tituloH1.offsetWidth; tituloH1.classList.add('fade-in');
+                    tituloH1.innerHTML = `Selección <br class="hidden md:block"> <span class="laser-text">Inteligente.</span>`;
+                    document.getElementById('subtitulo-principal').innerHTML = `Resultados recomendados específicamente para ti.`;
+                    document.querySelectorAll('.cat-pill').forEach(btn => { btn.classList.remove('active', 'border-transparent'); btn.classList.add('border-slate-200'); });
+                    document.querySelectorAll('.bs-cat-btn').forEach(btn => btn.classList.remove('active'));
+                    document.getElementById('mobile-cat-label').innerText = "Selección de la IA";
+                    renderizarGrid(productosRecomendados);
+                    scrollAResultados();
+                } else {
+                    dejarCoincidencias("<br><span class='text-[11px] text-slate-500 font-bold mt-2 block'>Te dejo lo que coincide con tu búsqueda en el catálogo.</span>");
+                }
+            } catch(error) {
+                if (bubbleText) bubbleText.innerHTML = "Hubo una desconexión temporal. Intenta de nuevo.";
+                dejarCoincidencias('');
+            } finally {
+                iconBtns.forEach(btn => {
+                    const size = btn.classList.contains('text-xs') ? 'text-xs' : 'text-sm';
+                    btn.className = 'btn-send-icon fa-solid fa-wand-magic-sparkles ' + size;
+                });
+                if (inputField) {
+                    inputField.disabled = false;
+                    inputField.focus();
+                }
+            }
         }
         function cerrarBurbujaIA() {
             const bubble = document.getElementById('ai-bubble');
@@ -3951,6 +4502,10 @@ document.addEventListener('keydown', (e) => {
             let prodFilt = catalogoCompleto;
             if (improgypGridMode === 'wishlist') {
                 prodFilt = wishlist;
+            } else if (divisionUrlAplicada) {
+                const info = categoriasDeDivision(divisionUrlAplicada);
+                const permitidas = new Set(info.cats);
+                prodFilt = catalogoCompleto.filter((p) => permitidas.has(String(p.categoria || '').trim()));
             } else {
                 const catActiva = document.querySelector('.cat-pill.active') ? document.querySelector('.cat-pill.active').getAttribute('data-cat') : 'Todos';
                 if (catActiva !== 'Todos') prodFilt = catalogoCompleto.filter(p => p.categoria === catActiva);
@@ -3980,8 +4535,62 @@ document.addEventListener('keydown', (e) => {
             renderizarGrid(wishlist); window.scrollTo({ top: 0, behavior: 'smooth' }); cerrarBurbujaIA();
         }
 
+        function categoriasDeDivision(divId) {
+            const mapping = (window.categoryDivisionMap || {})[divId] || {};
+            const links = [].concat(mapping.linksLeft || [], mapping.linksRight || []);
+            const cats = [];
+            links.forEach((item) => {
+                const link = typeof item === 'string' ? { linkType: 'category', linkValue: item } : item;
+                if (!link || link.linkType === 'search') return;
+                if (String(link.name || '').trim().toLowerCase() === 'nuevo enlace') return;
+                const cat = String(link.linkValue || link.name || '').trim();
+                if (cat && cats.indexOf(cat) === -1) cats.push(cat);
+            });
+            return { title: String(mapping.title || '').trim(), cats: cats };
+        }
+
+        function filtrarDivision(divId, opciones) {
+            const mapa = window.categoryDivisionMap || {};
+            if (!Object.prototype.hasOwnProperty.call(mapa, divId)) return false;
+            const hacerScroll = !opciones || opciones.scroll !== false;
+            const info = categoriasDeDivision(divId);
+            const titulo = info.title || 'División';
+            improgypGridMode = 'catalog';
+            cerrarBurbujaIA();
+            try { localStorage.removeItem('improgyp_ai_cat'); } catch (e) {}
+            divisionUrlAplicada = divId;
+            document.querySelectorAll('.omni-input-field').forEach(el => { el.value = ''; });
+            const permitidas = new Set(info.cats);
+            document.querySelectorAll('.cat-pill, .bs-cat-btn').forEach((btn) => {
+                const activa = permitidas.has(btn.getAttribute('data-cat'));
+                btn.classList.toggle('active', activa);
+                if (btn.classList.contains('cat-pill')) {
+                    btn.classList.toggle('border-transparent', activa);
+                    btn.classList.toggle('border-slate-200', !activa);
+                }
+            });
+            const etiqueta = document.getElementById('mobile-cat-label');
+            if (etiqueta) {
+                if (info.cats.length === 1) etiqueta.innerText = info.cats[0];
+                else if (info.cats.length > 1) etiqueta.innerText = info.cats.length + ' categorías';
+                else etiqueta.innerText = 'Todos';
+            }
+            marcaActiva = 'Todas';
+            document.querySelectorAll('.brand-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-brand') === 'Todas');
+            });
+            const tituloH1 = document.getElementById('titulo-principal');
+            const subtitulo = document.getElementById('subtitulo-principal');
+            if (tituloH1) tituloH1.textContent = titulo;
+            if (subtitulo) subtitulo.textContent = 'Productos de esta división.';
+            renderizarGrid(catalogoCompleto.filter((p) => permitidas.has(String(p.categoria || '').trim())));
+            if (hacerScroll) scrollAEncabezado();
+            return true;
+        }
+
         function filtrarCategoria(categoriaSeleccionada, opciones) {
             const hacerScroll = !opciones || opciones.scroll !== false;
+            divisionUrlAplicada = '';
             improgypGridMode = 'catalog';
             cerrarBurbujaIA(); localStorage.setItem('improgyp_memoria_cat', categoriaSeleccionada); 
             // Limpiar buscadores al cambiar de categoría
@@ -4010,7 +4619,7 @@ document.addEventListener('keydown', (e) => {
             }
             let prodFilt = categoriaSeleccionada !== 'Todos' ? catalogoCompleto.filter(p => p.categoria === categoriaSeleccionada) : catalogoCompleto;
             renderizarGrid(prodFilt);
-            if (hacerScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (hacerScroll) scrollAEncabezado();
         }
 
         function filtrarMarca(marca) {
@@ -4688,7 +5297,7 @@ document.addEventListener('keydown', (e) => {
         placeholder="Buscar"
         aria-label="Buscar en catálogo o consultar al asesor IA">
     <button type="button" class="btn-send" aria-label="Enviar consulta a la IA">
-        <i class="btn-send-icon fa-solid fa-paper-plane text-sm"></i>
+        <i class="btn-send-icon fa-solid fa-wand-magic-sparkles text-sm"></i>
     </button>
 </div>
 </div>
@@ -4702,7 +5311,7 @@ document.addEventListener('keydown', (e) => {
                 <p class="text-[13px] text-slate-400 leading-relaxed mb-5 max-w-sm">
                     Distribuidor de herramientas profesionales para construcción en seco en Ecuador. Catálogo técnico, asesoría y cotización por WhatsApp.
                 </p>
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2" data-footer-social>
                                         <a href="https://wa.me/593991754887?text=Hola%20IMPROGYP%2C%20necesito%20asesor%C3%ADa." target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center transition-colors hover:bg-emerald-500/20 text-emerald-400" aria-label="WhatsApp">
                         <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>                    </a>
                                         <a href="https://www.tiktok.com/@improgyp" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center transition-colors hover:bg-slate-300/20 text-slate-200" aria-label="TikTok">
@@ -4726,7 +5335,7 @@ document.addEventListener('keydown', (e) => {
 
             <div class="lg:col-span-2">
                 <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-4">Sitio</h4>
-                <ul class="space-y-2.5 text-[13px] font-bold">
+                <ul class="space-y-2.5 text-[13px] font-bold" data-footer-nav>
                                         <li>
                         <a href="index.html" class="inline-flex items-center gap-2 hover:text-white transition-colors">
                             <i class="fa-solid fa-house text-[10px] opacity-70"></i>
@@ -4753,21 +5362,21 @@ document.addEventListener('keydown', (e) => {
             <div class="sm:col-span-2 lg:col-span-4" id="contacto">
                 <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-4">Contacto</h4>
                 <ul class="space-y-3 text-[13px] font-medium text-slate-400 mb-5">
-                                        <li class="flex items-start gap-2">
+                    <li class="flex items-start gap-2" data-footer-phone-row>
                         <i class="fa-solid fa-phone text-[#0E75AE] mt-0.5 w-4"></i>
-                        <span>(04) 288-5678 · Matriz Guayaquil</span>
+                        <span data-footer-phone>(04) 288-5678 · Matriz Guayaquil</span>
                     </li>
-                                                            <li class="flex items-start gap-2">
+                    <li class="flex items-start gap-2" data-footer-email-row>
                         <i class="fa-solid fa-envelope text-[#0E75AE] mt-0.5 w-4"></i>
-                        <a href="mailto:gye@improgyp.com" class="hover:text-white transition-colors">gye@improgyp.com</a>
+                        <a href="mailto:gye@improgyp.com" class="hover:text-white transition-colors" data-footer-email>gye@improgyp.com</a>
                     </li>
-                                        <li class="flex items-start gap-2">
+                    <li class="flex items-start gap-2">
                         <i class="fa-brands fa-whatsapp text-emerald-400 mt-0.5 w-4"></i>
-                        <a href="https://wa.me/593991754887?text=Hola%20IMPROGYP%2C%20necesito%20asesor%C3%ADa." target="_blank" rel="noopener" class="hover:text-white transition-colors font-bold text-emerald-400">Cotizar por WhatsApp</a>
+                        <a href="https://wa.me/593991754887?text=Hola%20IMPROGYP%2C%20necesito%20asesor%C3%ADa." target="_blank" rel="noopener" class="hover:text-white transition-colors font-bold text-emerald-400" data-footer-wa>Cotizar por WhatsApp</a>
                     </li>
                 </ul>
                 <div class="flex flex-col sm:flex-row gap-2">
-                    <a href="https://wa.me/593991754887?text=Hola%20IMPROGYP%2C%20necesito%20asesor%C3%ADa." target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-[11px] uppercase tracking-wider py-3 px-4 rounded-xl transition-colors">
+                    <a href="https://wa.me/593991754887?text=Hola%20IMPROGYP%2C%20necesito%20asesor%C3%ADa." target="_blank" rel="noopener" data-footer-wa class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-[11px] uppercase tracking-wider py-3 px-4 rounded-xl transition-colors">
                         <i class="fa-brands fa-whatsapp"></i> WhatsApp
                     </a>
                     <button type="button" onclick="typeof abrirModalLocales==='function'&&abrirModalLocales()" class="flex-1 inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-black text-[11px] uppercase tracking-wider py-3 px-4 rounded-xl border border-white/10 transition-colors">
@@ -4791,8 +5400,9 @@ document.addEventListener('keydown', (e) => {
     </div>
 </footer>
 
+<script src="js/footer_config_live.js?v=1798037559" defer></script>
 <script>window.IMPROGYP_CHECKOUT = {"mostrar_precios":false,"iva_rate":0.15,"logos_base":"logos_bancos/","deuna_logo":"Deuna!_icono.svg.png","advisor_whatsapp":"593991754887","transfer_hint":"Al confirmar por WhatsApp te enviamos los datos de cuenta. Envía el comprobante de transferencia en el chat.","banks_transfer":[{"file":"pichincha.png","name":"Pichincha"},{"file":"pacifico.png","name":"Pacífico"},{"file":"bolivariano.png","name":"Bolivariano"},{"file":"produbanco.png","name":"Produbanco"},{"file":"internacional.png","name":"Internacional"}],"base_url":""};</script>
-<script src="js/cart_checkout.js?v=1796949858"></script>
-<script src="js/checkout_wa.js?v=1796949858"></script>
+<script src="js/cart_checkout.js?v=1798038166"></script>
+<script src="js/checkout_wa.js?v=1798038166"></script>
 </body>
 </html>

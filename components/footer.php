@@ -24,7 +24,7 @@ $footer_page_kind = $improgyp_page ?? '';
                 <p class="text-[13px] text-slate-400 leading-relaxed mb-5 max-w-sm">
                     Distribuidor de herramientas profesionales para construcción en seco en Ecuador. Catálogo técnico, asesoría y cotización por WhatsApp.
                 </p>
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2" data-footer-social>
                     <?php foreach ($footer_social as $red):
                         $redIconClass = improgyp_footer_social_icon_classes($red['icono']);
                     ?>
@@ -49,7 +49,7 @@ $footer_page_kind = $improgyp_page ?? '';
 
             <div class="lg:col-span-2">
                 <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-4">Sitio</h4>
-                <ul class="space-y-2.5 text-[13px] font-bold">
+                <ul class="space-y-2.5 text-[13px] font-bold" data-footer-nav>
                     <?php foreach ($footer_nav as $item):
                         $link = improgyp_publico_href((string) ($item['link'] ?? '#'));
                         $text = $item['text'] ?? '';
@@ -69,25 +69,21 @@ $footer_page_kind = $improgyp_page ?? '';
             <div class="sm:col-span-2 lg:col-span-4" id="contacto">
                 <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-4">Contacto</h4>
                 <ul class="space-y-3 text-[13px] font-medium text-slate-400 mb-5">
-                    <?php if (!empty($footer_contact['telefono'])): ?>
-                    <li class="flex items-start gap-2">
+                    <li class="flex items-start gap-2" data-footer-phone-row<?= $footer_contact['telefono'] === '' ? ' hidden' : '' ?>>
                         <i class="fa-solid fa-phone text-[#0E75AE] mt-0.5 w-4"></i>
-                        <span><?= htmlspecialchars($footer_contact['telefono']) ?> · Matriz <?= htmlspecialchars($footer_contact['ciudad']) ?></span>
+                        <span data-footer-phone><?= htmlspecialchars(trim($footer_contact['telefono'] . ($footer_contact['ciudad'] !== '' ? ' · Matriz ' . $footer_contact['ciudad'] : ''))) ?></span>
                     </li>
-                    <?php endif; ?>
-                    <?php if (!empty($footer_contact['email'])): ?>
-                    <li class="flex items-start gap-2">
+                    <li class="flex items-start gap-2" data-footer-email-row<?= $footer_contact['email'] === '' ? ' hidden' : '' ?>>
                         <i class="fa-solid fa-envelope text-[#0E75AE] mt-0.5 w-4"></i>
-                        <a href="mailto:<?= htmlspecialchars($footer_contact['email']) ?>" class="hover:text-white transition-colors"><?= htmlspecialchars($footer_contact['email']) ?></a>
+                        <a href="mailto:<?= htmlspecialchars($footer_contact['email']) ?>" class="hover:text-white transition-colors" data-footer-email><?= htmlspecialchars($footer_contact['email']) ?></a>
                     </li>
-                    <?php endif; ?>
                     <li class="flex items-start gap-2">
                         <i class="fa-brands fa-whatsapp text-emerald-400 mt-0.5 w-4"></i>
-                        <a href="<?= htmlspecialchars($footer_wa_url) ?>" target="_blank" rel="noopener" class="hover:text-white transition-colors font-bold text-emerald-400">Cotizar por WhatsApp</a>
+                        <a href="<?= htmlspecialchars($footer_wa_url) ?>" target="_blank" rel="noopener" class="hover:text-white transition-colors font-bold text-emerald-400" data-footer-wa>Cotizar por WhatsApp</a>
                     </li>
                 </ul>
                 <div class="flex flex-col sm:flex-row gap-2">
-                    <a href="<?= htmlspecialchars($footer_wa_url) ?>" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-[11px] uppercase tracking-wider py-3 px-4 rounded-xl transition-colors">
+                    <a href="<?= htmlspecialchars($footer_wa_url) ?>" target="_blank" rel="noopener" data-footer-wa class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-[11px] uppercase tracking-wider py-3 px-4 rounded-xl transition-colors">
                         <i class="fa-brands fa-whatsapp"></i> WhatsApp
                     </a>
                     <button type="button" onclick="typeof abrirModalLocales==='function'&&abrirModalLocales()" class="flex-1 inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-black text-[11px] uppercase tracking-wider py-3 px-4 rounded-xl border border-white/10 transition-colors">
@@ -113,5 +109,6 @@ $footer_page_kind = $improgyp_page ?? '';
     </div>
 </footer>
 
+<script src="js/footer_config_live.js?v=<?= @filemtime(__DIR__ . '/../js/footer_config_live.js') ?: 1 ?>" defer></script>
 <?php improgyp_include_locales_modal_once(); ?>
 <?php include __DIR__ . '/checkout_scripts.php'; ?>

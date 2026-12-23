@@ -15,33 +15,7 @@ header('X-Accel-Buffering: no');
 header('Content-Type: text/html; charset=utf-8');
 
 // (Opcional) Si el servidor lo permite, forzar la codificación de identidad (sin compresión)
-// header('Content-Encoding: identity'); 
-
-// ... Aquí comienza el resto de la lógica de tu dashboard.php ...
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// header('Content-Encoding: identity');
 
 // dashboard.php - IMPROGYP OS
 ini_set('memory_limit', '512M'); // Aumento Global de Memoria para Procesamiento de Imágenes
@@ -153,19 +127,13 @@ if (!isset($_SESSION['admin_logueado']) || $_SESSION['admin_logueado'] !== true)
 <?php exit; }
 
 $vista = $_GET['view'] ?? 'catalogo';
-if ($vista === 'social') {
+if (in_array($vista, ['social', 'importacion'], true)) {
     header('Location: dashboard.php?view=catalogo');
     exit;
 }
 
 $sub_vista = $_GET['sub'] ?? '';
 $menu_apariencia_abierto = ($vista === 'apariencia' || $vista === 'blog');
-$menu_inventario_abierto = ($vista === 'catalogo');
-
-if ($vista === 'importacion') {
-    header('Location: dashboard.php?view=catalogo');
-    exit;
-}
 
 if (in_array($vista, ['distribuidores', 'pedidos'], true) && !improgyp_b2b_admin_ver_modulo()) {
     header('Location: dashboard.php?view=catalogo&msg=b2b_oculto');
@@ -401,20 +369,25 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === 'limpiar_cache') {
 require_once __DIR__ . '/admin/actions/_dispatch.php';
 
 // LÓGICA DE VISTAS
-function menuActivo($vista_actual, $menu) { 
-    return $vista_actual === $menu ? 'bg-[#1B263B]/10 text-[#1B263B] border-[#1B263B]' : 'text-slate-500 hover:bg-slate-50 hover:text-[#1B263B] border-transparent'; 
-}
-
-function menuActivoRadar(string $vista_actual): string {
-    return in_array($vista_actual, ['radar', 'inventario_fantasma'], true)
-        ? 'bg-[#1B263B]/10 text-[#1B263B] border-[#1B263B]'
-        : 'text-slate-500 hover:bg-slate-50 hover:text-[#1B263B] border-transparent';
-}
-
-function menuSubApariencia(bool $activo): string {
-    return $activo
-        ? 'bg-violet-50 text-violet-700 border-violet-400'
-        : 'border-transparent hover:bg-slate-50 text-slate-500 hover:text-violet-700';
+function menuFila(bool $activo, string $tono): array {
+    $tonos = [
+        'indigo'  => ['bg-indigo-50 text-indigo-700 border-indigo-400',  'text-indigo-500',  'hover:bg-indigo-50 hover:text-indigo-700'],
+        'sky'     => ['bg-sky-50 text-sky-700 border-sky-400',           'text-sky-500',     'hover:bg-sky-50 hover:text-sky-700'],
+        'blue'    => ['bg-blue-50 text-blue-700 border-blue-400',        'text-blue-500',    'hover:bg-blue-50 hover:text-blue-700'],
+        'amber'   => ['bg-amber-50 text-amber-700 border-amber-400',     'text-amber-500',   'hover:bg-amber-50 hover:text-amber-700'],
+        'fuchsia' => ['bg-fuchsia-50 text-fuchsia-700 border-fuchsia-400','text-fuchsia-500', 'hover:bg-fuchsia-50 hover:text-fuchsia-700'],
+        'emerald' => ['bg-emerald-50 text-emerald-700 border-emerald-400','text-emerald-500', 'hover:bg-emerald-50 hover:text-emerald-700'],
+        'violet'  => ['bg-violet-50 text-violet-700 border-violet-400',  'text-violet-500',  'hover:bg-violet-50 hover:text-violet-700'],
+        'orange'  => ['bg-orange-50 text-orange-700 border-orange-400',  'text-orange-500',  'hover:bg-orange-50 hover:text-orange-700'],
+        'rose'    => ['bg-rose-50 text-rose-700 border-rose-400',        'text-rose-500',    'hover:bg-rose-50 hover:text-rose-700'],
+        'cyan'    => ['bg-cyan-50 text-cyan-700 border-cyan-400',        'text-cyan-500',    'hover:bg-cyan-50 hover:text-cyan-700'],
+        'teal'    => ['bg-teal-50 text-teal-700 border-teal-400',        'text-teal-500',    'hover:bg-teal-50 hover:text-teal-700'],
+    ];
+    [$on, $icono, $hover] = $tonos[$tono];
+    return [
+        'row' => $activo ? $on : ('nav-idle border-transparent ' . $hover),
+        'icono' => $icono,
+    ];
 }
 
 // Obtener categorías centralizadas de la DB
@@ -457,20 +430,29 @@ elseif ($vista === 'radar') {
     require_once __DIR__ . '/lib/radar_helpers.php';
     $periodo = improgyp_radar_periodo_valido($_GET['periodo'] ?? '7d');
     extract(improgyp_radar_load($pdo, $periodo), EXTR_OVERWRITE);
+    $radar_q = trim((string) ($_GET['q'] ?? ''));
+    $radar_q_total = 0;
+    if ($radar_q !== '') {
+        $radarBusqueda = improgyp_productos_fantasma_fetch($pdo, 20, 0, $radar_q, $periodo);
+        $productos_fantasma = $radarBusqueda['items'];
+        $radar_q_total = $radarBusqueda['total'];
+    }
 }
 elseif ($vista === 'inventario_fantasma') {
     require_once __DIR__ . '/lib/radar_helpers.php';
+    $periodo = improgyp_radar_periodo_valido($_GET['periodo'] ?? '7d');
     $fantasma_q = trim((string) ($_GET['q'] ?? ''));
     $fantasma_page = max(1, (int) ($_GET['page'] ?? 1));
     $fantasma_per_page = IMPROGYP_FANTASMA_PAGE_SIZE;
     $fantasma_offset = ($fantasma_page - 1) * $fantasma_per_page;
-    $fantasmaPack = improgyp_productos_fantasma_fetch($pdo, $fantasma_per_page, $fantasma_offset, $fantasma_q);
+    $fantasmaPack = improgyp_productos_fantasma_fetch($pdo, $fantasma_per_page, $fantasma_offset, $fantasma_q, $periodo);
     $productos_fantasma = $fantasmaPack['items'];
     $productos_fantasma_total = $fantasmaPack['total'];
     $fantasma_pages = max(1, (int) ceil($productos_fantasma_total / $fantasma_per_page));
     if ($fantasma_page > $fantasma_pages && $productos_fantasma_total > 0) {
         header('Location: dashboard.php?' . http_build_query([
             'view' => 'inventario_fantasma',
+            'periodo' => $periodo,
             'page' => $fantasma_pages,
             'q' => $fantasma_q,
         ]));
@@ -680,14 +662,17 @@ function extraerTextos($html) {
             align-items: center;
             justify-content: space-between;
             width: 100%;
-            padding: 0.5rem 1rem;
+            padding: 0.75rem 1rem;
             border-radius: 0.5rem;
             border: none;
             background: transparent;
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 500;
             cursor: pointer;
             transition: background 0.15s, color 0.15s;
         }
-        .nav-collapse-trigger:hover { background: #f8fafc; }
+        .nav-collapse-trigger:hover { background: #f8fafc; color: #1B263B; }
         .nav-collapse.is-open .nav-collapse-chevron { transform: rotate(180deg); }
         .nav-collapse-chevron {
             color: #94a3b8;
@@ -709,15 +694,8 @@ function extraerTextos($html) {
             min-height: 0;
             padding-top: 0.125rem;
         }
-        .nav-collapse[data-nav-collapse="improgyp_nav_apariencia"].is-open .nav-collapse-trigger {
-            color: #6d28d9;
-        }
-        .nav-collapse[data-nav-collapse="improgyp_nav_inventario"].is-open .nav-collapse-trigger {
-            color: #1B263B;
-        }
-        .nav-collapse[data-nav-collapse="improgyp_nav_inventario"].is-open .nav-collapse-trigger span {
-            color: #1B263B;
-        }
+        .nav-collapse-panel-inner a { margin-left: 18px; }
+        a.nav-idle { color: #64748b; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-700 font-sans flex h-screen overflow-hidden selection:bg-[#1B263B] selection:text-white">
@@ -728,89 +706,93 @@ function extraerTextos($html) {
         </div>
         <nav class="p-4 flex flex-col gap-2 flex-1 overflow-y-auto custom-scrollbar">
             <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-4 mt-2 mb-1">Público (B2C)</p>
-            <a href="?view=radar" class="<?= menuActivoRadar($vista) ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
-                <i class="fa-solid fa-chart-pie w-4"></i> Radar de Ventas
+            <?php $fila = menuFila(in_array($vista, ['radar', 'inventario_fantasma'], true), 'indigo'); ?>
+            <a href="?view=radar" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
+                <i class="fa-solid fa-chart-pie w-4 <?= $fila['icono'] ?>"></i> Radar de ventas
             </a>
-            <a href="?view=pedidos_publicos" class="<?= menuActivo($vista, 'pedidos_publicos') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
-                <i class="fa-solid fa-cart-shopping w-4 text-[#1B263B]"></i> Pedidos Públicos <span class="text-[9px] bg-[#1B263B]/20 text-[#1B263B] px-1.5 py-0.5 rounded ml-auto">IA</span>
+            <?php $fila = menuFila($vista === 'pedidos_publicos', 'sky'); ?>
+            <a href="?view=pedidos_publicos" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
+                <i class="fa-solid fa-cart-shopping w-4 <?= $fila['icono'] ?>"></i> Pedidos públicos <span class="text-[9px] bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded ml-auto">IA</span>
             </a>
-            <div class="nav-collapse<?= $menu_inventario_abierto ? ' is-open' : '' ?>" data-nav-collapse="improgyp_nav_inventario">
-                <button type="button" class="nav-collapse-trigger" aria-expanded="<?= $menu_inventario_abierto ? 'true' : 'false' ?>" aria-controls="nav-panel-inventario">
-                    <span class="flex items-center gap-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-                        <i class="fa-solid fa-boxes-stacked w-4 text-[#1B263B] text-sm normal-case"></i>
-                        Inventario Web
-                    </span>
-                    <i class="fa-solid fa-chevron-down nav-collapse-chevron" aria-hidden="true"></i>
-                </button>
-                <div id="nav-panel-inventario" class="nav-collapse-panel">
-                    <div class="nav-collapse-panel-inner">
-                        <a href="?view=catalogo" class="<?= menuSubApariencia($vista === 'catalogo') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
-                            <i class="fa-solid fa-list w-4 text-[#1B263B]"></i> Productos
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <a href="?view=ads" class="<?= menuActivo($vista, 'ads') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
-                <i class="fa-solid fa-bullhorn w-4"></i> Gestor de Pautas
+            <?php $fila = menuFila($vista === 'catalogo', 'blue'); ?>
+            <a href="?view=catalogo" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
+                <i class="fa-solid fa-boxes-stacked w-4 <?= $fila['icono'] ?>"></i> Productos
             </a>
-            <a href="?view=marketing" class="<?= menuActivo($vista, 'marketing') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
-                <i class="fa-solid fa-wand-magic-sparkles w-4"></i> Marketing IA
+            <?php $fila = menuFila($vista === 'ads', 'amber'); ?>
+            <a href="?view=ads" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
+                <i class="fa-solid fa-bullhorn w-4 <?= $fila['icono'] ?>"></i> Gestor de pautas
             </a>
-            <a href="?view=seo" class="<?= menuActivo($vista, 'seo') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
-                <i class="fa-solid fa-magnifying-glass-chart w-4"></i> SEO Dinámico
+            <?php $fila = menuFila($vista === 'marketing', 'fuchsia'); ?>
+            <a href="?view=marketing" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
+                <i class="fa-solid fa-wand-magic-sparkles w-4 <?= $fila['icono'] ?>"></i> Marketing IA
             </a>
-            <div class="nav-collapse mt-6<?= $menu_apariencia_abierto ? ' is-open' : '' ?>" data-nav-collapse="improgyp_nav_apariencia">
+            <?php $fila = menuFila($vista === 'seo', 'emerald'); ?>
+            <a href="?view=seo" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
+                <i class="fa-solid fa-magnifying-glass-chart w-4 <?= $fila['icono'] ?>"></i> SEO dinámico
+            </a>
+            <div class="nav-collapse<?= $menu_apariencia_abierto ? ' is-open' : '' ?>" data-nav-collapse="improgyp_nav_apariencia">
                 <button type="button" class="nav-collapse-trigger" aria-expanded="<?= $menu_apariencia_abierto ? 'true' : 'false' ?>" aria-controls="nav-panel-apariencia">
-                    <span class="flex items-center gap-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-                        <i class="fa-solid fa-palette w-4 text-violet-500 text-sm normal-case"></i>
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-palette w-4 text-violet-500"></i>
                         Apariencia web
                     </span>
                     <i class="fa-solid fa-chevron-down nav-collapse-chevron" aria-hidden="true"></i>
                 </button>
                 <div id="nav-panel-apariencia" class="nav-collapse-panel">
                     <div class="nav-collapse-panel-inner">
-                        <a href="?view=apariencia&sub=home" class="<?= menuSubApariencia($vista === 'apariencia' && in_array($sub_vista, ['home', 'portada', 'secciones'], true)) ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
-                            <i class="fa-solid fa-house-chimney w-4 text-violet-500"></i> Editor del Home
+                        <?php $fila = menuFila($vista === 'apariencia' && in_array($sub_vista, ['home', 'portada', 'secciones'], true), 'violet'); ?>
+                        <a href="?view=apariencia&sub=home" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
+                            <i class="fa-solid fa-house-chimney w-4 <?= $fila['icono'] ?>"></i> Editor del home
                         </a>
-                        <a href="?view=apariencia&sub=megamenu" class="<?= menuSubApariencia($vista === 'apariencia' && $sub_vista === 'megamenu') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
-                            <i class="fa-solid fa-bars-staggered w-4 text-violet-500"></i> Megamenú B2C
+                        <?php $fila = menuFila($vista === 'apariencia' && $sub_vista === 'megamenu', 'violet'); ?>
+                        <a href="?view=apariencia&sub=megamenu" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
+                            <i class="fa-solid fa-bars-staggered w-4 <?= $fila['icono'] ?>"></i> Megamenú B2C
                         </a>
-                        <a href="?view=apariencia&sub=blog" class="<?= menuSubApariencia($vista === 'apariencia' && $sub_vista === 'blog') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
-                            <i class="fa-solid fa-square-rss w-4 text-orange-400"></i> Apariencia Blog
+                        <?php $fila = menuFila($vista === 'apariencia' && $sub_vista === 'blog', 'orange'); ?>
+                        <a href="?view=apariencia&sub=blog" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
+                            <i class="fa-solid fa-square-rss w-4 <?= $fila['icono'] ?>"></i> Apariencia blog
                         </a>
-                        <a href="?view=apariencia&sub=redes" class="<?= menuSubApariencia($vista === 'apariencia' && $sub_vista === 'redes') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
-                            <i class="fa-solid fa-share-nodes w-4 text-violet-500"></i> Redes sociales
+                        <?php $fila = menuFila($vista === 'apariencia' && $sub_vista === 'redes', 'rose'); ?>
+                        <a href="?view=apariencia&sub=redes" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
+                            <i class="fa-solid fa-share-nodes w-4 <?= $fila['icono'] ?>"></i> Redes sociales
                         </a>
-                        <a href="?view=blog" class="<?= menuActivo($vista, 'blog') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
-                            <i class="fa-solid fa-pen-nib w-4 text-orange-500"></i> Gestor de Blog
+                        <?php $fila = menuFila($vista === 'blog', 'orange'); ?>
+                        <a href="?view=blog" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
+                            <i class="fa-solid fa-pen-nib w-4 <?= $fila['icono'] ?>"></i> Gestor de blog
                         </a>
                     </div>
                 </div>
             </div>
-            <a href="?view=locales" class="<?= menuActivo($vista, 'locales') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
-                <i class="fa-solid fa-map-location-dot w-4 text-indigo-500"></i> Red de Sucursales
+            <?php $fila = menuFila($vista === 'locales', 'cyan'); ?>
+            <a href="?view=locales" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
+                <i class="fa-solid fa-map-location-dot w-4 <?= $fila['icono'] ?>"></i> Red de sucursales
             </a>
             
             <?php if (improgyp_b2b_admin_ver_modulo()): ?>
             <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-4 mt-6 mb-1">Mayoristas (B2B)<?php if (!improgyp_b2b_publico_activo()): ?> <span class="text-amber-500">· OFF</span><?php endif; ?></p>
-            <a href="?view=distribuidores" class="<?= menuActivo($vista, 'distribuidores') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
-                <i class="fa-solid fa-users-gear w-4"></i> Clientes VIP
+            <?php $fila = menuFila($vista === 'distribuidores', 'emerald'); ?>
+            <a href="?view=distribuidores" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
+                <i class="fa-solid fa-users-gear w-4 <?= $fila['icono'] ?>"></i> Clientes VIP
             </a>
-            <a href="?view=pedidos" class="<?= menuActivo($vista, 'pedidos') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
-                <i class="fa-solid fa-file-invoice-dollar w-4 text-[#1B263B]"></i> Pedidos B2B <span class="text-[9px] bg-[#1B263B]/20 text-[#1B263B] px-1.5 py-0.5 rounded ml-auto">NUEVO</span>
+            <?php $fila = menuFila($vista === 'pedidos', 'sky'); ?>
+            <a href="?view=pedidos" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 text-sm transition-colors">
+                <i class="fa-solid fa-file-invoice-dollar w-4 <?= $fila['icono'] ?>"></i> Pedidos B2B <span class="text-[9px] uppercase bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded ml-auto">Nuevo</span>
             </a>
             <?php endif; ?>
             
             <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1 px-4 mt-6">Sala de Máquinas</p>
-            <a href="?view=sistema" class="<?= menuActivo($vista, 'sistema') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 transition-colors text-sm">
-                <i class="fa-solid fa-toggle-on w-4"></i> Estado del Sistema
+            <?php $fila = menuFila($vista === 'sistema', 'teal'); ?>
+            <a href="?view=sistema" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 transition-colors text-sm">
+                <i class="fa-solid fa-toggle-on w-4 <?= $fila['icono'] ?>"></i> Estado del sistema
             </a>
-            <a href="?view=ayuda" class="<?= menuActivo($vista, 'ayuda') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 transition-colors text-sm text-indigo-600 font-black">
-                <i class="fa-solid fa-book-open-reader w-4"></i> Documentación <span class="text-[9px] bg-indigo-50 text-indigo-500 px-1.5 py-0.5 rounded ml-auto">AYUDA</span>
+            <?php $fila = menuFila($vista === 'ayuda', 'indigo'); ?>
+            <a href="?view=ayuda" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 transition-colors text-sm">
+                <i class="fa-solid fa-book-open-reader w-4 <?= $fila['icono'] ?>"></i> Documentación <span class="text-[9px] uppercase bg-indigo-50 text-indigo-600 px-1.5 py-0.5 rounded ml-auto">Ayuda</span>
             </a>
             <?php if (isset($_SESSION['admin_rol']) && $_SESSION['admin_rol'] === 'master'): ?>
-                <a href="?view=usuarios" class="<?= menuActivo($vista, 'usuarios') ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 transition-colors text-sm border-amber-400/30">
-                    <i class="fa-solid fa-user-shield w-4 text-amber-500"></i> Gestión de Usuarios
+                <?php $fila = menuFila($vista === 'usuarios', 'amber'); ?>
+                <a href="?view=usuarios" class="<?= $fila['row'] ?> px-4 py-3 rounded-lg font-medium border-l-2 flex items-center gap-3 transition-colors text-sm">
+                    <i class="fa-solid fa-user-shield w-4 <?= $fila['icono'] ?>"></i> Gestión de usuarios
                 </a>
             <?php endif; ?>
         </nav>

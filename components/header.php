@@ -12,7 +12,8 @@ if (file_exists($header_config_path)) {
     $header_data = json_decode(file_get_contents($header_config_path), true) ?? [];
 }
 
-$megamenu_divisions = improgyp_normalize_megamenu($header_data['megamenu'] ?? null);
+$megamenu_layout = (($header_data['megamenu_layout'] ?? '') === 'columnas') ? 'columnas' : 'divisiones';
+$megamenu_divisions = improgyp_megamenu_activo();
 $megamenu_js_map = improgyp_megamenu_js_map($megamenu_divisions);
 $megamenu_first_id = $megamenu_divisions[0]['id'] ?? 'drywall';
 
@@ -99,11 +100,18 @@ $logo_href = 'index.php';
     }
     @media (min-width: 768px) {
         .mega-menu-panel {
-        position: absolute;
+            position: absolute;
             top: 0;
-        left: 0;
-            right: 0;
+            left: 0;
+            right: auto;
+            width: max-content;
+            max-width: 100%;
             border-radius: 28px;
+        }
+        .mega-menu-panel.mega-layout-columnas,
+        .mega-menu-panel.mega-panel-ancho {
+            right: 0;
+            width: auto;
         }
     }
     @media (max-width: 767px) {
@@ -136,8 +144,11 @@ $logo_href = 'index.php';
     @media (min-width: 768px) {
         .mega-menu-scroll { flex: none; overflow: visible; }
         .mega-menu-body {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: 320px minmax(220px, 340px) 300px;
             min-height: 440px;
+        }
+        .mega-menu-body.mega-body-dos-listas {
+            grid-template-columns: 320px minmax(0, 1fr) minmax(0, 1fr) 300px;
         }
     }
     .sidebar-tab.active {
@@ -147,6 +158,12 @@ $logo_href = 'index.php';
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
     }
     .submenu-item { display: block; padding: 4px 0; text-decoration: none; }
+    #megamenu-content-container.mega-centro-doble {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 2rem;
+        align-items: start;
+    }
     .mega-site-footer {
         flex-shrink: 0;
         border-top: 1px solid rgba(226, 232, 240, 0.9);
@@ -174,14 +191,38 @@ $logo_href = 'index.php';
         .mega-accordion-trigger {
             width: 100%;
             text-align: left;
-            padding: 0.875rem 0.25rem;
+            padding: 0.35rem 0.25rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 0.5rem;
             background: transparent;
             border: none;
+            color: inherit;
+        }
+        .mega-acc-open,
+        .mega-acc-chevron-btn {
+            background: transparent;
+            border: none;
+            color: inherit;
+            font: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
             cursor: pointer;
+        }
+        .mega-acc-open {
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+            padding: 0.5rem 0;
+        }
+        .mega-acc-chevron-btn {
+            width: 2.25rem;
+            height: 2.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
         .mega-accordion-trigger .mega-acc-chevron {
             transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -214,9 +255,79 @@ $logo_href = 'index.php';
         }
         .mega-col-aside { border-left: none !important; }
     }
+    .mega-columnas-desktop,
+    .mega-columnas-ayuda { display: none; }
     @media (min-width: 768px) {
         .mega-accordion-mobile { display: none !important; }
         .mega-aside-mobile { display: none !important; }
+    }
+    @media (min-width: 768px) {
+        .mega-layout-columnas .mega-sidebar-desktop,
+        .mega-layout-columnas #megamenu-content-container,
+        .mega-layout-columnas .mega-col-aside {
+            display: none !important;
+        }
+        .mega-layout-columnas .mega-menu-body {
+            display: block;
+            min-height: 0;
+        }
+        .mega-layout-columnas .mega-columnas-desktop {
+            display: block;
+            padding: 1.5rem 1.35rem 1.1rem;
+        }
+        .mega-layout-columnas .mega-columnas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.35rem 1.75rem;
+        }
+    }
+    @media (min-width: 1280px) {
+        .mega-layout-columnas .mega-columnas-desktop {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 232px;
+            gap: 1.25rem;
+            align-items: start;
+        }
+        .mega-layout-columnas .mega-columnas-grid {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 1rem 1.15rem;
+        }
+    }
+    .mega-col-title {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.4rem;
+        margin: 0 0 0.7rem;
+        padding-bottom: 0.45rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: -0.01em;
+        line-height: 1.25;
+        color: #1B263B;
+    }
+    .mega-col-title i { font-size: 13px; margin-top: 1px; }
+    .mega-col-link {
+        display: block;
+        padding: 0.34rem 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: #64748b;
+        text-decoration: none;
+        transition: color 0.15s ease;
+    }
+    .mega-col-link:hover { color: #0E75AE; }
+    .mega-columnas-aside { display: none; }
+    @media (min-width: 768px) {
+        .mega-layout-columnas .mega-columnas-aside {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+    }
+    @media (min-width: 1280px) {
+        .mega-layout-columnas .mega-columnas-aside { margin-top: 0; }
     }
     [data-mega-trigger].is-mega-open {
         border-color: rgba(14, 117, 174, 0.55);
@@ -225,7 +336,8 @@ $logo_href = 'index.php';
         box-shadow: 0 0 0 1px rgba(14, 117, 174, 0.15);
     }
     [data-mega-trigger]:focus-visible,
-    .mega-accordion-trigger:focus-visible,
+    .mega-acc-open:focus-visible,
+    .mega-acc-chevron-btn:focus-visible,
     .sidebar-tab-btn:focus-visible {
         outline: 2px solid #0E75AE;
         outline-offset: 2px;
@@ -332,7 +444,7 @@ $logo_href = 'index.php';
                     </svg>
                 </button>
 
-                <a href="<?= htmlspecialchars(improgyp_publico_href('calculadora/')) ?>" class="nav-tool" title="Calculadora técnica" aria-label="Abrir calculadora técnica">
+                <a href="<?= htmlspecialchars(improgyp_publico_href('calculadoraprovind/')) ?>" class="nav-tool" title="Calculadora técnica" aria-label="Abrir calculadora técnica">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="5" y="3" width="14" height="18" rx="2.25"></rect>
                         <path d="M8 7.25h8"></path>
@@ -386,7 +498,7 @@ $logo_href = 'index.php';
 <div class="improgyp-mega-shell" id="improgyp-mega-shell" aria-hidden="true">
     <div id="mega-menu-backdrop" aria-hidden="true"></div>
 
-    <div id="improgyp-mega-menu" class="mega-menu-panel improgyp-mega-closed bg-white/95 backdrop-blur-3xl" role="dialog" aria-modal="true" aria-labelledby="improgyp-mega-menu-title" aria-hidden="true">
+    <div id="improgyp-mega-menu" class="mega-menu-panel improgyp-mega-closed bg-white/95 backdrop-blur-3xl<?= $megamenu_layout === 'columnas' ? ' mega-layout-columnas' : '' ?>" role="dialog" aria-modal="true" aria-labelledby="improgyp-mega-menu-title" aria-hidden="true">
             <div class="md:hidden flex shrink-0 items-center justify-between px-4 py-3 border-b border-slate-100 bg-white/90 z-10">
                 <span id="improgyp-mega-menu-title" class="text-[13px] font-black text-[#1B263B] uppercase tracking-widest">Explorar Divisiones</span>
                 <button type="button" onclick="window.hideMegaMenu()" class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-500" aria-label="Cerrar menú">
@@ -396,12 +508,53 @@ $logo_href = 'index.php';
 
             <div class="mega-menu-scroll custom-scrollbar">
                 <div class="mega-menu-body">
+                    <?php if ($megamenu_layout === 'columnas'): ?>
+                    <div class="mega-columnas-desktop">
+                        <div class="mega-columnas-grid">
+                        <?php foreach ($megamenu_divisions as $mdiv):
+                            $ciconRaw = $mdiv['icon'] ?? 'fa-tag';
+                            $cicon = preg_match('/^fa-[a-z0-9\-]+$/i', $ciconRaw) ? $ciconRaw : 'fa-tag';
+                            $ccolor = $mdiv['iconColor'] ?? 'text-slate-400';
+                        ?>
+                        <div>
+                            <h3 class="mega-col-title"><i class="fa-solid <?= htmlspecialchars($cicon, ENT_QUOTES, 'UTF-8') ?> <?= htmlspecialchars($ccolor, ENT_QUOTES, 'UTF-8') ?>"></i><span><?= htmlspecialchars($mdiv['title'], ENT_QUOTES, 'UTF-8') ?></span></h3>
+                            <ul>
+                                <?php foreach (array_merge($mdiv['linksLeft'] ?? [], $mdiv['linksRight'] ?? []) as $link):
+                                    $lname = (string) ($link['name'] ?? '');
+                                    $lval = (string) ($link['linkValue'] ?? $lname);
+                                    $ltype = (($link['linkType'] ?? '') === 'search') ? 'search' : 'category';
+                                ?>
+                                <li><a href="<?= htmlspecialchars(improgyp_megamenu_link_href($link)) ?>" class="mega-col-link" data-link-type="<?= $ltype ?>" data-link-value="<?= htmlspecialchars($lval, ENT_QUOTES, 'UTF-8') ?>" onclick="window.filterMegaMenuLinkFromEl(this, event)"><?= htmlspecialchars($lname) ?></a></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                        <?php endforeach; ?>
+                        </div>
+                        <aside class="mega-columnas-aside">
+                            <div class="p-4 bg-[#0E75AE]/5 border border-[#0E75AE]/10 rounded-2xl">
+                                <p class="text-[11px] font-black text-[#0E75AE] uppercase tracking-widest leading-none mb-1"><i class="fa-solid fa-compass-drafting mr-1"></i> Asesoría en proyectos</p>
+                                <h5 class="text-[13px] font-bold text-[#1B263B] leading-tight">¿Necesitas ayuda técnica o una cotización a medida para tu obra?</h5>
+                            </div>
+                            <a href="https://wa.me/593991754887?text=Hola%20IMPROGYP%2C%20necesito%20asesor%C3%ADa%20t%C3%A9cnica" target="_blank" rel="noopener" class="flex items-center justify-between w-full p-3 rounded-xl border border-slate-200 bg-white hover:border-emerald-500 hover:bg-emerald-500/5 transition-all text-left group">
+                                <span class="text-[12px] font-black text-slate-600 uppercase tracking-wider group-hover:text-emerald-600"><i class="fa-brands fa-whatsapp text-emerald-500 text-sm mr-2"></i> Asesor en línea</span>
+                                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 group-hover:text-emerald-500"></i>
+                            </a>
+                            <button type="button" onclick="typeof abrirModalLocales==='function'&&abrirModalLocales(); window.hideMegaMenu();" class="flex items-center justify-between w-full p-3 rounded-xl border border-slate-200 bg-white hover:border-[#0E75AE] hover:bg-[#0E75AE]/5 transition-all text-left group">
+                                <span class="text-[12px] font-black text-slate-600 uppercase tracking-wider group-hover:text-[#0E75AE]"><i class="fa-solid fa-map-location-dot text-[#0E75AE] text-sm mr-2"></i> Nuestras sucursales</span>
+                                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 group-hover:text-[#0E75AE]"></i>
+                            </button>
+                            <?php if ($b2b_publico_tienda): ?>
+                            <a href="<?= htmlspecialchars(improgyp_publico_href('b2b/')) ?>" class="inline-flex items-center justify-center w-full py-2.5 bg-[#1B263B] hover:bg-[#0E75AE] text-white font-black rounded-xl uppercase tracking-widest text-[10px] transition-all">Portal B2B <i class="fa-solid fa-arrow-right-to-bracket ml-1.5"></i></a>
+                            <?php endif; ?>
+                        </aside>
+                    </div>
+                    <?php endif; ?>
                     <!-- Móvil: acordeón -->
                     <div class="mega-accordion-mobile md:hidden" role="region" aria-label="Catálogo">
                         <a href="productos.php" onclick="typeof window.hideMegaMenu==='function'&&window.hideMegaMenu()" class="inline-flex items-center gap-2 text-[15px] font-black text-[#1B263B] uppercase tracking-wider mb-1 ml-1 hover:text-[#0E75AE] transition-all">
                             Ver catálogo total <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
                         </a>
-                        <p class="text-[10px] text-slate-400 font-medium mb-2 ml-1">Toca una división para ver categorías <i class="fa-solid fa-chevron-right text-[8px] opacity-60" aria-hidden="true"></i></p>
+                        <p class="text-[10px] text-slate-400 font-medium mb-2 ml-1">Toca una división para ver sus categorías.</p>
                         <?php foreach ($megamenu_divisions as $mi => $mdiv):
                             $mid = htmlspecialchars($mdiv['id'], ENT_QUOTES, 'UTF-8');
                             $mtitle = htmlspecialchars($mdiv['title'], ENT_QUOTES, 'UTF-8');
@@ -413,13 +566,17 @@ $logo_href = 'index.php';
                             $accExpanded = 'false';
                         ?>
                         <div class="mega-accordion-item<?= $accOpen ?>" data-division-id="<?= $mid ?>">
-                            <button type="button" class="mega-accordion-trigger text-sm font-black text-slate-600 uppercase tracking-wide" id="mega-acc-trigger-<?= $mid ?>" aria-expanded="<?= $accExpanded ?>" aria-controls="mega-panel-<?= $mid ?>" onclick="window.toggleMegaAccordion('<?= $mid ?>', event)">
-                                <span class="flex items-center gap-2.5 min-w-0">
-                                    <i class="fa-solid <?= $micon ?> text-[15px] <?= $mcolor ?> shrink-0"></i>
-                                    <span class="truncate"><?= $mtitle ?></span>
-                                </span>
-                                <i class="fa-solid fa-chevron-right mega-acc-chevron shrink-0" aria-hidden="true"></i>
-                </button>
+                            <div class="mega-accordion-trigger text-sm font-black text-slate-600 uppercase tracking-wide" id="mega-acc-trigger-<?= $mid ?>">
+                                <button type="button" class="mega-acc-open" onclick="window.activarDivision('<?= $mid ?>', event)">
+                                    <span class="flex items-center gap-2.5 min-w-0">
+                                        <i class="fa-solid <?= $micon ?> text-[15px] <?= $mcolor ?> shrink-0"></i>
+                                        <span class="truncate"><?= $mtitle ?></span>
+                                    </span>
+                                </button>
+                                <button type="button" class="mega-acc-chevron-btn" aria-expanded="<?= $accExpanded ?>" aria-controls="mega-panel-<?= $mid ?>" aria-label="Ver categorías de <?= $mtitle ?>" onclick="window.toggleMegaAccordion('<?= $mid ?>', event)">
+                                    <i class="fa-solid fa-chevron-right mega-acc-chevron shrink-0" aria-hidden="true"></i>
+                                </button>
+                            </div>
                             <div class="mega-accordion-panel" id="mega-panel-<?= $mid ?>" role="region" aria-labelledby="mega-acc-trigger-<?= $mid ?>">
                                 <div class="mega-accordion-panel-inner" data-panel-content="<?= $mid ?>"></div>
             </div>
@@ -441,14 +598,14 @@ $logo_href = 'index.php';
                             $mcolor = htmlspecialchars($mdiv['iconColor'] ?? 'text-slate-400', ENT_QUOTES, 'UTF-8');
                             $activeClass = ($mi === 0) ? ' active' : '';
                         ?>
-                        <button type="button" onmouseover="window.showCategoryContent('<?= $mid ?>')" onclick="window.showCategoryContent('<?= $mid ?>')" class="sidebar-tab w-full text-left px-4 py-3 md:py-3.5 rounded-xl text-sm font-black text-slate-500 flex items-center justify-between sidebar-tab-btn hybrid-tab<?= $activeClass ?>" id="tab-<?= $mid ?>">
+                        <button type="button" onmouseover="window.showCategoryContent('<?= $mid ?>')" onclick="window.activarDivision('<?= $mid ?>', event)" class="sidebar-tab w-full text-left px-4 py-3 md:py-3.5 rounded-xl text-sm font-black text-slate-500 flex items-center justify-between sidebar-tab-btn hybrid-tab<?= $activeClass ?>" id="tab-<?= $mid ?>">
                             <span class="flex items-center gap-2.5"><i class="fa-solid <?= $micon ?> text-[15px] <?= $mcolor ?>"></i> <?= $mtitle ?></span>
                             <i class="fa-solid fa-chevron-right text-[8px] opacity-60"></i>
                         </button>
                         <?php endforeach; ?>
         </div>
 
-                    <div class="hidden md:grid md:col-span-2 p-4 md:p-8 grid-cols-1 md:grid-cols-2 gap-5 md:gap-8" id="megamenu-content-container"></div>
+                    <div class="hidden md:block p-4 md:p-8" id="megamenu-content-container"></div>
 
                     <!-- Col 4 asistencia -->
                     <div class="mega-col-aside bg-slate-50/40 p-0 md:p-6 border-l border-slate-100 flex flex-col md:justify-between md:gap-5 max-md:border-l-0">
@@ -536,7 +693,9 @@ $logo_href = 'index.php';
 <script>
 const categoryDivisionMap = <?= json_encode($megamenu_js_map, JSON_UNESCAPED_UNICODE) ?>;
 window.categoryDivisionMap = categoryDivisionMap;
-const megamenuFirstId = <?= json_encode($megamenu_first_id) ?>;
+window.megamenuFirstId = <?= json_encode($megamenu_first_id) ?>;
+window.improgypDivisionesListas = false;
+window.improgypAliasDivision = {};
 
 window.improgypIndiceDivisiones = function () {
     const map = window.categoryDivisionMap || {};
@@ -612,11 +771,47 @@ window.improgypRelacionadosDivision = function (lista, prod, clave) {
     const key = typeof clave === 'function' ? clave : function (p) { return (p && (p.codigo || p.nombre)) || ''; };
     const cat = prod && prod.categoria ? prod.categoria : '';
     const parejas = window.improgypParejasKit[cat] || [];
-    const otros = (lista || []).filter((p) => key(p) !== key(prod));
-    const mezclar = (arr) => arr.slice().sort(() => 0.5 - Math.random());
-    const dePareja = mezclar(otros.filter((p) => parejas.indexOf(p.categoria) !== -1));
-    const misma = mezclar(otros.filter((p) => p.categoria === cat));
-    return dePareja.concat(misma).slice(0, 2);
+    if (!prod || !parejas.length) return [];
+    const norm = function (s) {
+        return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    };
+    const origen = norm((prod.nombre || '') + ' ' + cat);
+    const puentes = [
+        { cuando: ['taladro'], busca: ['taladro', 'broca', 'percutor'] },
+        { cuando: ['bateria', 'inalambric'], busca: ['bateria', 'cargador'] },
+        { cuando: ['lijadora', 'lija'], busca: ['lijadora', 'lija'] },
+        { cuando: ['amoladora', 'pulidora'], busca: ['amoladora', 'desbaste', 'flap', 'disco de corte', 'disco corte'] },
+        { cuando: ['atornillador'], busca: ['atornillador', 'tornillo'] },
+        { cuando: ['clavadora'], busca: ['clavadora', 'clavo'] },
+        { cuando: ['cinta'], busca: ['cinta'] },
+        { cuando: ['aplicador'], busca: ['cinta de papel', 'cinta papel', 'cinta malla', 'cinta velo'] },
+        { cuando: ['pulveriz'], busca: ['pulveriz'] },
+        { cuando: ['silicon', 'calafateo'], busca: ['silicon'] },
+        { cuando: ['sierra', 'tronzadora', 'cortador', 'cortadora'], busca: ['disco de corte', 'disco corte', 'sierra'] },
+        { cuando: ['estilete'], busca: ['estilete'] },
+        { cuando: ['laser'], busca: ['laser'] }
+    ];
+    const busca = [];
+    puentes.forEach(function (puente) {
+        if (!puente.cuando.some(function (w) { return origen.indexOf(w) !== -1; })) return;
+        puente.busca.forEach(function (w) { if (busca.indexOf(w) === -1) busca.push(w); });
+    });
+    if (!busca.length) return [];
+    const puntaje = function (nombre) {
+        let n = 0;
+        busca.forEach(function (w) {
+            if (nombre.indexOf(w) === -1) return;
+            n += (w === 'bateria' || w === 'cargador') ? 1 : 2;
+        });
+        return n;
+    };
+    return (lista || []).filter(function (p) {
+        return key(p) !== key(prod) && parejas.indexOf(p.categoria) !== -1 && puntaje(norm(p.nombre)) > 0;
+    }).sort(function (a, b) {
+        const d = puntaje(norm(b.nombre)) - puntaje(norm(a.nombre));
+        if (d) return d;
+        return norm(a.nombre).localeCompare(norm(b.nombre), 'es');
+    }).slice(0, 2);
 };
 const isLanding = <?= $is_shop ? 'false' : 'true' ?>;
 const MEGA_LAST_DIV_KEY = 'improgyp_mega_last_div';
@@ -625,31 +820,62 @@ function isMegaMenuMobile() {
     return window.matchMedia('(max-width: 767px)').matches;
 }
 
+const MEGA_DOS_COLUMNAS_DESDE = 9;
+
+function enlacesVisiblesDivision(mapping) {
+    const links = [].concat(mapping.linksLeft || mapping.catsLeft || [], mapping.linksRight || mapping.catsRight || []);
+    return links.map(item => {
+        if (typeof item === 'string') return { name: item, linkType: 'category', linkValue: item };
+        return item || {};
+    }).filter(item => String(item.name || item.linkValue || '').trim().toLowerCase() !== 'nuevo enlace');
+}
+
+function enlaceDirectoDivision(catId) {
+    const mapping = (window.categoryDivisionMap || {})[catId];
+    if (!mapping) return null;
+    const links = enlacesVisiblesDivision(mapping);
+    if (links.length !== 1) return null;
+    const item = links[0];
+    const name = String(item.name || item.linkValue || '').trim().toLowerCase();
+    const title = String(mapping.title || '').trim().toLowerCase();
+    if (!name || name !== title) return null;
+    return item;
+}
+
+function marcarTabDivision(catId) {
+    document.querySelectorAll('.sidebar-tab-btn').forEach(tab => tab.classList.remove('active'));
+    const activeTab = document.getElementById('tab-' + catId);
+    if (activeTab) activeTab.classList.add('active');
+}
+
 function buildCategoryContentHtml(catId) {
-    const mapping = categoryDivisionMap[catId];
-    if (!mapping) return '';
-    const renderLinks = (links) => {
-        const list = Array.isArray(links) ? links : [];
-        return list.map(item => {
-            if (typeof item === 'string') {
-                item = { name: item, linkType: 'category', linkValue: item };
-            }
-            const name = item.name || item.linkValue || '';
-            const lt = item.linkType === 'search' ? 'search' : 'category';
-            const lv = item.linkValue || name;
-            return `<li><a href="#" class="submenu-item text-[15px] font-bold text-slate-500 hover:text-[#0E75AE] transition-all" data-link-type="${lt}" data-link-value="${String(lv).replace(/"/g, '&quot;')}" onclick="window.filterMegaMenuLinkFromEl(this, event)">${name}</a></li>`;
-        }).join('');
+    const mapping = (window.categoryDivisionMap || {})[catId];
+    if (!mapping || enlaceDirectoDivision(catId)) return '';
+    const renderLinks = (links) => links.map(item => {
+        const name = item.name || item.linkValue || '';
+        const lt = item.linkType === 'search' ? 'search' : 'category';
+        const lv = item.linkValue || name;
+        return `<li><a href="#" class="submenu-item text-[15px] font-bold text-slate-500 hover:text-[#0E75AE] transition-all" data-link-type="${lt}" data-link-value="${String(lv).replace(/"/g, '&quot;')}" onclick="window.filterMegaMenuLinkFromEl(this, event)">${name}</a></li>`;
+    }).join('');
+    const bloque = (title, links) => {
+        if (!links.length) return '';
+        const heading = title
+            ? `<h5 class="text-[14px] font-black text-[#1B263B] uppercase tracking-widest pb-1 border-b border-slate-100">${title}</h5>`
+            : '';
+        return `<div class="space-y-3">${heading}<ul class="space-y-2">${renderLinks(links)}</ul></div>`;
     };
-    const linksLeft = mapping.linksLeft || mapping.catsLeft || [];
-    const linksRight = mapping.linksRight || mapping.catsRight || [];
-    return `<div class="space-y-3"><h5 class="text-[14px] font-black text-[#1B263B] uppercase tracking-widest pb-1 border-b border-slate-100">${mapping.titleLeft}</h5><ul class="space-y-2">${renderLinks(linksLeft)}</ul></div>`
-        + `<div class="space-y-3"><h5 class="text-[14px] font-black text-[#1B263B] uppercase tracking-widest pb-1 border-b border-slate-100">${mapping.titleRight}</h5><ul class="space-y-2">${renderLinks(linksRight)}</ul></div>`;
+    const links = enlacesVisiblesDivision(mapping);
+    if (links.length >= MEGA_DOS_COLUMNAS_DESDE) {
+        const mid = Math.ceil(links.length / 2);
+        return bloque('', links.slice(0, mid)) + bloque('', links.slice(mid));
+    }
+    return bloque('', links);
 }
 
 function closeMegaAccordionItem(item) {
     if (!item) return;
     const panel = item.querySelector('.mega-accordion-panel');
-    const trigger = item.querySelector('.mega-accordion-trigger');
+    const trigger = item.querySelector('.mega-acc-chevron-btn');
     item.classList.remove('is-open');
     if (trigger) trigger.setAttribute('aria-expanded', 'false');
     if (panel) {
@@ -669,7 +895,7 @@ function openMegaAccordionItem(item, catId) {
     rememberMegaDivision(catId);
     const inner = item.querySelector('[data-panel-content]');
     const panel = item.querySelector('.mega-accordion-panel');
-    const trigger = item.querySelector('.mega-accordion-trigger');
+    const trigger = item.querySelector('.mega-acc-chevron-btn');
     if (inner) inner.innerHTML = buildCategoryContentHtml(catId);
     item.classList.add('is-open');
     if (trigger) trigger.setAttribute('aria-expanded', 'true');
@@ -683,8 +909,27 @@ function openMegaAccordionItem(item, catId) {
     });
 }
 
+function activarDivision(catId, event) {
+    const directo = enlaceDirectoDivision(catId);
+    if (directo) {
+        filterMegaMenuLink(directo.linkType === 'search' ? 'search' : 'category', directo.linkValue || directo.name || '', event);
+        return;
+    }
+    if (isMegaMenuMobile()) {
+        toggleMegaAccordion(catId, event);
+        return;
+    }
+    if (event) event.preventDefault();
+    showCategoryContent(catId);
+}
+
 function toggleMegaAccordion(catId, event) {
     if (event) event.stopPropagation();
+    const directo = enlaceDirectoDivision(catId);
+    if (directo) {
+        filterMegaMenuLink(directo.linkType === 'search' ? 'search' : 'category', directo.linkValue || directo.name || '', event);
+        return;
+    }
     if (!isMegaMenuMobile()) {
         showCategoryContent(catId);
         return;
@@ -697,20 +942,38 @@ function toggleMegaAccordion(catId, event) {
 }
 
 function showCategoryContent(catId) {
-    const mapping = categoryDivisionMap[catId];
+    const mapping = (window.categoryDivisionMap || {})[catId];
     if (!mapping) return;
     if (isMegaMenuMobile()) {
+        if (enlaceDirectoDivision(catId)) return;
         document.querySelectorAll('.mega-accordion-item').forEach(el => closeMegaAccordionItem(el));
         const item = document.getElementById('mega-panel-' + catId)?.closest('.mega-accordion-item');
         if (item) openMegaAccordionItem(item, catId);
         return;
     }
+    if (enlaceDirectoDivision(catId)) return;
     const container = document.getElementById('megamenu-content-container');
     if (!container) return;
+    const dosListas = enlacesVisiblesDivision(mapping).length >= MEGA_DOS_COLUMNAS_DESDE;
+    container.classList.toggle('mega-centro-doble', dosListas);
     container.innerHTML = buildCategoryContentHtml(catId);
-    document.querySelectorAll('.sidebar-tab-btn').forEach(tab => tab.classList.remove('active'));
-    const activeTab = document.getElementById('tab-' + catId);
-    if (activeTab) activeTab.classList.add('active');
+    const body = container.closest('.mega-menu-body');
+    const panel = document.getElementById('improgyp-mega-menu');
+    if (body) body.classList.toggle('mega-body-dos-listas', dosListas);
+    if (panel) panel.classList.toggle('mega-panel-ancho', dosListas);
+    marcarTabDivision(catId);
+}
+
+function irADivision(divId, event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    const id = String(divId || '').trim();
+    if (!id) return;
+    hideMegaMenu();
+    const armar = typeof window.improgypTiendaUrl === 'function' ? window.improgypTiendaUrl : null;
+    window.location.href = armar ? armar('?div=' + encodeURIComponent(id)) : ('productos.php?div=' + encodeURIComponent(id));
 }
 
 function filterMegaMenuLinkFromEl(el, event) {
@@ -731,8 +994,15 @@ function filterMegaMenuLink(linkType, linkValue, event) {
         }
         if (typeof window.filtrarCategoria === 'function') {
             window.filtrarCategoria(value);
-                return;
-            }
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.delete('div');
+                url.searchParams.delete('q');
+                url.searchParams.set('cat', value);
+                history.replaceState(null, '', url.pathname + url.search + url.hash);
+            } catch (e) {}
+            return;
+        }
         window.location.href = improgypTiendaUrl('?cat=' + encodeURIComponent(value));
             return;
         }
@@ -767,7 +1037,7 @@ function openMegaMenuMobile() {
     if (!item) item = document.querySelector('.mega-accordion-item');
     if (!item) return;
     document.querySelectorAll('.mega-accordion-item').forEach(el => closeMegaAccordionItem(el));
-    const id = item.getAttribute('data-division-id') || megamenuFirstId;
+    const id = item.getAttribute('data-division-id') || window.megamenuFirstId;
     openMegaAccordionItem(item, id);
 }
 
@@ -802,7 +1072,7 @@ function openMegaMenuMobile() {
         if (isMegaMenuMobile()) {
             document.querySelectorAll('.mega-accordion-item').forEach(function (el) { closeMegaAccordionItem(el); });
         } else {
-            showCategoryContent(megamenuFirstId);
+            showCategoryContent(window.megamenuFirstId);
         }
         } else {
             hideMegaMenu();
@@ -839,6 +1109,7 @@ window.toggleMegaMenu = toggleMegaMenu;
 window.hideMegaMenu = hideMegaMenu;
 window.showCategoryContent = showCategoryContent;
 window.toggleMegaAccordion = toggleMegaAccordion;
+window.irADivision = irADivision;
 window.filterMegaMenuLinkFromEl = filterMegaMenuLinkFromEl;
 
     document.addEventListener('click', (e) => {
@@ -873,6 +1144,7 @@ document.addEventListener('keydown', (e) => {
     if (menu && menu.classList.contains('improgyp-mega-open')) hideMegaMenu();
 });
 </script>
+<script src="js/header_config_live.js?v=<?= @filemtime(__DIR__ . '/../js/header_config_live.js') ?: 1 ?>" defer></script>
 
 <?php include __DIR__ . '/cart_checkout_styles.php'; ?>
 <?php include __DIR__ . '/cart_drawer.php'; ?>

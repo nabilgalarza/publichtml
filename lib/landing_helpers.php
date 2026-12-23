@@ -158,6 +158,132 @@ function improgyp_landing_categorias(array $sec = []): array
     return $result;
 }
 
+/**
+ * Todas las categorías del catálogo, con marca de las que entran en la vitrina.
+ * El home estático las trae todas para poder mostrar u ocultar sin un deploy nuevo.
+ *
+ * @return list<array{nombre: string, nombre_canonico: string, count: int, icon: string, href: string, visible: bool, en_vitrina: bool}>
+ */
+function improgyp_landing_categorias_vitrina(array $sec = []): array
+{
+    $divisiones = improgyp_landing_divisiones_vitrina();
+    if ($divisiones !== []) {
+        return $divisiones;
+    }
+    $limite = max(4, min(12, (int) ($sec['limite'] ?? 8)));
+    $counts = improgyp_landing_categorias_catalog_counts();
+    $overrides = is_array($sec['overrides'] ?? null) ? $sec['overrides'] : [];
+    $defaults = improgyp_landing_categoria_icon_defaults();
+
+    $candidates = [];
+    foreach ($counts as $cat => $count) {
+        $ov = is_array($overrides[$cat] ?? null) ? $overrides[$cat] : [];
+        $visible = !(array_key_exists('visible', $ov) && $ov['visible'] === false);
+        $nombreVisible = trim((string) ($ov['nombre_visible'] ?? ''));
+        $iconRaw = trim((string) ($ov['icono'] ?? ''));
+        $icon = $iconRaw !== ''
+            ? improgyp_landing_normalize_icon_class($iconRaw)
+            : ($defaults[$cat] ?? 'fa-tag');
+        $orden = isset($ov['orden']) && $ov['orden'] !== '' ? (int) $ov['orden'] : null;
+
+        $candidates[] = [
+            'nombre' => $nombreVisible !== '' ? $nombreVisible : $cat,
+            'nombre_canonico' => $cat,
+            'count' => $count,
+            'icon' => $icon,
+            'href' => 'productos.php?cat=' . rawurlencode($cat),
+            'visible' => $visible,
+            '_orden' => $orden,
+            '_count_sort' => $count,
+        ];
+    }
+
+    usort($candidates, static function (array $a, array $b): int {
+        $ao = $a['_orden'];
+        $bo = $b['_orden'];
+        if ($ao !== null && $bo !== null && $ao !== $bo) {
+            return $ao <=> $bo;
+        }
+        if ($ao !== null && $bo === null) {
+            return -1;
+        }
+        if ($ao === null && $bo !== null) {
+            return 1;
+        }
+        return $b['_count_sort'] <=> $a['_count_sort'];
+    });
+
+    $shown = 0;
+    foreach ($candidates as &$row) {
+        $entra = $row['visible'] && $shown < $limite;
+        if ($entra) {
+            $shown++;
+        }
+        $row['en_vitrina'] = $entra;
+        unset($row['_orden'], $row['_count_sort']);
+    }
+    unset($row);
+
+    return $candidates;
+}
+
+/** Las divisiones del menú, con el total de productos de sus categorías. */
+function improgyp_landing_divisiones_vitrina(): array
+{
+    $path = dirname(__DIR__) . '/config_header.json';
+    if (!is_file($path)) {
+        return [];
+    }
+    if (!function_exists('improgyp_megamenu_activo')) {
+        require_once dirname(__DIR__) . '/components/megamenu_config.php';
+    }
+    $megamenu = improgyp_megamenu_activo();
+    if ($megamenu === []) {
+        return [];
+    }
+    $counts = improgyp_landing_categorias_catalog_counts();
+    $rows = [];
+    foreach ($megamenu as $div) {
+        if (!is_array($div)) {
+            continue;
+        }
+        $title = trim((string) ($div['title'] ?? ''));
+        $id = trim((string) ($div['id'] ?? ''));
+        if ($title === '' || $id === '') {
+            continue;
+        }
+        $links = array_merge(
+            is_array($div['linksLeft'] ?? null) ? $div['linksLeft'] : [],
+            is_array($div['linksRight'] ?? null) ? $div['linksRight'] : []
+        );
+        $vistas = [];
+        $total = 0;
+        foreach ($links as $item) {
+            if (is_string($item)) {
+                $item = ['linkType' => 'category', 'linkValue' => $item];
+            }
+            if (!is_array($item) || ($item['linkType'] ?? 'category') === 'search') {
+                continue;
+            }
+            $cat = trim((string) ($item['linkValue'] ?? $item['name'] ?? ''));
+            if ($cat === '' || isset($vistas[$cat])) {
+                continue;
+            }
+            $vistas[$cat] = true;
+            $total += (int) ($counts[$cat] ?? 0);
+        }
+        $rows[] = [
+            'nombre' => $title,
+            'nombre_canonico' => $id,
+            'count' => $total,
+            'icon' => improgyp_landing_normalize_icon_class((string) ($div['icon'] ?? 'fa-tag')),
+            'href' => 'productos.php?div=' . rawurlencode($id),
+            'en_vitrina' => true,
+        ];
+    }
+    return $rows;
+}
+
 /** Datos para el editor del dashboard (todas las categorías del catálogo + huérfanos). */
 function improgyp_landing_categorias_for_editor(): array
 {
@@ -357,10 +483,11 @@ function improgyp_landing_indice_divisiones(): array
     }
     $divMap = [];
     $catMap = [];
-    $path = dirname(__DIR__) . '/config_header.json';
-    if (is_file($path)) {
-        $cfg = json_decode((string) file_get_contents($path), true);
-        $megamenu = is_array($cfg['megamenu'] ?? null) ? $cfg['megamenu'] : [];
+    if (!function_exists('improgyp_megamenu_activo')) {
+        require_once dirname(__DIR__) . '/components/megamenu_config.php';
+    }
+    $megamenu = improgyp_megamenu_activo();
+    if ($megamenu !== []) {
         foreach ($megamenu as $divIndex => $div) {
             if (!is_array($div)) {
                 continue;
@@ -511,11 +638,6 @@ function improgyp_landing_mas_vendidos($limite = 8) {
         }
     }
     return array_slice($ordered, 0, (int) $limite);
-}
-
-/** @deprecated alias */
-function improgyp_landing_destacados($limite = 8) {
-    return improgyp_landing_mas_vendidos($limite);
 }
 
 /**

@@ -50,9 +50,19 @@ const JSONS_VIVOS = new Set([
   '/locales.json',
   '/estado_tienda.json',
   '/config_checkout.json',
+  '/config_landing.json',
+  '/config_header.json',
+  '/config_footer.json',
+  '/seo.json',
 ]);
 
 const MEDIOS_VIVOS = ['/ads_media/', '/uploads/', '/img_catalogo/', '/img_seo/'];
+
+function conOrigen(response, origen) {
+  const headers = new Headers(response.headers);
+  headers.set('x-improgyp-source', origen);
+  return new Response(response.body, { status: response.status, headers });
+}
 
 /** Datos y medios vivos: el panel escribe en Hostinger. La tienda lee en vivo sin usar copias congeladas del deploy. */
 async function datosVivosDesdePanel(request, env) {
@@ -63,6 +73,18 @@ async function datosVivosDesdePanel(request, env) {
   const esJsonVivo = JSONS_VIVOS.has(path);
   const esMedioVivo = !esJsonVivo && MEDIOS_VIVOS.some((prefix) => path.startsWith(prefix));
   if (!esJsonVivo && !esMedioVivo) return null;
+  if (path.startsWith('/ads_media/') && /\.webp$/i.test(path) && env.ASSETS && typeof env.ASSETS.fetch === 'function') {
+    try {
+      const local = await env.ASSETS.fetch(request);
+      const type = (local.headers.get('content-type') || '').toLowerCase();
+      if (local.ok && type.includes('image')) {
+        const headers = new Headers(local.headers);
+        headers.set('cache-control', 'public, max-age=86400');
+        headers.delete('set-cookie');
+        return new Response(local.body, { status: 200, headers });
+      }
+    } catch (e) {}
+  }
   const base = String(env.ASSET_ORIGIN || '').replace(/\/$/, '');
   if (!base) return null;
   try {
@@ -77,12 +99,67 @@ async function datosVivosDesdePanel(request, env) {
   }
 }
 
+function replaceMeta(html, attr, key, value) {
+  const safeKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp('(<meta\\s+' + attr + '="' + safeKey + '"\\s+content=")[^"]*(")', 'i');
+  if (!re.test(html)) return html;
+  return html.replace(re, '$1' + esc(value) + '$2');
+}
+
+/** Título y descripción del panel, también para crawlers que no ejecutan JavaScript. */
+async function htmlConSeoVivo(request, env, preloaded) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/$/, '') || '/';
+  const esPortada = path === '/' || path === '/index.html' || path === '/index.php' || path === '/productos' || path === '/productos.html' || path === '/productos.php';
+  const assetRes = preloaded || await pasar(request, env);
+  if (!esPortada || url.searchParams.get('p')) return assetRes;
+  const type = assetRes.headers.get('content-type') || '';
+  if (!type.includes('text/html')) return assetRes;
+  const base = String(env.ASSET_ORIGIN || '').replace(/\/$/, '');
+  if (!base) return assetRes;
+  let seo = null;
+  try {
+    const live = await fetch(base + '/seo.json', { cache: 'no-store' });
+    if (live.ok) seo = await live.json();
+  } catch (e) {
+    seo = null;
+  }
+  if (!seo || typeof seo !== 'object') return assetRes;
+  let html = await assetRes.text();
+  const titulo = String(seo.titulo || '').trim();
+  const desc = String(seo.descripcion || '').trim();
+  const imagen = String(seo.imagen_url || '').trim();
+  if (titulo) {
+    html = html.replace(/<title>[^<]*<\/title>/i, '<title>' + esc(titulo) + '</title>');
+    html = replaceMeta(html, 'property', 'og:title', titulo);
+    html = replaceMeta(html, 'name', 'twitter:title', titulo);
+    html = replaceMeta(html, 'property', 'og:image:alt', titulo);
+  }
+  if (desc) {
+    html = replaceMeta(html, 'name', 'description', desc);
+    html = replaceMeta(html, 'property', 'og:description', desc);
+    html = replaceMeta(html, 'name', 'twitter:description', desc);
+  }
+  if (imagen) {
+    const abs = imagenAbsoluta(imagen, url.origin, env.ASSET_ORIGIN || '');
+    html = replaceMeta(html, 'property', 'og:image', abs);
+    html = replaceMeta(html, 'name', 'twitter:image', abs);
+  }
+  const headers = new Headers(assetRes.headers);
+  headers.set('cache-control', 'public, max-age=60');
+  headers.set('content-type', 'text/html; charset=utf-8');
+  headers.delete('content-length');
+  return new Response(html, { status: assetRes.status, headers });
+}
+
 function destinoPhp(url, env) {
   const base = String(env.ASSET_ORIGIN || '').replace(/\/$/, '');
   if (!base) return '';
   const path = url.pathname;
+  if (/^\/calculadora(\/|$)/i.test(path)) {
+    return base + '/calculadoraprovind/' + url.search;
+  }
   const pasa = /^\/b2b(\/|$)/i.test(path)
-    || /^\/calculadora(\/|$)/i.test(path)
     || /^\/calculadoraprovind(\/|$)/i.test(path)
     || /^\/blog\.php$/i.test(path)
     || /^\/dashboard\.php$/i.test(path);
@@ -102,7 +179,7 @@ export default {
     const id = url.searchParams.get('p');
     const ua = request.headers.get('user-agent') || '';
     if (!id || !BOT.test(ua)) {
-      return pasar(request, env);
+      return conOrigen(await htmlConSeoVivo(request, env), 'asset');
     }
 
     let catalogo = [];

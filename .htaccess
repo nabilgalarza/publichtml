@@ -1,6 +1,9 @@
 # Seguridad — denegar contadores de rate, carpetas internas y dotfiles
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Demos internas: solo en local (MAMP); en producción responden 403.
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+    RewriteRule ^demo_home_pro\.(php|html)$ - [F,L]
     RewriteRule ^_rate(/|$) - [F,L]
     RewriteRule ^(lib|admin|scripts|docs|cloudflare)(/|$) - [F,L]
     RewriteRule ^components/documentacion/assets/[^/]+\.(css|js)$ - [L]
