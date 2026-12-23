@@ -35,6 +35,31 @@ if ($gemini_api_key === '') {
     exit;
 }
 
+// 2. RECUPERAR MENSAJE Y APLICAR CUPO ANTES DE TOCAR LA BASE O LA IA
+$data = json_decode(file_get_contents('php://input'), true);
+$mensajeUsuario = is_array($data) ? trim((string) ($data['mensaje'] ?? '')) : '';
+
+if ($mensajeUsuario === '') {
+    echo json_encode(["mensaje_voz" => "Por favor, dime qué herramientas estás buscando.", "skus_recomendados" => []], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+$mensajeUsuario = function_exists('mb_substr')
+    ? mb_substr($mensajeUsuario, 0, 500, 'UTF-8')
+    : substr($mensajeUsuario, 0, 500);
+
+require_once __DIR__ . '/lib/cupo_publico.php';
+$cupoIa = improgyp_cupo_permite('asesor:' . improgyp_ip_cliente(), 10, 100);
+if (!$cupoIa['ok']) {
+    http_response_code(429);
+    header('Retry-After: ' . (int) $cupoIa['retry']);
+    echo json_encode([
+        'mensaje_voz' => 'Demasiadas consultas. Espera un momento y vuelve a preguntar.',
+        'skus_recomendados' => [],
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 // 1.5 CONEXIÓN A BD PARA REGLAS DINÁMICAS
 try {
     $db_host = $env['DB_HOST'] ?? 'localhost';
@@ -59,27 +84,6 @@ if ($pdo) {
 $boost_instruction = !empty($productos_boost) 
     ? "\nESTRATEGIA COMERCIAL: Da prioridad máxima a estos productos: " . implode(", ", $productos_boost) . "."
     : "";
-
-// 2. RECUPERAR DATOS DEL CLIENTE Y MENSAJE
-$data = json_decode(file_get_contents('php://input'), true);
-$mensajeUsuario = $data['mensaje'] ?? '';
-
-if (empty($mensajeUsuario)) {
-    echo json_encode(["mensaje_voz" => "Por favor, dime qué herramientas estás buscando.", "skus_recomendados" => []]);
-    exit;
-}
-
-require_once __DIR__ . '/lib/cupo_publico.php';
-$cupoIa = improgyp_cupo_permite('asesor:' . improgyp_ip_cliente(), 10, 100);
-if (!$cupoIa['ok']) {
-    http_response_code(429);
-    header('Retry-After: ' . (int) $cupoIa['retry']);
-    echo json_encode([
-        'mensaje_voz' => 'Demasiadas consultas. Espera un momento y vuelve a preguntar.',
-        'skus_recomendados' => [],
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
-}
 
 // Inventario IA desde catalogo_ia.json (derivado de MySQL). Sin desc_larga ni duplicar en el user message.
 require_once __DIR__ . '/lib/catalogo_export.php';
@@ -139,15 +143,17 @@ $err = curl_error($ch);
 // No es necesario llamarla.
 
 if ($err) {
-    echo json_encode(["mensaje_voz" => "Error de servidor (cURL): " . $err, "skus_recomendados" => []]);
+    error_log('api_tienda cURL: ' . $err);
+    echo json_encode(["mensaje_voz" => "El asesor no pudo responder ahora. Intenta de nuevo en un momento.", "skus_recomendados" => []], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
 $json_response = json_decode($response, true);
 
 if (isset($json_response['error'])) {
-    $errorMsg = $json_response['error']['message'] ?? 'Error desconocido de Google';
-    echo json_encode(["mensaje_voz" => "Google API Error (" . $gemini_model . "): " . $errorMsg, "skus_recomendados" => []]);
+    $errorMsg = is_array($json_response['error']) ? (string) ($json_response['error']['message'] ?? '') : '';
+    error_log('api_tienda Gemini: ' . ($errorMsg !== '' ? $errorMsg : 'error sin mensaje'));
+    echo json_encode(["mensaje_voz" => "El asesor no pudo responder ahora. Intenta de nuevo en un momento.", "skus_recomendados" => []], JSON_UNESCAPED_UNICODE);
     exit;
 }
 

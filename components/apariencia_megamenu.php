@@ -88,9 +88,9 @@ if (file_exists($cat_path)) {
 
         <div class="xl:col-span-7 space-y-4">
             <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm text-xs text-slate-500 leading-relaxed">
-                <strong class="text-slate-700">Pestaña</strong> = división del sidebar.
-                <strong class="text-slate-700">Títulos de columna</strong> = solo texto visual.
-                <strong class="text-slate-700">Enlaces</strong> = clic del cliente (categoría exacta o búsqueda).
+                <strong class="text-slate-700">Pestaña</strong> = división del menú.
+                <strong class="text-slate-700">Categorías</strong> = la lista que ve el cliente, en una sola columna.
+                Si una división llega a 9 categorías, la tienda la parte sola.
                 <span class="block mt-2 text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 font-bold">
                     <i class="fa-solid fa-circle-info mr-1"></i>
                     En «Abrir categoría», el valor debe coincidir <em>literalmente</em> con el nombre en el catálogo (mayúsculas, tildes y espacios incluidos).
@@ -120,16 +120,9 @@ if (file_exists($cat_path)) {
                     <h3 class="text-sm font-black text-slate-900">Añadir categorías al megamenú</h3>
                     <p class="text-[11px] text-slate-500 mt-1">El texto del enlace será el nombre exacto de la categoría (filtro en tienda).</p>
                     <div class="mt-4 grid grid-cols-2 gap-3">
-                        <div>
+                        <div class="col-span-2">
                             <label class="text-[9px] font-black text-slate-400 uppercase">División (pestaña)</label>
                             <select id="mm-orphan-division" class="w-full mt-1 text-xs font-bold border border-slate-200 rounded-lg px-3 py-2"></select>
-                        </div>
-                        <div>
-                            <label class="text-[9px] font-black text-slate-400 uppercase">Columna</label>
-                            <select id="mm-orphan-column" class="w-full mt-1 text-xs font-bold border border-slate-200 rounded-lg px-3 py-2">
-                                <option value="left">Izquierda</option>
-                                <option value="right">Derecha</option>
-                            </select>
                         </div>
                     </div>
                     <div class="mt-4 max-h-48 overflow-y-auto custom-scrollbar border border-slate-100 rounded-xl p-3 space-y-2" id="mm-orphan-checkboxes"></div>
@@ -166,13 +159,13 @@ if (file_exists($cat_path)) {
                     </div>
                 </div>
                 <div id="mm-preview" class="bg-slate-50 rounded-2xl p-2 border border-slate-200">
-                    <div class="mm-preview-desktop bg-white/95 rounded-[18px] border border-slate-200 shadow-lg grid grid-cols-4 min-h-[340px] overflow-hidden text-left">
-                        <div class="bg-slate-50/80 p-3 border-r border-slate-100 col-span-1 flex flex-col justify-between">
+                    <div class="mm-preview-desktop bg-white/95 rounded-[18px] border border-slate-200 shadow-lg grid min-h-[340px] overflow-hidden text-left" style="grid-template-columns: 34% minmax(0,1fr) 30%">
+                        <div class="bg-slate-50/80 p-3 border-r border-slate-100 flex flex-col justify-between">
                             <div class="space-y-1" id="preview-tabs"></div>
                             <p class="text-[7px] font-black text-[#1B263B] uppercase mt-2 opacity-50 ml-1">Ver catálogo →</p>
                         </div>
-                        <div class="col-span-2 p-4 grid grid-cols-2 gap-3" id="preview-center"></div>
-                        <div class="bg-slate-50/50 p-3 border-l border-slate-100 col-span-1 flex flex-col justify-between text-[8px] text-slate-400 select-none">
+                        <div class="p-3" id="preview-center"></div>
+                        <div class="bg-slate-50/50 p-3 border-l border-slate-100 flex flex-col justify-between text-[8px] text-slate-400 select-none">
                             <div class="space-y-1.5 opacity-80">
                                 <div class="p-2 bg-[#0E75AE]/5 border border-[#0E75AE]/10 rounded-lg font-bold text-[#0E75AE]">Asesoría (fijo)</div>
                                 <div class="p-1.5 border rounded bg-white">WhatsApp</div>
@@ -189,7 +182,7 @@ if (file_exists($cat_path)) {
                         </div>
                     </div>
                 </div>
-                <p class="text-[10px] text-slate-400 mt-2">Desktop: pasa el mouse sobre las pestañas. Móvil: acordeón simplificado + pie nivel 3.</p>
+                <p class="text-[10px] text-slate-400 mt-2">Escritorio: tres columnas y una sola lista. A partir de 9 categorías la lista se parte sola. Si la división tiene una sola categoría con el mismo nombre, el clic abre esos productos.</p>
             </div>
         </div>
     </form>
@@ -202,7 +195,7 @@ if (file_exists($cat_path)) {
     const MEGAMENU_DEFAULTS = <?= json_encode(improgyp_megamenu_defaults(), JSON_UNESCAPED_UNICODE) ?>;
     const NIVEL3_DEFAULTS = <?= json_encode(improgyp_header_default_nivel3_menu(), JSON_UNESCAPED_UNICODE) ?>;
 
-    let megamenuState = <?= json_encode($megamenu_initial, JSON_UNESCAPED_UNICODE) ?>;
+    let megamenuState = (<?= json_encode($megamenu_initial, JSON_UNESCAPED_UNICODE) ?> || []).map(aplanarDivision);
     let nivel3State = <?= json_encode($nivel3_initial, JSON_UNESCAPED_UNICODE) ?>;
     let previewActiveId = megamenuState[0]?.id || null;
     let previewMode = 'desktop';
@@ -276,18 +269,44 @@ if (file_exists($cat_path)) {
         return categoriasReales.filter(c => !linked.has(c));
     }
 
+    function aplanarDivision(div) {
+        const links = [].concat(div.linksLeft || [], div.linksRight || []);
+        return Object.assign({}, div, {
+            titleLeft: '',
+            titleRight: '',
+            linksLeft: links,
+            linksRight: [],
+        });
+    }
+
+    function enlacesDivision(div) {
+        return [].concat((div && div.linksLeft) || [], (div && div.linksRight) || []);
+    }
+
+    function esDivisionDirecta(div) {
+        const links = enlacesDivision(div);
+        if (links.length !== 1) return false;
+        const name = String(links[0].name || links[0].linkValue || '').trim().toLowerCase();
+        const title = String(div.title || '').trim().toLowerCase();
+        return name !== '' && name === title;
+    }
+
     function guessDivisionId(categoria) {
         const n = normalize(categoria);
         const rules = [
-            ['drywall', ['lijador', 'lija', 'drywall', 'yeso', 'gypsum', 'atornill', 'zanco', 'panel de yeso', 'herramientas drywall', 'revestimiento']],
-            ['potencia', ['taladro', 'amoladora', 'mezclador', 'concreto', 'cortadora', 'sierra', 'rotomart', 'percutor', 'esmeril', 'demolicion']],
-            ['aplicacion', ['pulveriz', 'silicona', 'pistola', 'soplador', 'aspiradora', 'limpieza', 'vacio', 'aire caliente', 'estirado']],
-            ['accesorios', ['accesorio', 'abrasivo', 'consumible', 'bater', 'cargador', 'tornillo', 'kit', 'repuesto']],
+            ['seguridad_industrial', ['seguridad', 'mascara', 'casco', 'guante', 'arnes']],
+            ['drywall_yeso', ['lijador', 'lija', 'drywall', 'yeso', 'gypsum', 'atornill', 'zanco', 'panel de yeso', 'herramientas drywall']],
+            ['potencia', ['taladro', 'amoladora', 'mezclador', 'concreto', 'cortadora', 'sierra', 'rotomart', 'percutor', 'esmeril']],
+            ['aplicacion', ['pulveriz', 'silicona', 'pistola', 'soplador', 'aspiradora', 'limpieza', 'vacio', 'aire caliente', 'pintura', 'acabado', 'revestimiento']],
+            ['herramientas_generales', ['manual', 'medicion', 'nivel', 'martillo', 'destornillador', 'alicate']],
+            ['accesorios', ['accesorio', 'abrasivo', 'consumible', 'cinta', 'fijacion', 'tornillo', 'kit', 'repuesto']],
         ];
         for (const [id, needles] of rules) {
-            if (needles.some(needle => n.includes(needle))) return id;
+            if (needles.some(needle => n.includes(needle)) && divisionIndexById(id) >= 0) return id;
         }
-        return 'accesorios';
+        const accesorios = divisionIndexById('accesorios');
+        if (accesorios >= 0) return 'accesorios';
+        return megamenuState[0] ? megamenuState[0].id : '';
     }
 
     function divisionIndexById(divId) {
@@ -300,7 +319,7 @@ if (file_exists($cat_path)) {
             idx = 0;
         }
         if (idx < 0) return 0;
-        const key = column === 'right' ? 'linksRight' : 'linksLeft';
+        const key = 'linksLeft';
         const linked = collectLinkedCategories();
         let added = 0;
         categories.forEach(cat => {
@@ -364,13 +383,12 @@ if (file_exists($cat_path)) {
 
     window.mmApplyOrphanModal = function() {
         const divId = document.getElementById('mm-orphan-division')?.value;
-        const col = document.getElementById('mm-orphan-column')?.value || 'left';
         const checked = [...document.querySelectorAll('.mm-orphan-cb:checked')].map(el => el.value).filter(Boolean);
         if (!divId || !checked.length) {
             alert('Elige al menos una categoría.');
             return;
         }
-        const n = appendCategoriesToDivision(divId, col, checked);
+        const n = appendCategoriesToDivision(divId, 'left', checked);
         mmCloseOrphanModal();
         renderAll();
         if (n > 0) {
@@ -386,7 +404,7 @@ if (file_exists($cat_path)) {
             alert('Todas las categorías del catálogo ya están enlazadas en el menú.');
             return;
         }
-        if (!confirm(`¿Distribuir ${orphans.length} categoría(s) en las divisiones sugeridas (columna izquierda)? Podrás revisar antes de guardar.`)) return;
+        if (!confirm(`¿Añadir ${orphans.length} categoría(s) a la división que corresponde? Podrás revisar antes de guardar.`)) return;
         const byDiv = {};
         orphans.forEach(cat => {
             const id = guessDivisionId(cat);
@@ -400,7 +418,7 @@ if (file_exists($cat_path)) {
         renderAll();
         alert(total > 0
             ? `Se añadieron ${total} enlace${total === 1 ? '' : 's'}. Revisa la vista previa y pulsa «Guardar cambios».`
-            : 'No se pudo añadir ningún enlace (revisa que existan las divisiones drywall, potencia, aplicacion, accesorios).');
+            : 'No se pudo añadir ningún enlace. Revisa que existan las divisiones.');
     };
 
     window.mmSetPreviewMode = function(mode) {
@@ -452,7 +470,7 @@ if (file_exists($cat_path)) {
 
     window.mmResetDefaults = function() {
         if (!confirm('¿Restablecer el megamenú a los valores por defecto de IMPROGYP? Debes guardar para aplicar en la tienda.')) return;
-        megamenuState = JSON.parse(JSON.stringify(MEGAMENU_DEFAULTS));
+        megamenuState = JSON.parse(JSON.stringify(MEGAMENU_DEFAULTS)).map(aplanarDivision);
         previewActiveId = megamenuState[0]?.id;
         renderAll();
     };
@@ -463,8 +481,8 @@ if (file_exists($cat_path)) {
             id: slugId('division ' + n) + '_' + Date.now(),
             title: 'Nueva división ' + n,
             icon: 'fa-tag', iconColor: 'text-slate-400',
-            titleLeft: 'GRUPO IZQUIERDO', titleRight: 'GRUPO DERECHO',
-            linksLeft: [{ name: 'Nuevo enlace', linkType: 'category', linkValue: categoriasReales[0] || '' }],
+            titleLeft: '', titleRight: '',
+            linksLeft: [{ name: categoriasReales[0] || 'Nueva categoría', linkType: 'category', linkValue: categoriasReales[0] || '' }],
             linksRight: []
         });
         renderAll();
@@ -549,7 +567,7 @@ if (file_exists($cat_path)) {
 
         return `<div class="bg-white rounded-xl border border-slate-200 p-3 space-y-2" data-mm-link-row="${divIdx}-${key}-${linkIdx}">
             <div class="flex flex-wrap items-center gap-2 justify-between">
-                <input type="text" value="${esc(link.name)}" oninput="patchLinkInput(${divIdx},'${key}',${linkIdx},'name',this.value)" class="text-xs font-black flex-grow min-w-[100px] border-b border-slate-100 outline-none">
+                <input type="text" value="${esc(link.name)}" oninput="patchLinkInput(${divIdx},'${key}',${linkIdx},'name',this.value)" placeholder="Texto en el menú" class="text-xs font-black flex-grow min-w-[100px] border-b border-slate-100 outline-none">
                 <span data-mm-link-badge="${divIdx}-${key}-${linkIdx}">${badgeHtml(count, link)}</span>
             </div>
             <div class="flex flex-wrap gap-2 items-center">
@@ -563,21 +581,6 @@ if (file_exists($cat_path)) {
         </div>`;
     }
 
-    function columnEditor(divIdx, linksKey, titleKey, titleLabel, linksLabel, linksHtml) {
-        return `<div class="bg-slate-50/80 rounded-xl border border-slate-100 p-4 space-y-3">
-            <div>
-                <label class="text-[9px] font-black text-slate-400 uppercase">${titleLabel}</label>
-                <input type="text" value="${esc(megamenuState[divIdx][titleKey])}" oninput="patchDiv(${divIdx},'${titleKey}',this.value)" class="w-full mt-1 text-xs font-black border border-slate-200 rounded-lg px-3 py-2">
-                <p class="text-[9px] text-slate-400 mt-1">Solo decoración; no filtra productos.</p>
-            </div>
-            <div>
-                <label class="text-[9px] font-black text-slate-400 uppercase">${linksLabel}</label>
-                <div class="space-y-2 mt-2">${linksHtml}</div>
-                <button type="button" onclick="mmAgregarEnlace(${divIdx},'${linksKey}')" class="mt-2 text-[10px] font-bold text-emerald-600"><i class="fa-solid fa-plus"></i> Añadir enlace</button>
-            </div>
-        </div>`;
-    }
-
     function renderEditor() {
         const c = document.getElementById('divisiones-container');
         if (!megamenuState.length) {
@@ -585,8 +588,10 @@ if (file_exists($cat_path)) {
             return;
         }
         c.innerHTML = megamenuState.map((div, idx) => {
-            const lL = div.linksLeft.map((l,i) => linkRowHtml(idx,'linksLeft',i,l)).join('');
-            const lR = div.linksRight.map((l,i) => linkRowHtml(idx,'linksRight',i,l)).join('');
+            const lL = (div.linksLeft || []).map((l,i) => linkRowHtml(idx,'linksLeft',i,l)).join('');
+            const notaDirecta = esDivisionDirecta(div)
+                ? `<p class="mx-5 mt-4 text-[11px] font-bold text-[#0E75AE] bg-[#0E75AE]/5 border border-[#0E75AE]/15 rounded-xl px-3 py-2">Esta división tiene una sola categoría con el mismo nombre. En la tienda, el clic abre esos productos directo.</p>`
+                : '';
             return `<article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="bg-slate-50 px-5 py-4 border-b flex flex-wrap justify-between gap-3">
                     <div class="flex items-center gap-3 flex-grow">
@@ -604,9 +609,12 @@ if (file_exists($cat_path)) {
                         <select onchange="patchDiv(${idx},'iconColor',this.value)" class="text-xs border rounded-lg px-2 py-1">${iconColorOptions(div.iconColor)}</select>
                     </div>
                 </details>
-                <div class="p-5 grid md:grid-cols-2 gap-4">
-                    ${columnEditor(idx,'linksLeft','titleLeft','Título columna izquierda','Enlaces izquierda',lL)}
-                    ${columnEditor(idx,'linksRight','titleRight','Título columna derecha','Enlaces derecha',lR)}
+                ${notaDirecta}
+                <div class="p-5">
+                    <p class="text-[10px] font-black text-slate-400 uppercase">Categorías</p>
+                    <p class="text-[10px] text-slate-400 mt-1 mb-3">Una sola lista. El texto es lo que se lee en el menú. La categoría es el filtro real del catálogo.</p>
+                    <div class="space-y-2">${lL || '<p class="text-xs text-slate-400">Sin categorías.</p>'}</div>
+                    <button type="button" onclick="mmAgregarEnlace(${idx},'linksLeft')" class="mt-3 text-[10px] font-bold text-emerald-600"><i class="fa-solid fa-plus"></i> Añadir categoría</button>
                 </div>
             </article>`;
         }).join('');
@@ -621,7 +629,7 @@ if (file_exists($cat_path)) {
             mobAcc.innerHTML = megamenuState.map(div => `
                 <div class="border border-slate-100 rounded-lg px-2 py-1.5">
                     <p class="text-[9px] font-black text-slate-600 flex items-center gap-1"><i class="fa-solid ${div.icon} ${div.iconColor} text-[8px]"></i> ${esc(div.title)}</p>
-                    <p class="text-[8px] text-slate-400 mt-0.5">${(div.linksLeft||[]).length + (div.linksRight||[]).length} enlaces</p>
+                    <p class="text-[8px] text-slate-400 mt-0.5">${esDivisionDirecta(div) ? 'Abre la categoría' : ((div.linksLeft||[]).length + ' categorías')}</p>
                 </div>`).join('') || '<p class="text-[9px] text-slate-300">Sin divisiones</p>';
         }
         if (mobFoot) {
@@ -636,8 +644,18 @@ if (file_exists($cat_path)) {
         }).join('');
         const active = megamenuState.find(d => d.id === previewActiveId) || megamenuState[0];
         if (!active) { center.innerHTML = ''; return; }
-        const col = (title, links) => `<div><h5 class="text-[8px] font-black uppercase border-b pb-1 mb-1 text-[#1B263B]">${esc(title)}</h5><ul class="space-y-1">${(links||[]).map(l=>`<li class="text-[9px] text-slate-500 font-bold">${esc(l.name)}</li>`).join('')||'<li class="text-slate-300">—</li>'}</ul></div>`;
-        center.innerHTML = col(active.titleLeft, active.linksLeft) + col(active.titleRight, active.linksRight);
+        const links = enlacesDivision(active);
+        if (esDivisionDirecta(active)) {
+            center.innerHTML = `<p class="text-[10px] font-bold text-[#0E75AE] leading-snug">Al hacer clic se abren los productos de «${esc(active.title)}».</p>`;
+            return;
+        }
+        const item = (link) => `<li class="text-[10px] text-slate-500 font-bold leading-snug">${esc(link.name)}</li>`;
+        if (links.length >= 9) {
+            const mid = Math.ceil(links.length / 2);
+            center.innerHTML = `<div class="grid grid-cols-2 gap-2"><ul class="space-y-1">${links.slice(0, mid).map(item).join('')}</ul><ul class="space-y-1">${links.slice(mid).map(item).join('')}</ul></div>`;
+            return;
+        }
+        center.innerHTML = `<ul class="space-y-1.5">${links.map(item).join('') || '<li class="text-slate-300">Sin categorías</li>'}</ul>`;
     }
 
     function renderAll() {

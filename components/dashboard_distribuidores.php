@@ -343,8 +343,8 @@ $b2b_solo_lectura = !improgyp_b2b_admin_puede_gestionar();
                     </div>
                 </div>
 
-                <div id="modal-chat-b2b" class="fixed inset-0 bg-white/80 backdrop-blur-xl z-50 hidden flex items-center justify-center opacity-0 transition-opacity">
-                    <div class="bg-white rounded-2xl w-full max-w-lg mx-4 flex flex-col h-[600px] max-h-[85vh] transform scale-95 transition-transform" id="modal-chat-content">
+                <div id="modal-chat-b2b" class="fixed inset-0 bg-slate-900/15 backdrop-blur-sm z-50 hidden flex items-center justify-center opacity-0 transition-opacity">
+                    <div class="bg-white rounded-2xl w-full max-w-lg mx-4 flex flex-col h-[600px] max-h-[85vh] transform scale-95 transition-transform border border-slate-200 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.28)]" id="modal-chat-content">
                         <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50 rounded-t-2xl">
                             <div class="flex items-center gap-3">
                                 <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-500 flex items-center justify-center"><i class="fa-solid fa-robot"></i></div>

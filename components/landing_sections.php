@@ -2,9 +2,17 @@
 /** @var array $secciones */
 /** @var string $base_url */
 
+echo '<div id="landing-blocks">';
 foreach ($secciones as $sec) {
-    if (isset($sec['activo']) && $sec['activo'] === false) continue;
     $tipo = $sec['tipo'] ?? '';
+    if ($tipo === 'destacados') {
+        $tipo = 'mas_vendidos';
+    }
+    if ($tipo === '') {
+        continue;
+    }
+    $activo = !isset($sec['activo']) || $sec['activo'] !== false;
+    echo '<div data-landing-block="' . htmlspecialchars($tipo, ENT_QUOTES, 'UTF-8') . '"' . ($activo ? '' : ' hidden') . '>';
     switch ($tipo) {
         case 'slider':
             include __DIR__ . '/landing_section_slider.php';
@@ -38,4 +46,6 @@ foreach ($secciones as $sec) {
             include __DIR__ . '/landing_section_features.php';
             break;
     }
+    echo '</div>';
 }
+echo '</div>';

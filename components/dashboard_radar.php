@@ -8,6 +8,7 @@ $radar_tabs = [
     'todo' => 'Todo',
 ];
 $funnel_base = max(1, (int) ($funnel['visita'] ?? 0));
+$funnel_max = max(1, (int) ($funnel['visita'] ?? 0), (int) ($funnel['ver_producto'] ?? 0), (int) ($funnel['carrito'] ?? 0), (int) ($funnel['checkout'] ?? 0));
 ?>
 <div class="mb-6 relative z-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
     <div>
@@ -49,7 +50,7 @@ $funnel_base = max(1, (int) ($funnel['visita'] ?? 0));
     <div class="glass-card p-5 border-l-4 border-l-orange-400">
         <p class="text-[10px] uppercase font-black text-slate-400 tracking-widest">Eventos</p>
         <p class="text-2xl font-black text-slate-900 mt-1"><?= number_format((int) $total_eventos) ?></p>
-        <p class="text-[10px] text-slate-500 mt-1">clics y búsquedas</p>
+        <p class="text-[10px] text-slate-500 mt-1">visitas, clics y búsquedas</p>
     </div>
     <div class="glass-card p-5 border-l-4 border-l-emerald-500">
         <p class="text-[10px] uppercase font-black text-slate-400 tracking-widest">Checkouts</p>
@@ -77,19 +78,21 @@ $funnel_base = max(1, (int) ($funnel['visita'] ?? 0));
         ];
         foreach ($funnel_steps as $step):
             $n = (int) ($funnel[$step['key']] ?? 0);
-            $pct = min(100, round(($n / $funnel_base) * 100));
+            $pct = (int) round(($n / $funnel_base) * 100);
+            $bar = (int) max(2, round(($n / $funnel_max) * 100));
         ?>
             <div>
-                <div class="flex justify-between text-xs mb-1">
+                <div class="flex justify-between text-xs mb-1 gap-2">
                     <span class="font-bold text-slate-600"><?= htmlspecialchars($step['label']) ?></span>
-                    <span class="font-black text-slate-900"><?= $n ?> <span class="text-slate-400 font-normal">(<?= $pct ?>%)</span></span>
+                    <span class="font-black text-slate-900 whitespace-nowrap"><?= $n ?> <span class="text-slate-400 font-normal">(<?= $pct ?>%)</span></span>
                 </div>
                 <div class="w-full bg-slate-100 rounded-full h-2">
-                    <div class="<?= $step['color'] ?> h-2 rounded-full transition-all" style="width: <?= max(2, $pct) ?>%"></div>
+                    <div class="<?= $step['color'] ?> h-2 rounded-full transition-all" style="width: <?= $bar ?>%"></div>
                 </div>
             </div>
         <?php endforeach; ?>
     </div>
+    <p class="text-[11px] text-slate-400 mt-4">El porcentaje es contra las visitas del periodo y puede pasar de 100 %: una visita abre varias fichas. Las barras comparan el volumen de cada paso. Son eventos, no personas distintas.</p>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 relative z-10">
@@ -145,7 +148,7 @@ $funnel_base = max(1, (int) ($funnel['visita'] ?? 0));
             </div>
             <div>
                 <h2 class="text-lg font-black text-slate-900 uppercase tracking-tighter">Actividad por hora</h2>
-                <p class="text-[10px] text-slate-400 uppercase font-black tracking-widest"><?= htmlspecialchars($periodo_label) ?></p>
+                <p class="text-[10px] text-slate-400 uppercase font-black tracking-widest"><?= htmlspecialchars($periodo_label) ?> · hora del día (00h–23h)</p>
             </div>
         </div>
         <div class="flex items-end gap-1 flex-1 min-h-[140px] pt-2">
@@ -156,9 +159,9 @@ $funnel_base = max(1, (int) ($funnel['visita'] ?? 0));
             ?>
                 <div class="flex-1 flex flex-col items-center group relative h-full justify-end">
                     <div class="w-full rounded-t-sm transition-all duration-500 <?= $bg ?>" style="height: <?= max(2, $height) ?>%; min-height: 2px;"></div>
-                    <span class="text-[8px] text-slate-400 mt-1 font-mono hidden sm:block"><?= str_pad((string) $hora, 2, '0', STR_PAD_LEFT) ?></span>
+                    <span class="text-[8px] text-slate-400 mt-1 font-mono hidden sm:block"><?= str_pad((string) $hora, 2, '0', STR_PAD_LEFT) ?>h</span>
                     <div class="absolute bottom-full mb-1 hidden group-hover:block bg-slate-900 text-white text-[10px] py-1 px-2 rounded z-20 whitespace-nowrap">
-                        <?= str_pad((string) $hora, 2, '0', STR_PAD_LEFT) ?>:00 — <?= (int) $valor ?>
+                        <?= str_pad((string) $hora, 2, '0', STR_PAD_LEFT) ?>:00 — <?= (int) $valor ?> eventos
                     </div>
                 </div>
             <?php endforeach; ?>
@@ -255,7 +258,7 @@ $funnel_base = max(1, (int) ($funnel['visita'] ?? 0));
     </div>
 </div>
 
-<div class="glass-card p-8 mt-8 relative z-10">
+<div id="limpieza" class="glass-card p-8 mt-8 relative z-10 scroll-mt-6">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
         <div class="flex items-center gap-3">
             <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl border border-rose-100">
@@ -264,33 +267,46 @@ $funnel_base = max(1, (int) ($funnel['visita'] ?? 0));
             <div>
                 <h2 class="text-lg font-black text-slate-900 uppercase tracking-tighter">Limpieza de inventario</h2>
                 <p class="text-[10px] text-slate-400 uppercase font-black tracking-widest">
-                    Sin vistas, carrito ni wishlist (histórico) · máx. 8 impulsos activos
-                    <?php if (($productos_fantasma_total ?? 0) > 0): ?>
-                        · <?= (int) count($productos_fantasma) ?> de <?= (int) $productos_fantasma_total ?> mostrados
-                    <?php endif; ?>
+                    <?= htmlspecialchars(improgyp_fantasma_periodo_texto($periodo)) ?> · <?= (int) ($productos_fantasma_total ?? 0) ?> fantasmas · máx. 8 impulsos activos
                 </p>
             </div>
         </div>
-        <?php if (($productos_fantasma_total ?? 0) > count($productos_fantasma)): ?>
-        <a href="dashboard.php?view=inventario_fantasma" class="inline-flex items-center gap-2 bg-[#1B263B] hover:bg-[#0E75AE] text-white px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all shrink-0">
+        <?php if (($productos_fantasma_total ?? 0) > 0): ?>
+        <a href="dashboard.php?view=inventario_fantasma&periodo=<?= urlencode($periodo) ?>" class="inline-flex items-center gap-2 bg-[#1B263B] hover:bg-[#0E75AE] text-white px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all shrink-0">
             Ver todos (<?= (int) $productos_fantasma_total ?>)
             <i class="fa-solid fa-arrow-right"></i>
-        </a>
-        <?php elseif (($productos_fantasma_total ?? 0) > 0): ?>
-        <a href="dashboard.php?view=inventario_fantasma" class="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-wider text-[#1B263B] border border-[#1B263B]/30 px-4 py-2 rounded-xl hover:bg-[#1B263B]/5 shrink-0">
-            Lista completa <i class="fa-solid fa-list"></i>
         </a>
         <?php endif; ?>
     </div>
 
-    <?php if (empty($productos_fantasma) && ($productos_fantasma_total ?? 0) === 0): ?>
-        <p class="text-sm text-slate-500 text-center py-4">Todos los productos publicados tienen al menos una interacción registrada.</p>
+    <?php if (($productos_fantasma_total ?? 0) === 0): ?>
+        <p class="text-sm text-slate-500 text-center py-4">En este periodo todos los productos publicados tuvieron ficha, carrito o wishlist.</p>
     <?php else: ?>
-        <?php
-        $productos_fantasma_carrusel = array_slice($productos_fantasma, 0, 10);
-        include __DIR__ . '/inventario_fantasma_carousel.php';
-        ?>
-        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Listado detallado</p>
-        <?php $fantasma_compact = true; include __DIR__ . '/inventario_fantasma_table.php'; ?>
+        <form method="get" action="dashboard.php#limpieza" class="flex flex-col sm:flex-row gap-2 mb-4">
+            <input type="hidden" name="view" value="radar">
+            <input type="hidden" name="periodo" value="<?= htmlspecialchars($periodo) ?>">
+            <label class="sr-only" for="radar-fantasma-q">Buscar producto fantasma</label>
+            <input id="radar-fantasma-q" type="search" name="q" value="<?= htmlspecialchars($radar_q ?? '') ?>" placeholder="Buscar por nombre o código…" class="flex-1 premium-input px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-200">
+            <button type="submit" class="bg-[#1B263B] hover:bg-[#0E75AE] text-white px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider">Buscar</button>
+            <?php if (($radar_q ?? '') !== ''): ?>
+            <a href="dashboard.php?view=radar&periodo=<?= urlencode($periodo) ?>#limpieza" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-500 border border-slate-200 hover:bg-slate-50 text-center">Limpiar</a>
+            <?php endif; ?>
+        </form>
+        <?php if (($radar_q ?? '') === ''): ?>
+            <p class="text-sm text-slate-500">Escribe un nombre o un código. Los resultados aparecen aquí para impulsarlos 24 h.</p>
+        <?php else: ?>
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">
+                <?= (int) ($radar_q_total ?? 0) ?> coincidencia<?= ((int) ($radar_q_total ?? 0)) === 1 ? '' : 's' ?>
+                <?php if ((int) ($radar_q_total ?? 0) > count($productos_fantasma)): ?>
+                    · mostrando <?= (int) count($productos_fantasma) ?>
+                <?php endif; ?>
+            </p>
+            <?php $fantasma_compact = true; include __DIR__ . '/inventario_fantasma_table.php'; ?>
+            <?php if ((int) ($radar_q_total ?? 0) > count($productos_fantasma)): ?>
+            <a href="dashboard.php?view=inventario_fantasma&periodo=<?= urlencode($periodo) ?>&q=<?= urlencode($radar_q) ?>" class="inline-flex items-center gap-2 mt-4 text-[11px] font-black uppercase tracking-wider text-[#0E75AE] hover:text-[#1B263B]">
+                Ver el resto en la lista completa <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <?php endif; ?>
+        <?php endif; ?>
     <?php endif; ?>
 </div>

@@ -172,10 +172,26 @@
 
     async function loadCatalogo() {
         if (catalogoReady) return catalogoLanding;
+        const cached = typeof window.improgypCatalogoLeer === 'function' ? window.improgypCatalogoLeer() : null;
+        if (Array.isArray(cached)) {
+            catalogoLanding = cached;
+            catalogoReady = true;
+            migrateLandingCartWishlist();
+            refreshCardWishlistButtons();
+            return catalogoLanding;
+        }
+        if (Array.isArray(window.IMPROGYP_CATALOGO)) {
+            catalogoLanding = window.IMPROGYP_CATALOGO;
+            catalogoReady = true;
+            migrateLandingCartWishlist();
+            refreshCardWishlistButtons();
+            return catalogoLanding;
+        }
         try {
             const res = await fetch('catalogo.json?v=' + Date.now());
             const data = await res.json();
             catalogoLanding = Array.isArray(data) ? data : [];
+            if (typeof window.improgypCatalogoGuardar === 'function') window.improgypCatalogoGuardar(catalogoLanding);
         } catch (e) {
             catalogoLanding = [];
         }
@@ -285,20 +301,25 @@
         const secTop = document.querySelector('[data-home-ranking-section="mas_vendidos"]');
         if (!secTend && !secTop) return;
 
-        try {
-            const rankUrl = (typeof improgypApiUrl === 'function' ? improgypApiUrl('api_ranking.php') : 'api_ranking.php') + '?v=' + Date.now();
-            const res = await fetch(rankUrl);
-            if (res.ok) {
-                const data = await res.json();
-                if (data && typeof data === 'object') {
-                    datosRankingLanding = {
-                        impulsados: Array.isArray(data.impulsados) ? data.impulsados : [],
-                        tendencias: Array.isArray(data.tendencias) ? data.tendencias : []
-                    };
-                }
+        const aplicarRanking = (data) => {
+            if (!data || typeof data !== 'object') return;
+            datosRankingLanding = {
+                impulsados: Array.isArray(data.impulsados) ? data.impulsados : [],
+                tendencias: Array.isArray(data.tendencias) ? data.tendencias : []
+            };
+            if (typeof window.improgypRankingGuardar === 'function') window.improgypRankingGuardar(datosRankingLanding);
+        };
+        const cachedRank = typeof window.improgypRankingLeer === 'function' ? window.improgypRankingLeer() : null;
+        if (!cachedRank) {
+            try {
+                const rankUrl = (typeof improgypApiUrl === 'function' ? improgypApiUrl('api_ranking.php') : 'api_ranking.php') + '?v=' + Date.now();
+                const res = await fetch(rankUrl);
+                if (res.ok) aplicarRanking(await res.json());
+            } catch (e) {
+                /* mantener orden estático inicial si api_ranking no responde */
             }
-        } catch (e) {
-            /* mantener orden estático inicial si api_ranking no responde */
+        } else {
+            aplicarRanking(cachedRank);
         }
 
         const ordenado = dedupCatalogoOrdenado();
@@ -651,6 +672,10 @@
             relatedContainer.innerHTML = buildRelatedHTML(prod);
         }
 
+        if (!history.state || !history.state.modal) {
+            history.pushState({ modal: true, productName: currentIdent }, '');
+        }
+
         modal.classList.remove('hidden');
         void modal.offsetWidth;
         modal.classList.add('show');
@@ -658,12 +683,16 @@
         document.body.style.overflow = 'hidden';
     };
 
-    window.cerrarModalProductoLanding = function (e) {
+    window.cerrarModalProductoLanding = function (e, fromPopState) {
         if (e && e.target && e.target.id !== 'product-modal') {
             const closeBtn = e.target.closest('button[aria-label="Cerrar"]');
             if (!closeBtn && e.target.innerHTML !== '×' && e.target.innerHTML !== '&times;') {
                 return;
             }
+        }
+        if (!fromPopState && history.state && history.state.modal) {
+            history.back();
+            return;
         }
         const modal = document.getElementById('product-modal');
         if (!modal) return;
@@ -750,6 +779,14 @@
         });
     }
 
+    window.addEventListener('popstate', (e) => {
+        if (!e.state || !e.state.modal) {
+            cerrarModalProductoLanding(null, true);
+        } else if (e.state.productName) {
+            abrirModalProductoLanding(e.state.productName);
+        }
+    });
+
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') cerrarModalProductoLanding();
     });
@@ -759,8 +796,9 @@
         const cfgP = typeof window.improgypCargarConfigCheckout === 'function'
             ? window.improgypCargarConfigCheckout()
             : Promise.resolve(null);
-        await Promise.all([loadCatalogo(), cfgP]);
-        await hydrateHomeRankingSections();
+        await loadCatalogo();
+        hydrateHomeRankingSections();
+        cfgP.catch(() => {});
         const openId = window.IMPROGYP_OPEN_PRODUCT;
         if (openId) {
             setTimeout(() => abrirModalProductoLanding(openId), 300);

@@ -523,61 +523,6 @@ elseif ($vista === 'seo') {
 elseif ($vista === 'ads') { 
     if (file_exists(__DIR__ . '/ads.json')) { $ad_guardado = json_decode(file_get_contents(__DIR__ . '/ads.json'), true); }
     if (!is_array($ad_guardado)) $ad_guardado = [];
-    if (!isset($ad_guardado['splits']) || !is_array($ad_guardado['splits'])) $ad_guardado['splits'] = [];
-    if (!isset($ad_guardado['banners']) || !is_array($ad_guardado['banners'])) $ad_guardado['banners'] = [];
-
-    // Migrar: Glass/Marquee fuera; Split legado en banners → splits; pos card → cada_n_filas
-    $adsDirty = false;
-    $bannersNew = [];
-    foreach ($ad_guardado['banners'] as $b) {
-        $estilo = $b['estilo'] ?? '';
-        if ($estilo === 'glass' || $estilo === 'marquee') {
-            $adsDirty = true;
-            continue;
-        }
-        if ($estilo === 'split') {
-            $cada = (int) ($b['cada_n_filas'] ?? 0);
-            if ($cada < 1) {
-                $pos = (int) ($b['pos'] ?? 0);
-                $cada = $pos >= 1 ? max(1, (int) ceil($pos / 3)) : 4;
-            }
-            $ad_guardado['splits'][] = [
-                'etiqueta'     => $b['etiqueta'] ?? 'PROMO',
-                'titulo'       => $b['titulo'] ?? '',
-                'desc'         => $b['desc'] ?? '',
-                'extra'        => $b['extra'] ?? '',
-                'img_url'      => $b['img_url'] ?? '',
-                'link'         => $b['link'] ?? '',
-                'activo'       => $b['activo'] ?? true,
-                'cada_n_filas' => max(1, min(20, $cada)),
-            ];
-            $adsDirty = true;
-            continue;
-        }
-        $bannersNew[] = $b;
-    }
-    // Splits con `pos` (modelo viejo) → cada_n_filas
-    foreach ($ad_guardado['splits'] as $si => $s) {
-        $cada = (int) ($s['cada_n_filas'] ?? 0);
-        if ($cada < 1) {
-            $pos = (int) ($s['pos'] ?? 0);
-            $cada = $pos >= 1 ? max(1, (int) ceil($pos / 3)) : 4;
-            $ad_guardado['splits'][$si]['cada_n_filas'] = max(1, min(20, $cada));
-            unset($ad_guardado['splits'][$si]['pos']);
-            $adsDirty = true;
-        } elseif (isset($s['pos'])) {
-            unset($ad_guardado['splits'][$si]['pos']);
-            $adsDirty = true;
-        }
-    }
-    if ($adsDirty) {
-        $ad_guardado['banners'] = array_values($bannersNew);
-        $ad_guardado['splits'] = array_values($ad_guardado['splits']);
-        file_put_contents(
-            __DIR__ . '/ads.json',
-            json_encode($ad_guardado, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
-        );
-    }
     try { $catalogo_local = $pdo->query("SELECT DISTINCT nombre, codigo FROM improgyp_catalogo WHERE publicado = 1 ORDER BY nombre ASC")->fetchAll(PDO::FETCH_ASSOC); } catch(Exception $e) {}
 }
 elseif ($vista === 'pedidos') {
@@ -990,8 +935,6 @@ function extraerTextos($html) {
 
         // --- GESTIÓN DE PAUTAS (REPEATER) ---
         let videoCounter = <?= isset($videos) && is_array($videos) ? count($videos) : 1 ?>;
-        let splitCounter = <?= isset($splits) && is_array($splits) ? count($splits) : 1 ?>;
-        let bannerCounter = <?= (isset($banners) && is_array($banners)) ? count($banners) : 1 ?>;
 
         function agregarFilaVideo() {
             const contenedor = document.getElementById('contenedor-videos');
@@ -1031,116 +974,6 @@ function extraerTextos($html) {
             `;
             contenedor.insertAdjacentHTML('beforeend', html);
             videoCounter++;
-        }
-
-        function agregarFilaSplit() {
-            const contenedor = document.getElementById('contenedor-splits');
-            const totalActual = contenedor.querySelectorAll('.split-row').length;
-            if (totalActual >= 6) { alert('Máximo 6 splits permitidos.'); return; }
-
-            const html = `
-                <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 relative group hover:border-indigo-400/30 transition-all split-row animate-fade-in shadow-sm hover:shadow-md">
-                    <div class="absolute top-4 right-4 flex gap-2 z-10">
-                        <label class="relative inline-flex items-center cursor-pointer scale-75">
-                            <input type="checkbox" name="split_activo[${splitCounter}]" class="sr-only peer" checked>
-                            <div class="w-9 h-5 bg-slate-200 rounded-full peer peer-checked:bg-indigo-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
-                        </label>
-                        <button type="button" onclick="this.closest('.split-row').remove()" class="text-slate-300 hover:text-rose-500 transition-colors"><i class="fa-solid fa-trash"></i></button>
-                    </div>
-                    <input type="hidden" name="split_img_actual[${splitCounter}]" value="">
-                    <div class="space-y-3 pt-2">
-                        <div class="aspect-[4/3] bg-slate-100 border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center text-slate-300 gap-2 mb-2">
-                            <i class="fa-solid fa-image text-2xl"></i>
-                            <span class="text-[10px] font-bold uppercase tracking-widest">Nuevo Split</span>
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Imagen</label>
-                            <input type="file" name="split_img[${splitCounter}]" accept="image/*" class="w-full text-[10px] file:bg-indigo-50 file:text-indigo-700 file:border-0 file:rounded-lg file:px-3 file:py-1 file:font-black cursor-pointer">
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">En la fila N</label>
-                                <input type="number" name="split_cada_n_filas[${splitCounter}]" min="1" max="20" value="4" class="w-full premium-input rounded-xl px-4 py-2 text-xs font-black">
-                            </div>
-                            <div>
-                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Etiqueta</label>
-                                <input type="text" name="split_etiqueta[${splitCounter}]" value="PROMO" class="w-full premium-input rounded-xl px-4 py-2 text-xs font-black text-indigo-600">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Título</label>
-                            <input type="text" name="split_titulo[${splitCounter}]" class="w-full premium-input rounded-xl px-4 py-2 text-sm font-black">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Descripción</label>
-                            <textarea name="split_desc[${splitCounter}]" rows="2" class="w-full premium-input rounded-xl px-3 py-2 text-xs"></textarea>
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">CTA</label>
-                                <input type="text" name="split_extra[${splitCounter}]" placeholder="Ver más" class="w-full premium-input rounded-xl px-3 py-2 text-xs font-bold">
-                            </div>
-                            <div>
-                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Link</label>
-                                <input type="text" name="split_link[${splitCounter}]" value="https://wa.me/593991754887" class="w-full premium-input rounded-xl px-3 py-2 text-xs">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            contenedor.insertAdjacentHTML('beforeend', html);
-            splitCounter++;
-        }
-
-        function agregarFilaBanner() {
-            const contenedor = document.getElementById('contenedor-banners');
-            const totalActual = contenedor.querySelectorAll('.banner-row').length;
-            if (totalActual >= 6) { alert('Máximo 6 banners permitidos.'); return; }
-
-            const html = `
-                <div class="bg-slate-50 border border-slate-100 rounded-[2.5rem] p-8 relative group hover:border-blue-400/30 transition-all banner-row animate-fade-in shadow-sm hover:shadow-md">
-                    <div class="absolute top-6 right-8 flex gap-3">
-                        <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" name="banner_activo[${bannerCounter}]" class="sr-only peer" checked>
-                            <div class="w-9 h-5 bg-slate-200 rounded-full peer peer-checked:bg-blue-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
-                        </label>
-                        <button type="button" onclick="this.closest('.banner-row').remove()" class="text-slate-300 hover:text-rose-500 transition-colors"><i class="fa-solid fa-trash-can shadow-sm"></i></button>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                        <input type="hidden" name="banner_estilo[${bannerCounter}]" value="respiracion">
-                        <div class="lg:col-span-1">
-                            <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Cada N filas</label>
-                            <input type="number" name="banner_cada_n_filas[${bannerCounter}]" min="1" max="20" value="4" class="w-full premium-input rounded-xl px-4 py-2 text-xs font-black">
-                        </div>
-                        <div class="lg:col-span-3">
-                            <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1 italic">Etiqueta (Pill)</label>
-                            <input type="text" name="banner_etiqueta[${bannerCounter}]" value="PROMO" class="w-full premium-input rounded-xl px-4 py-2 text-xs font-black text-blue-600">
-                        </div>
-                        <div class="lg:col-span-4 banner-field-group">
-                            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                                <div class="lg:col-span-2">
-                                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Título Principal</label>
-                                    <input type="text" name="banner_titulo[${bannerCounter}]" class="w-full premium-input rounded-xl px-4 py-2 text-sm font-black text-slate-900">
-                                </div>
-                                <div class="lg:col-span-2">
-                                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Texto del botón (CTA)</label>
-                                    <input type="text" name="banner_extra[${bannerCounter}]" placeholder="Ej: Consultar envíos" class="w-full premium-input rounded-xl px-4 py-2 text-xs font-bold">
-                                </div>
-                                <div class="lg:col-span-2">
-                                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Link o WhatsApp</label>
-                                    <input type="text" name="banner_link[${bannerCounter}]" value="https://wa.me/593991754887" class="w-full premium-input rounded-xl px-4 py-2 text-xs">
-                                </div>
-                                <div class="lg:col-span-4">
-                                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Descripción</label>
-                                    <textarea name="banner_desc[${bannerCounter}]" rows="2" class="w-full premium-input rounded-2xl px-4 py-3 text-xs leading-relaxed"></textarea>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            contenedor.insertAdjacentHTML('beforeend', html);
-            bannerCounter++;
         }
 
         function confirmarEliminarImpulso(nombre) {

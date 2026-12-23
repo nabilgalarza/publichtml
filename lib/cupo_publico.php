@@ -68,27 +68,47 @@ if (!function_exists('improgyp_cupo_permite')) {
      */
     function improgyp_cupo_permite(string $clave, int $porMinuto, int $porDia = 0, bool $anotar = true): array
     {
+        $ruta = improgyp_cupo_archivo($clave);
+        $fh = fopen($ruta, 'c+');
+        if ($fh === false) {
+            return ['ok' => true, 'retry' => 0];
+        }
+        if (!flock($fh, LOCK_EX)) {
+            fclose($fh);
+            return ['ok' => true, 'retry' => 0];
+        }
+
+        $data = json_decode((string) stream_get_contents($fh), true);
         $ahora = time();
-        $marcas = array_values(array_filter(
-            improgyp_cupo_leer($clave),
-            static fn (int $ts): bool => ($ahora - $ts) < 86400
-        ));
+        $marcas = [];
+        if (is_array($data)) {
+            foreach ($data as $ts) {
+                if ((is_int($ts) || (is_string($ts) && ctype_digit((string) $ts))) && ($ahora - (int) $ts) < 86400) {
+                    $marcas[] = (int) $ts;
+                }
+            }
+        }
+
         $enMinuto = 0;
         foreach ($marcas as $ts) {
             if (($ahora - $ts) < 60) {
                 $enMinuto++;
             }
         }
-        if ($enMinuto >= $porMinuto) {
-            return ['ok' => false, 'retry' => 60];
-        }
-        if ($porDia > 0 && count($marcas) >= $porDia) {
-            return ['ok' => false, 'retry' => 3600];
+        if ($enMinuto >= $porMinuto || ($porDia > 0 && count($marcas) >= $porDia)) {
+            flock($fh, LOCK_UN);
+            fclose($fh);
+            return ['ok' => false, 'retry' => $enMinuto >= $porMinuto ? 60 : 3600];
         }
         if ($anotar) {
             $marcas[] = $ahora;
-            improgyp_cupo_guardar($clave, $marcas);
+            rewind($fh);
+            ftruncate($fh, 0);
+            fwrite($fh, json_encode(array_values($marcas)));
+            fflush($fh);
         }
+        flock($fh, LOCK_UN);
+        fclose($fh);
         return ['ok' => true, 'retry' => 0];
     }
 }

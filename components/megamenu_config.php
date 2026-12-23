@@ -3,6 +3,85 @@
  * Configuración y normalización del megamenú B2C (compartido header + dashboard).
  */
 
+/**
+ * Vista en columnas (todas a la vez). Para volver al menú por divisiones,
+ * en config_header.json pon "megamenu_layout": "divisiones".
+ */
+function improgyp_megamenu_columnas() {
+    $col = static function (string $id, string $title, string $icon, string $iconColor, array $links): array {
+        $items = [];
+        foreach ($links as $name => $value) {
+            $items[] = ['name' => $name, 'linkType' => 'category', 'linkValue' => $value];
+        }
+        return [
+            'id' => $id,
+            'title' => $title,
+            'icon' => $icon,
+            'iconColor' => $iconColor,
+            'titleLeft' => '',
+            'titleRight' => '',
+            'linksLeft' => $items,
+            'linksRight' => [],
+        ];
+    };
+    return [
+        $col('manuales', 'Herramientas Generales', 'fa-tools', 'text-rose-500', [
+            'Herramientas manuales' => 'Herramientas Manuales',
+            'Medición' => 'Herramientas de Medición',
+            'Herramientas' => 'Herramientas',
+            'Herramientas varias' => 'Herramientas Varias',
+        ]),
+        $col('drywall', 'Drywall & Yeso', 'fa-trowel-bricks', 'text-[#0E75AE]', [
+            'Herramientas drywall' => 'Herramientas Drywall',
+            'Lijadoras de paneles' => 'Lijadoras de Paneles de Yeso',
+            'Lijadoras orbitales' => 'Lijadoras Orbitales',
+        ]),
+        $col('potencia', 'Línea de Potencia', 'fa-bolt', 'text-amber-500', [
+            'Taladros percutores' => 'Taladros Percutores',
+            'Amoladoras' => 'Amoladoras',
+            'Mezcladores' => 'Mezclador de Paletas',
+            'Cortadoras' => 'Cortadoras',
+            'Línea de concreto' => 'Línea de Concreto',
+        ]),
+        $col('aplicacion', 'Aplicación & Limpieza', 'fa-spray-can-sparkles', 'text-[#0E75AE]', [
+            'Pintura' => 'Herramientas de Pintura',
+            'Pulverizadores' => 'Pulverizadores de Pintura',
+            'Pistolas de silicona' => 'Pistolas de Silicona',
+            'Aire caliente' => 'Pistolas de Aire Caliente',
+            'Sopladoras' => 'Sopladoras',
+            'Aspiradoras' => 'Limpieza al Vacío',
+            'Acabados' => 'Acabados',
+            'Revestimientos' => 'Revestimientos',
+        ]),
+        $col('consumo', 'Accesorios & Kits', 'fa-gears', 'text-slate-400', [
+            'Fijaciones' => 'Fijaciones',
+            'Abrasivos' => 'Abrasivos',
+            'Accesorios' => 'Accesorios',
+            'Cintas' => 'Cintas',
+            'Consumibles' => 'Consumibles',
+        ]),
+        $col('seguridad', 'Seguridad Industrial', 'fa-user-shield', 'text-emerald-500', [
+            'Seguridad industrial' => 'Seguridad Industrial',
+        ]),
+    ];
+}
+
+/** Menú que ve la tienda: columnas o el guardado en config_header.json. */
+function improgyp_megamenu_activo(): array {
+    $path = dirname(__DIR__) . '/config_header.json';
+    $cfg = [];
+    if (is_file($path)) {
+        $decoded = json_decode((string) file_get_contents($path), true);
+        if (is_array($decoded)) {
+            $cfg = $decoded;
+        }
+    }
+    if (($cfg['megamenu_layout'] ?? '') === 'columnas') {
+        return improgyp_megamenu_columnas();
+    }
+    return improgyp_normalize_megamenu($cfg['megamenu'] ?? null);
+}
+
 function improgyp_megamenu_defaults() {
     return [
         [
@@ -124,6 +203,8 @@ function improgyp_megamenu_js_map(array $divisions) {
     $map = [];
     foreach ($divisions as $div) {
         $map[$div['id']] = [
+            'title' => $div['title'],
+            'icon' => $div['icon'],
             'titleLeft' => $div['titleLeft'],
             'titleRight' => $div['titleRight'],
             'linksLeft' => $div['linksLeft'],

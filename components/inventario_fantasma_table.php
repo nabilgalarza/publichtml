@@ -32,6 +32,9 @@ $fantasma_compact = $fantasma_compact ?? false;
                     </td>
                     <td class="px-4 py-3">
                         <div class="text-sm font-black text-slate-900 leading-tight"><?= htmlspecialchars($pf['nombre']) ?></div>
+                        <?php if (!empty($pf['codigo'])): ?>
+                        <div class="text-[10px] text-[#1B263B]/70 font-bold mt-0.5"><?= htmlspecialchars($pf['codigo']) ?></div>
+                        <?php endif; ?>
                         <?php if ($fantasma_compact && !empty($pf['categoria'])): ?>
                         <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wide mt-0.5"><?= htmlspecialchars($pf['categoria']) ?></div>
                         <?php endif; ?>

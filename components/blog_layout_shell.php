@@ -7,7 +7,9 @@ $bl_stage_id = $bl_stage_id ?? 'bl-stage';
 $bl_pagination_id = $bl_pagination_id ?? 'bl-pagination';
 $bl_open_in_modal = !empty($bl_open_in_modal);
 ?>
+<?php if (empty($bl_omit_font_link)): ?>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<?php endif; ?>
 <style>
 .bl-section { padding: 80px 0; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); }
 .bl-section.bl-section--page { padding-top: 24px; }
@@ -802,6 +804,7 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
         syncControls();
     }
 
+    function arrancarBlog() {
     if (CFG.layout === 'carousel') {
         if (paginationEl) paginationEl.hidden = false;
         renderCarousel();
@@ -823,6 +826,12 @@ $bl_open_in_modal = !empty($bl_open_in_modal);
         }
     } else {
         goToPage(0);
+    }
+    }
+    if (typeof improgypApiUrl === 'function' || document.readyState !== 'loading') {
+        arrancarBlog();
+    } else {
+        document.addEventListener('DOMContentLoaded', arrancarBlog, { once: true });
     }
 })();
 </script>

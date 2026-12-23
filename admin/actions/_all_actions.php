@@ -207,8 +207,9 @@ if (($_POST['action'] ?? '') === 'actualizar_masivo_csv' && isset($_FILES['archi
 
     // GUARDADO DINÁMICO DE ADS (MULTI-AD SUPPORT)
     if ($_POST['action'] === 'guardar_ad') {
+        require_once IMPROGYP_ROOT . '/lib/catalogo_variantes.php';
         @set_time_limit(300);
-        $ad_data = ['videos' => [], 'banners' => [], 'splits' => []];
+        $ad_data = ['videos' => [], 'banners' => [], 'splits' => []]; // banners/splits: legado vacío (función retirada)
         
         // 1. PROCESAR VIDEOS (Discovery Ads)
         if (isset($_POST['video_link'])) {
@@ -254,68 +255,7 @@ if (($_POST['action'] ?? '') === 'actualizar_masivo_csv' && isset($_FILES['archi
             }
         }
 
-        // 2. SPLITS (rompetráfico individual por posición, como videos)
-        if (isset($_POST['split_titulo'])) {
-            foreach ($_POST['split_titulo'] as $i => $titulo) {
-                if (empty(trim((string) $titulo))) {
-                    continue;
-                }
-                $img_url = $_POST['split_img_actual'][$i] ?? '';
-                if (isset($_FILES['split_img']['tmp_name'][$i]) && $_FILES['split_img']['error'][$i] === UPLOAD_ERR_OK) {
-                    $tmp_name = $_FILES['split_img']['tmp_name'][$i];
-                    $img_gd = @imagecreatefromstring(file_get_contents($tmp_name));
-                    if ($img_gd !== false) {
-                        if (!is_dir(IMPROGYP_ROOT . '/ads_media')) mkdir(IMPROGYP_ROOT . '/ads_media', 0755, true);
-                        $nombre_archivo = "split_" . time() . "_" . $i . ".webp";
-                        if (imagewebp($img_gd, IMPROGYP_ROOT . '/ads_media/' . $nombre_archivo, 85)) {
-                            if (!empty($img_url)) borrarFotoFisica($img_url);
-                            $img_url = "ads_media/" . $nombre_archivo;
-                        }
-                        imagedestroy($img_gd);
-                    }
-                }
-                $ad_data['splits'][] = [
-                    'etiqueta'     => trim($_POST['split_etiqueta'][$i] ?? ''),
-                    'titulo'       => trim($titulo),
-                    'desc'         => trim($_POST['split_desc'][$i] ?? ''),
-                    'extra'        => trim($_POST['split_extra'][$i] ?? ''),
-                    'img_url'      => $img_url,
-                    'link'         => trim($_POST['split_link'][$i] ?? ''),
-                    'activo'       => isset($_POST['split_activo'][$i]),
-                    'cada_n_filas' => max(1, min(20, (int) ($_POST['split_cada_n_filas'][$i] ?? 4))),
-                ];
-            }
-        }
-
-        // 3. BANNERS (Respiración — cada N filas)
-        if (isset($_POST['banner_titulo'])) {
-            foreach ($_POST['banner_titulo'] as $i => $titulo) {
-                if (!empty(trim($titulo))) {
-                    $estiloRaw = trim((string) ($_POST['banner_estilo'][$i] ?? 'respiracion'));
-                    // Glass / Split / Marquee legacy: no guardar aquí
-                    if ($estiloRaw === 'glass' || $estiloRaw === 'split' || $estiloRaw === 'marquee') {
-                        continue;
-                    }
-                    $estilosOk = ['respiracion'];
-                    $cadaNFilas = (int)($_POST['banner_cada_n_filas'][$i] ?? 4);
-                    $cadaNFilas = max(1, min(20, $cadaNFilas));
-
-                    $ad_data['banners'][] = [
-                        'estilo'       => in_array($estiloRaw, $estilosOk, true) ? $estiloRaw : 'respiracion',
-                        'etiqueta'     => trim($_POST['banner_etiqueta'][$i] ?? ''),
-                        'titulo'       => trim($titulo),
-                        'desc'         => trim($_POST['banner_desc'][$i] ?? ''),
-                        'extra'        => trim($_POST['banner_extra'][$i] ?? ''),
-                        'img_url'      => '',
-                        'link'         => trim($_POST['banner_link'][$i] ?? ''),
-                        'activo'       => isset($_POST['banner_activo'][$i]),
-                        'cada_n_filas' => $cadaNFilas
-                    ];
-                }
-            }
-        }
-
-        // 4. PAUTA B2B (Mayoristas)
+        // 2. PAUTA B2B (Mayoristas)
         $ad_data['b2b_activo'] = isset($_POST['b2b_activo']);
         $ad_data['b2b_pos']    = (int)($_POST['b2b_pos'] ?? 25);
         $ad_data['b2b_etiqueta'] = trim($_POST['b2b_etiqueta'] ?? 'MAYORISTAS');
@@ -327,17 +267,15 @@ if (($_POST['action'] ?? '') === 'actualizar_masivo_csv' && isset($_FILES['archi
             $img_gd = @imagecreatefromstring(file_get_contents($tmp_name));
             if ($img_gd !== false) {
                 if (!is_dir(IMPROGYP_ROOT . '/ads_media')) mkdir(IMPROGYP_ROOT . '/ads_media', 0755, true);
-                $nombre_archivo = "b2b_bg_" . time() . ".webp"; 
-                if (imagewebp($img_gd, IMPROGYP_ROOT . '/ads_media/' . $nombre_archivo, 85)) {
-                    // Limpieza física de la imagen B2B anterior
+                $nombre_archivo = "b2b_bg_" . time() . ".webp";
+                if (improgyp_gd_guardar_webp($img_gd, IMPROGYP_ROOT . '/ads_media/' . $nombre_archivo)) {
                     if (!empty($ad_data['b2b_img_url'])) borrarFotoFisica($ad_data['b2b_img_url']);
                     $ad_data['b2b_img_url'] = "ads_media/" . $nombre_archivo;
                 }
-                imagedestroy($img_gd);
             }
         }
 
-        // 5. PAUTA IA (Asistente)
+        // 3. PAUTA IA (Asistente)
         $ad_data['ia_activo']   = isset($_POST['ia_activo']);
         $ad_data['ia_etiqueta'] = trim($_POST['ia_etiqueta'] ?? 'Asesoría Gratuita');
         $ad_data['ia_titulo']   = trim($_POST['ia_titulo'] ?? '');
@@ -399,13 +337,15 @@ if (($_POST['action'] ?? '') === 'actualizar_masivo_csv' && isset($_FILES['archi
         $applyEncabezados = $_POST['action'] === 'guardar_home_landing';
         $payload = improgyp_landing_build_payload_from_post($_POST, $_FILES, $applyEncabezados);
         improgyp_landing_write_config($payload);
-        improgyp_redir_tras_publicacion_escaparate('dashboard.php?view=apariencia&sub=home&msg=home_guardado', true);
+        header('Location: dashboard.php?view=apariencia&sub=home&msg=home_guardado');
+        exit;
     }
 
     if ($_POST['action'] === 'guardar_secciones_landing') {
         require_once IMPROGYP_ROOT . '/lib/landing_save.php';
         improgyp_landing_save_encabezados_only($_POST);
-        improgyp_redir_tras_publicacion_escaparate('dashboard.php?view=apariencia&sub=home&msg=home_guardado', true);
+        header('Location: dashboard.php?view=apariencia&sub=home&msg=home_guardado');
+        exit;
     }
 
     if ($_POST['action'] === 'guardar_redes_sociales') {

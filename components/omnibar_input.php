@@ -2,12 +2,12 @@
 /** @var string $omnibar_variant 'header' | 'mobile' */
 $variant = $omnibar_variant ?? 'header';
 $isHeader = ($variant === 'header');
-$iconClass = $isHeader ? 'fa-wand-magic-sparkles text-[#1B263B] text-sm' : 'fa-magnifying-glass text-[#1B263B] text-lg';
+$iconClass = 'fa-magnifying-glass text-[#1B263B] ' . ($isHeader ? 'text-sm' : 'text-lg');
 $wrapperClass = $isHeader
     ? 'glass-panel omni-input-wrapper w-full !py-1.5 !px-4 !bg-slate-100/30 border-slate-200/50'
     : 'omni-input-wrapper omni-mobile-bar';
 $btnClass = $isHeader ? 'btn-send !w-8 !h-8 !shadow-none' : 'btn-send';
-$iconBtnClass = $isHeader ? 'fa-solid fa-paper-plane text-[10px]' : 'fa-solid fa-paper-plane text-sm';
+$iconBtnClass = 'fa-solid fa-wand-magic-sparkles ' . ($isHeader ? 'text-xs' : 'text-sm');
 $inputId = $isHeader ? ' id="omni-input-field"' : '';
 $placeholder = $isHeader ? 'Busca producto o pregúntale a la IA' : 'Buscar';
 ?>

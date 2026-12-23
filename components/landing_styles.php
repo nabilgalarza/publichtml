@@ -1,5 +1,4 @@
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
     :root { --theme-green: #1B263B; --theme-accent: #0E75AE; }
     body.landing-page {
         font-family: 'Inter', sans-serif;
@@ -249,7 +248,7 @@
         font-size: 12px;
         font-weight: 700;
         color: #ffffff;
-        background: #e3601b;
+        background: #1B263B;
         padding: 2px 8px;
         border-radius: 4px;
         display: inline-block;
@@ -259,7 +258,7 @@
         font-size: 13px;
         font-weight: 700;
         color: white;
-        background: var(--theme-green);
+        background: #e3601b;
         border-radius: 8px;
         display: inline-flex;
         align-items: center;
@@ -271,7 +270,7 @@
     }
     .btn-IMPROGYP:hover {
         transform: scale(1.02);
-        background: var(--theme-accent);
+        background: #c45116;
         box-shadow: 0 4px 15px rgba(27, 38, 59, 0.25);
     }
     #product-modal.hidden {

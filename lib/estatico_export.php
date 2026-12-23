@@ -18,7 +18,7 @@ if (!function_exists('improgyp_estatico_reescribir')) {
         $prefijos = [
             'img_seo/' => $portada,
             'img_catalogo/' => $asset,
-            'ads_media/' => $asset,
+            'ads_media/' => $portada,
             'uploads/' => $asset,
             'logos_bancos/' => $asset,
         ];
@@ -57,6 +57,8 @@ if (!function_exists('improgyp_estatico_render')) {
         $_SERVER['SCRIPT_NAME'] = $phpFile;
         $_SERVER['PHP_SELF'] = $phpFile;
 
+        $GLOBALS['improgyp_omnibar_styles'] = false;
+        $GLOBALS['improgyp_ai_bubble'] = false;
         ob_start();
         include IMPROGYP_ROOT . '/' . ltrim($phpFile, '/');
         $html = ob_get_clean();
@@ -81,18 +83,19 @@ if (!function_exists('improgyp_exportar_html_estatico')) {
         if (!defined('IMPROGYP_STATIC_EXPORT')) {
             define('IMPROGYP_STATIC_EXPORT', true);
         }
-        $paginas = [
-            'index.php' => ['uri' => '/', 'dest' => 'index.html'],
-            'productos.php' => ['uri' => '/productos', 'dest' => 'productos.html'],
-        ];
+        $php = PHP_BINARY ?: 'php';
+        $script = IMPROGYP_ROOT . '/scripts/exportar_tienda_estatica.php';
+        $paginas = ['index' => 'index.html', 'productos' => 'productos.html'];
         $escritos = [];
-        foreach ($paginas as $php => $meta) {
-            $html = improgyp_estatico_render($php, $meta['uri']);
-            if ($html === '') {
-                return ['ok' => false, 'archivos' => $escritos, 'error' => 'No se pudo renderizar ' . $php];
+        foreach ($paginas as $nombre => $destName) {
+            $out = [];
+            $code = 0;
+            exec(escapeshellarg($php) . ' ' . escapeshellarg($script) . ' ' . escapeshellarg($nombre) . ' 2>&1', $out, $code);
+            $dest = IMPROGYP_ROOT . '/' . $destName;
+            if ($code !== 0 || !is_file($dest)) {
+                $motivo = trim(implode("\n", array_slice($out, -6)));
+                return ['ok' => false, 'archivos' => $escritos, 'error' => $motivo !== '' ? $motivo : 'No se pudo renderizar ' . $nombre];
             }
-            $dest = IMPROGYP_ROOT . '/' . $meta['dest'];
-            file_put_contents($dest, $html);
             $escritos[] = $dest;
         }
         return ['ok' => true, 'archivos' => $escritos, 'error' => ''];
@@ -162,6 +165,9 @@ if (!function_exists('improgyp_publicar_pages')) {
     /** @return array{ok:bool,motivo:string} */
     function improgyp_publicar_pages(): array
     {
+        if (!function_exists('exec')) {
+            return ['ok' => false, 'motivo' => 'Este hosting no permite lanzar el deploy (exec desactivado).'];
+        }
         $dir = improgyp_publicar_pages_preparar();
         if ($dir === '') {
             return ['ok' => false, 'motivo' => 'No se pudo armar pages_public'];

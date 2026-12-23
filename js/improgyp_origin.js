@@ -22,6 +22,8 @@
         return join(window.IMPROGYP_API_ORIGIN, path);
     };
     window.improgypAssetUrl = function (path) {
+        var clean = String(path || '').replace(/^\.\//, '').replace(/^\//, '');
+        if (clean.indexOf('ads_media/') === 0 && window.improgypSitioEstatico()) return clean;
         return join(window.IMPROGYP_ASSET_ORIGIN, path);
     };
     window.improgypSitioEstatico = function () {
@@ -39,6 +41,41 @@
     };
     window.improgypHomeUrl = function () {
         return window.improgypSitioEstatico() ? 'index.html' : 'index.php';
+    };
+
+    var CACHE_MS = 20000;
+    function leerCaja(clave) {
+        try {
+            var raw = sessionStorage.getItem(clave);
+            if (!raw) return null;
+            var box = JSON.parse(raw);
+            if (!box || Date.now() - box.t > CACHE_MS) return null;
+            return box.data;
+        } catch (e) {
+            return null;
+        }
+    }
+    function guardarCaja(clave, data) {
+        try {
+            sessionStorage.setItem(clave, JSON.stringify({ t: Date.now(), data: data }));
+        } catch (e) {}
+    }
+    window.improgypCatalogoLeer = function () {
+        var data = leerCaja('improgyp_catalogo');
+        return Array.isArray(data) ? data : null;
+    };
+    window.improgypCatalogoGuardar = function (data) {
+        if (!Array.isArray(data)) return;
+        window.IMPROGYP_CATALOGO = data;
+        guardarCaja('improgyp_catalogo', data);
+    };
+    window.improgypRankingLeer = function () {
+        var data = leerCaja('improgyp_ranking');
+        return data && typeof data === 'object' ? data : null;
+    };
+    window.improgypRankingGuardar = function (data) {
+        if (!data || typeof data !== 'object') return;
+        guardarCaja('improgyp_ranking', data);
     };
 
     var checkoutCfgPromise = null;

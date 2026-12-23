@@ -6,19 +6,9 @@
     min-height: 0;
 }
 
-/* CTAs home: ghost móvil, outline desktop */
-.locales-home-cta--desktop {
-    display: none;
-}
 @media (min-width: 768px) {
     .locales-showroom-widget:not(.locales-showroom-widget--compact) {
         min-height: 180px;
-    }
-    .locales-home-cta--mobile {
-        display: none !important;
-    }
-    .locales-home-cta--desktop {
-        display: flex;
     }
 }
 

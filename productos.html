@@ -72,182 +72,6 @@
         }
         .cat-bar-up { top: 0 !important; }
 
-        /* Rompetráfico catálogo (Sprint 5) + CTA home (.rompetrafico legacy) */
-        .rt-wrap { border-radius: 28px; overflow: hidden; transition: transform 0.35s ease, box-shadow 0.35s ease; }
-        .rt-wrap:hover { transform: translateY(-4px); box-shadow: 0 24px 60px -20px rgba(15,23,42,0.25); }
-        .rt-pill { display: inline-flex; align-items: center; gap: 6px; width: max-content; font-size: 9px; font-weight: 900; padding: 6px 14px; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 1rem; }
-        .rt-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 1.25rem; background: #0f172a; color: #fff; font-size: 11px; font-weight: 800; padding: 12px 22px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.08em; }
-        .rt-slot-card { display: flex; flex-direction: column; height: 100%; min-height: 320px; }
-        .rt-respiracion { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; background: #f8fafc; background-image: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%); border: 1px solid #e2e8f0; padding: 2.75rem 2rem 3rem; text-align: center; box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset; }
-        .rt-respiracion .rt-pill { background: rgba(27,38,59,0.08); color: #1B263B; border: 1px solid rgba(27,38,59,0.12); }
-        .rt-respiracion .rt-title { width: 100%; max-width: 32rem; margin-left: auto; margin-right: auto; margin-bottom: 0.75rem; font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 900; color: #0f172a; line-height: 1.15; text-align: center; letter-spacing: -0.02em; text-wrap: balance; }
-        .rt-respiracion .rt-desc { width: 100%; max-width: 520px; margin: 0 auto; color: #475569; font-size: 0.95rem; line-height: 1.6; text-align: center; }
-        .rt-respiracion--slot {
-            align-items: center;
-            text-align: center;
-            justify-content: center;
-            gap: 0.85rem;
-            padding: 1.5rem 1.15rem 1.55rem;
-            border-radius: 20px;
-            min-height: 320px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-            background-color: #f8fafc;
-            background-image: linear-gradient(160deg, #eef2f7 0%, #ffffff 55%, #f8fafc 100%);
-        }
-        .rt-respiracion--slot .rt-slot-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 4.25rem;
-            height: 4.25rem;
-            border-radius: 999px;
-            background: rgba(14, 117, 174, 0.1);
-            color: #0E75AE;
-            font-size: 1.85rem;
-            margin-bottom: 0.2rem;
-            flex-shrink: 0;
-            animation: rtSlotIconFloat 2.8s ease-in-out infinite;
-        }
-        @keyframes rtSlotIconFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .rt-respiracion--slot .rt-slot-icon { animation: none; }
-        }
-        .rt-respiracion--slot .rt-pill {
-            margin-bottom: 0.15rem;
-            font-size: 8px;
-            padding: 4px 10px;
-            letter-spacing: 0.14em;
-        }
-        .rt-respiracion--slot .rt-title {
-            margin: 0.1rem 0 0;
-            max-width: 12.5ch;
-            font-size: 1.28rem;
-            line-height: 1.2;
-            text-align: center;
-            text-wrap: balance;
-            display: block;
-            -webkit-line-clamp: unset;
-            overflow: visible;
-        }
-        .rt-respiracion--slot .rt-desc {
-            margin: 0.15rem 0 0;
-            max-width: 22ch;
-            font-size: 13.5px;
-            line-height: 1.55;
-            text-align: center;
-            color: #64748b;
-            display: -webkit-box;
-            -webkit-line-clamp: 5;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            flex-grow: 0;
-        }
-        .rt-respiracion--slot .rt-cta {
-            margin-top: 0.45rem;
-            padding: 10px 14px;
-            font-size: 10px;
-            width: 100%;
-            justify-content: center;
-            border-radius: 12px;
-        }
-        .rt-respiracion--slot:hover { border-color: rgba(14,117,174,0.35); }
-        .rt-respiracion--slot:hover .rt-slot-icon { background: rgba(14, 117, 174, 0.16); }
-        .rt-split { display: grid; grid-template-columns: 1fr 1fr; min-height: 220px; background: #fff; border: 1px solid #e2e8f0; }
-        .rt-split-text { padding: 2rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-        .rt-split-text .rt-pill { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
-        .rt-split-text .rt-title { font-size: clamp(1.25rem, 3vw, 1.85rem); font-weight: 900; color: #0f172a; line-height: 1.2; margin-bottom: 0.5rem; }
-        .rt-split-text .rt-desc { color: #64748b; font-size: 0.875rem; line-height: 1.55; }
-        .rt-split-img { background: #f1f5f9 center/cover no-repeat; min-height: 180px; }
-        /* Catálogo rompetraficos — solo móvil */
-        @media (max-width: 768px) {
-            .rt-wrap:hover { transform: none; }
-            /* Slot (envíos): fila completa, más bajo y legible */
-            .rt-slot-card {
-                grid-column: 1 / -1;
-                min-height: 0;
-                height: auto;
-            }
-            .rt-respiracion--slot {
-                min-height: 0;
-                padding: 1.15rem 1.2rem 1.25rem;
-                gap: 0.45rem;
-                border-radius: 18px;
-            }
-            .rt-respiracion--slot .rt-slot-icon {
-                width: 2.75rem;
-                height: 2.75rem;
-                font-size: 1.15rem;
-                margin-bottom: 0;
-            }
-            .rt-respiracion--slot .rt-pill {
-                margin-bottom: 0;
-                font-size: 8px;
-                padding: 4px 10px;
-            }
-            .rt-respiracion--slot .rt-title {
-                max-width: 22ch;
-                font-size: 1.2rem;
-                line-height: 1.18;
-            }
-            .rt-respiracion--slot .rt-desc {
-                max-width: 40ch;
-                font-size: 12.5px;
-                line-height: 1.45;
-                -webkit-line-clamp: 2;
-            }
-            .rt-respiracion--slot .rt-cta {
-                width: auto;
-                min-width: 11rem;
-                margin-top: 0.35rem;
-                padding: 9px 16px;
-                font-size: 10px;
-                border-radius: 999px;
-            }
-            /* Split (promo + foto): apilar imagen arriba */
-            .rt-split {
-                grid-template-columns: 1fr;
-                min-height: 0;
-            }
-            .rt-split-img {
-                order: -1;
-                min-height: 0;
-                aspect-ratio: 16 / 10;
-                background-size: cover;
-                background-position: center;
-            }
-            .rt-split-text {
-                padding: 1.15rem 1.2rem 1.35rem;
-                align-items: stretch;
-            }
-            .rt-split-text .rt-pill { margin-bottom: 0.55rem; }
-            .rt-split-text .rt-title {
-                font-size: 1.35rem;
-                line-height: 1.18;
-                margin-bottom: 0.4rem;
-            }
-            .rt-split-text .rt-desc {
-                font-size: 0.8125rem;
-                line-height: 1.5;
-                display: -webkit-box;
-                -webkit-line-clamp: 3;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-            }
-            .rt-split-text .rt-cta {
-                width: 100%;
-                justify-content: center;
-                margin-top: 0.85rem;
-                border-radius: 12px;
-                padding: 11px 18px;
-            }
-            .col-span-full:has(.rt-split) {
-                margin-top: 0.75rem !important;
-                margin-bottom: 0.75rem !important;
-            }
-        }
         /* Home CTA (landing_section_cta) */
         .rompetrafico { background: #17151d; color: #fff; border-radius: 24px; min-height: 320px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,0.09); box-shadow: 0 26px 60px -32px rgba(9,10,18,0.9); transition: transform .35s ease, box-shadow .35s ease, border-color .3s ease; }
         .rompetrafico:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.16); box-shadow: 0 34px 70px -32px rgba(9,10,18,0.95); }
@@ -4752,11 +4576,10 @@ document.addEventListener('keydown', (e) => {
             const grid = document.getElementById('grid-productos');
             if (productosUnicos.length === 0) { grid.innerHTML = `<div class="col-span-full text-center py-16 text-slate-500 font-medium">No hay productos para mostrar.</div>`; return; }
 
-            // POOL DE ANUNCIOS ACTIVOS (Videos + Banners)
+            // POOL DE ANUNCIOS (videos + B2B por posición de card)
             let activeVideos = (adData.videos || []).filter(v => v.activo && v.pos);
             let b2bInyectado = false;
             const posB2b = (adData && adData.b2b_pos) ? parseInt(adData.b2b_pos) : 0;
-            const ROMPETRAFICO_COOLDOWN_FILAS = 2;
 
             let htmlBuffer = '';
             if (grid.classList.contains('demo-movil-horizontal') || grid.classList.contains('demo-movil-una')) {
@@ -4765,67 +4588,7 @@ document.addEventListener('keydown', (e) => {
                     : 'Demo móvil: una columna. El modal y el escritorio siguen igual.';
                 htmlBuffer += `<p class="demo-movil-nota col-span-full text-[12px] font-bold text-[#1B263B] bg-white border border-slate-200 rounded-xl px-3 py-2">${textoDemo}</p>`;
             }
-            let totalItemsEnGrid = 0; // Productos + Videos + B2B
-            let productosEnGrid = 0;
-            let ultimaFilaRompet = 0;
-
-            const getCols = () => {
-                const w = window.innerWidth;
-                if (w >= 1024) return 3;
-                if (w >= 768) return 2;
-                if (grid.classList.contains('demo-movil-horizontal') || grid.classList.contains('demo-movil-una')) return 1;
-                return 2; 
-            };
-            const currentCols = getCols();
-
-            const initRompetraficoBanners = (list, cols) => {
-                const estilosValidos = ['respiracion'];
-                return (list || []).filter(b => {
-                    if (!b.activo) return false;
-                    const est = b.estilo || 'respiracion';
-                    return est !== 'glass' && est !== 'split' && est !== 'marquee';
-                }).map((b, idx) => {
-                    let cadaNFilas = parseInt(b.cada_n_filas, 10);
-                    if (!cadaNFilas || cadaNFilas < 1) {
-                        const legacyCadaN = parseInt(b.cada_n, 10);
-                        const legacyPos = parseInt(b.pos, 10);
-                        if (legacyCadaN >= 1) cadaNFilas = Math.max(1, Math.ceil(legacyCadaN / cols));
-                        else if (legacyPos >= 1) cadaNFilas = legacyPos;
-                        else cadaNFilas = 4;
-                    }
-                    cadaNFilas = Math.min(20, Math.max(1, cadaNFilas));
-                    const stagger = idx * 2;
-                    let estilo = estilosValidos.includes(b.estilo) ? b.estilo : 'respiracion';
-                    return {
-                        ...b,
-                        estilo,
-                        cada_n_filas: cadaNFilas,
-                        _nextAtFilas: cadaNFilas + stagger,
-                        _pendingEnd: true,
-                        _priority: idx
-                    };
-                });
-            };
-            let activeBanners = initRompetraficoBanners(adData.banners || [], currentCols);
-            let activeSplits = (adData.splits || [])
-                .filter(s => s.activo)
-                .map((s, idx) => {
-                    let n = parseInt(s.cada_n_filas, 10);
-                    if (!n || n < 1) {
-                        const legacyPos = parseInt(s.pos, 10);
-                        n = legacyPos >= 1 ? Math.max(1, Math.ceil(legacyPos / currentCols)) : 4;
-                    }
-                    n = Math.min(20, Math.max(1, n));
-                    return {
-                        ...s,
-                        cada_n_filas: n,
-                        _atFila: n,
-                        _placed: false,
-                        _waitingRow: false,
-                        _priority: idx
-                    };
-                })
-                .sort((a, b) => a._atFila - b._atFila || a._priority - b._priority);
+            let totalItemsEnGrid = 0;
 
             const renderVideoCard = (data) => {
                 const textoDestino = data.link ? "Ver Promoción" : "Saber Más";
@@ -4843,144 +4606,6 @@ document.addEventListener('keydown', (e) => {
                         </button>
                     </div>
                 </article>`;
-            };
-
-            const renderRompetrafico = (data) => {
-                const etiqueta = escapeHtml(data.etiqueta || 'PROMO');
-                const titulo = escapeHtml(data.titulo || '');
-                const desc = escapeHtml(data.desc || '');
-                const link = data.link || '';
-                const onclickAttr = link ? `onclick="window.open('${escapeJsString(link)}', '_blank')"` : '';
-                const estilo = data.estilo || 'respiracion';
-                const imgUrl = data.img_url ? getAbsoluteImgUrl(data.img_url) : '';
-                const ctaLabel = escapeHtml((data.extra && String(data.extra).trim()) ? String(data.extra).trim() : 'Ver más');
-                const ctaHtml = link ? `<span class="rt-cta">${ctaLabel} <i class="fa-solid fa-arrow-right text-[10px]"></i></span>` : '';
-                const pillIconForRespiracion = () => {
-                    const hay = `${data.etiqueta || ''} ${data.titulo || ''} ${data.desc || ''}`.toLowerCase();
-                    if (/env[ií]o|entrega|cobertura|nacional|log[ií]stica/.test(hay)) return 'fa-truck-fast';
-                    if (/calidad|premium|certif/.test(hay)) return 'fa-award';
-                    return 'fa-bolt';
-                };
-
-                let inner = '';
-                if (estilo === 'split') {
-                    const bgStyle = imgUrl ? `style="background-image:url('${imgUrl.replace(/'/g, "%27")}')"` : 'style="background:linear-gradient(135deg,#1B263B,#334155)"';
-                    inner = `<div class="rt-wrap rt-split cursor-pointer" ${onclickAttr}>
-                        <div class="rt-split-text">
-                            <span class="rt-pill"><i class="fa-solid fa-bolt"></i> ${etiqueta}</span>
-                            <h3 class="rt-title">${titulo}</h3>
-                            ${desc ? `<p class="rt-desc">${desc}</p>` : ''}
-                            ${ctaHtml}
-                        </div>
-                        <div class="rt-split-img" ${bgStyle} role="presentation"></div>
-                    </div>`;
-                } else {
-                    const heroIcon = pillIconForRespiracion();
-                    inner = `<div class="rt-wrap rt-respiracion rt-respiracion--slot cursor-pointer h-full" ${onclickAttr}>
-                        <span class="rt-slot-icon" aria-hidden="true"><i class="fa-solid ${heroIcon}"></i></span>
-                        <span class="rt-pill">${etiqueta}</span>
-                        <h3 class="rt-title">${titulo}</h3>
-                        ${desc ? `<p class="rt-desc">${desc}</p>` : ''}
-                        ${ctaHtml}
-                    </div>`;
-                }
-                if (estilo === 'respiracion') {
-                    return `<article class="rt-slot-card min-h-[320px] h-full">${inner}</article>`;
-                }
-                return `<div class="col-span-full mt-6 mb-6">${inner}</div>`;
-            };
-
-            const isSlotBanner = (b) => ((b.estilo || 'respiracion') === 'respiracion');
-            const filaVisualCompleta = () => totalItemsEnGrid > 0 && (totalItemsEnGrid % currentCols === 0);
-            const filaProductosActual = () => Math.floor(productosEnGrid / currentCols);
-
-            const colocarRompetBanner = (winner, filaActual) => {
-                htmlBuffer += renderRompetrafico(winner);
-                if (isSlotBanner(winner)) totalItemsEnGrid++;
-                winner._nextAtFilas = filaActual + winner.cada_n_filas;
-                winner._pendingEnd = false;
-                winner._waitingRow = false;
-                ultimaFilaRompet = filaActual;
-            };
-
-            const colocarSplit = (split) => {
-                htmlBuffer += renderRompetrafico({ ...split, estilo: 'split' });
-                split._placed = true;
-                split._waitingRow = false;
-            };
-
-            const flushWaitingSplits = () => {
-                if (!filaVisualCompleta()) return;
-                const waiting = activeSplits
-                    .filter(s => s._waitingRow && !s._placed)
-                    .sort((a, b) => a._atFila - b._atFila || a._priority - b._priority);
-                if (!waiting.length) return;
-                colocarSplit(waiting[0]);
-            };
-
-            /** Split único: una vez al llegar a la fila N (espera fila visual llena). */
-            const tryInjectSplitsOnFila = (filaActual) => {
-                const due = activeSplits.filter(s => !s._placed && !s._waitingRow && filaActual >= s._atFila);
-                if (!due.length) return;
-                due.sort((a, b) => a._atFila - b._atFila || a._priority - b._priority);
-                const winner = due[0];
-                if (filaVisualCompleta()) {
-                    colocarSplit(winner);
-                    due.slice(1).forEach(s => { s._waitingRow = true; });
-                } else {
-                    due.forEach(s => { s._waitingRow = true; });
-                }
-            };
-
-            /** Marquee: espera fila visual llena. Respiración: 1 card. */
-            const inyectarRompetraficosEnFila = (filaActual) => {
-                const candidatos = activeBanners.filter(b => filaActual >= b._nextAtFilas);
-                if (!candidatos.length) return;
-                if (ultimaFilaRompet > 0 && (filaActual - ultimaFilaRompet) < ROMPETRAFICO_COOLDOWN_FILAS) {
-                    candidatos.forEach(b => { b._nextAtFilas = filaActual + ROMPETRAFICO_COOLDOWN_FILAS; });
-                    return;
-                }
-                candidatos.sort((a, b) => a._priority - b._priority);
-
-                let winner = null;
-                for (const c of candidatos) {
-                    if (isSlotBanner(c) || filaVisualCompleta()) {
-                        winner = c;
-                        break;
-                    }
-                }
-                if (!winner) {
-                    candidatos.forEach(b => {
-                        if (!isSlotBanner(b)) b._waitingRow = true;
-                    });
-                    return;
-                }
-
-                colocarRompetBanner(winner, filaActual);
-                candidatos.filter(b => b !== winner).forEach(b => {
-                    b._nextAtFilas = filaActual + ROMPETRAFICO_COOLDOWN_FILAS;
-                    if (!isSlotBanner(b)) b._waitingRow = true;
-                    else b._waitingRow = false;
-                });
-                if (isSlotBanner(winner)) {
-                    flushFullWidthSiFilaCompleta();
-                    flushWaitingSplits();
-                }
-            };
-
-            const flushFullWidthSiFilaCompleta = () => {
-                if (!filaVisualCompleta()) return;
-                const waiting = activeBanners
-                    .filter(b => b._waitingRow && !isSlotBanner(b))
-                    .sort((a, b) => a._priority - b._priority);
-                if (!waiting.length) return;
-                const filaActual = Math.max(filaProductosActual(), waiting[0]._nextAtFilas, ultimaFilaRompet + ROMPETRAFICO_COOLDOWN_FILAS);
-                if (ultimaFilaRompet > 0 && (filaActual - ultimaFilaRompet) < ROMPETRAFICO_COOLDOWN_FILAS) return;
-                const winner = waiting[0];
-                colocarRompetBanner(winner, filaActual);
-                waiting.slice(1).forEach(b => {
-                    b._nextAtFilas = filaActual + ROMPETRAFICO_COOLDOWN_FILAS;
-                });
             };
 
             const renderB2BCard = () => {
@@ -5014,16 +4639,12 @@ document.addEventListener('keydown', (e) => {
                         totalItemsEnGrid++;
                         adInyectadoEnEsteSlot = true;
                         activeVideos = activeVideos.filter(v => v !== vAd);
-                        flushFullWidthSiFilaCompleta();
-                        flushWaitingSplits();
                     }
                     if (adData && adData.b2b_activo && window.IMPROGYP_B2B_PUBLICO !== false && !b2bInyectado && posB2b === cardActual) {
                         htmlBuffer += renderB2BCard();
                         totalItemsEnGrid++;
                         b2bInyectado = true;
                         adInyectadoEnEsteSlot = true;
-                        flushFullWidthSiFilaCompleta();
-                        flushWaitingSplits();
                     }
                 } while (adInyectadoEnEsteSlot);
 
@@ -5067,45 +4688,20 @@ document.addEventListener('keydown', (e) => {
                     </article>`;
                 
                 totalItemsEnGrid++;
-                productosEnGrid++;
-                flushFullWidthSiFilaCompleta();
-                flushWaitingSplits();
-                if (productosEnGrid % currentCols === 0) {
-                    const filaActual = productosEnGrid / currentCols;
-                    tryInjectSplitsOnFila(filaActual);
-                    inyectarRompetraficosEnFila(filaActual);
-                }
             });
 
-            // 4. Fallback B2B / videos / rompetráfico / splits pendientes (sin huecos vacíos)
+            // 4. Fallback B2B / videos pendientes
             if (adData && adData.b2b_activo && window.IMPROGYP_B2B_PUBLICO !== false && !b2bInyectado) {
                 htmlBuffer += renderB2BCard();
                 totalItemsEnGrid++;
-                flushFullWidthSiFilaCompleta();
-                flushWaitingSplits();
             }
             if (activeVideos.length > 0) {
                 activeVideos.sort((a, b) => (parseInt(a.pos, 10) || 999) - (parseInt(b.pos, 10) || 999));
                 htmlBuffer += renderVideoCard(activeVideos[0]);
                 totalItemsEnGrid++;
-                flushFullWidthSiFilaCompleta();
-                flushWaitingSplits();
-            }
-            const pendientesRt = activeBanners.filter(b => b._pendingEnd).sort((a, b) => a._priority - b._priority);
-            if (pendientesRt.length > 0 && productosEnGrid > 0) {
-                const pending = pendientesRt[0];
-                if (isSlotBanner(pending) || filaVisualCompleta()) {
-                    const filaActual = Math.max(filaProductosActual(), pending._nextAtFilas, 1);
-                    colocarRompetBanner(pending, filaActual);
-                }
-            }
-            // Splits no colocados: máx. 1 al cierre si la fila está completa
-            const pendingSplits = activeSplits.filter(s => !s._placed).sort((a, b) => a._atFila - b._atFila || a._priority - b._priority);
-            if (pendingSplits.length > 0 && (filaVisualCompleta() || totalItemsEnGrid === 0)) {
-                colocarSplit(pendingSplits[0]);
             }
 
-            // 5. BANNER IA AL FINAL (Estado Original)
+            // 5. BANNER IA AL FINAL
             if (adData && adData.ia_activo) {
                 const etiqueta = adData.ia_etiqueta || 'Asesoría Gratuita';
                 const titulo = adData.ia_titulo || '¿No encuentras lo que buscas?';
@@ -5402,7 +4998,7 @@ document.addEventListener('keydown', (e) => {
 
 <script src="js/footer_config_live.js?v=1798037559" defer></script>
 <script>window.IMPROGYP_CHECKOUT = {"mostrar_precios":false,"iva_rate":0.15,"logos_base":"logos_bancos/","deuna_logo":"Deuna!_icono.svg.png","advisor_whatsapp":"593991754887","transfer_hint":"Al confirmar por WhatsApp te enviamos los datos de cuenta. Envía el comprobante de transferencia en el chat.","banks_transfer":[{"file":"pichincha.png","name":"Pichincha"},{"file":"pacifico.png","name":"Pacífico"},{"file":"bolivariano.png","name":"Bolivariano"},{"file":"produbanco.png","name":"Produbanco"},{"file":"internacional.png","name":"Internacional"}],"base_url":""};</script>
-<script src="js/cart_checkout.js?v=1798038697"></script>
-<script src="js/checkout_wa.js?v=1798038697"></script>
+<script src="js/cart_checkout.js?v=1798039816"></script>
+<script src="js/checkout_wa.js?v=1798039816"></script>
 </body>
 </html>

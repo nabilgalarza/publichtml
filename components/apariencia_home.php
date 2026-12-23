@@ -75,7 +75,7 @@ function improgyp_home_preview_heading(array $sec): string
         <h2 class="text-xl font-black text-slate-900 flex items-center gap-2">
             <i class="fa-solid fa-house-chimney text-[#0E75AE]"></i> Editor del Home
         </h2>
-        <p class="text-sm text-slate-500 mt-1">Un solo lugar para <strong>index.php</strong>: enciende bloques, límites y títulos láser por sección. Un guardado actualiza todo <code class="text-xs bg-slate-100 px-1 rounded">config_landing.json</code>.</p>
+        <p class="text-sm text-slate-500 mt-1">Un guardado escribe <code class="text-xs bg-slate-100 px-1 rounded">config_landing.json</code>. La tienda pública lo lee en vivo: títulos, bloques, límites y vitrina, sin volver a publicar.</p>
         <?php include __DIR__ . '/gemini_status_badge.php'; ?>
     </div>
 

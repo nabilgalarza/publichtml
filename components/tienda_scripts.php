@@ -14,6 +14,19 @@
         let improgypModalPresentacionIndex = 0;
         let improgypPendingVariantCodigo = '';
         let improgypModalProdRef = null;
+        let divisionUrlAplicada = '';
+        let scrollResultadosTimer = null;
+        let divisionPendienteTimer = null;
+
+        (function prepararScrollDestino() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('div') || params.get('cat') || params.get('q') || params.get('p') || params.get('wishlist')) {
+                    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+                    window.scrollTo(0, 0);
+                }
+            } catch (e) {}
+        })();
 
         (function marcarDemoMovil() {
             const demo = new URLSearchParams(window.location.search).get('demo');
@@ -272,6 +285,51 @@
             return `<div class="flex justify-between items-end mt-auto mb-3"><div><p class="text-[9px] md:text-[10px] text-slate-400 font-bold uppercase mb-0.5">Precio</p><span class="text-[15px] md:text-[17px] font-black text-slate-800">${texto}</span></div></div>`;
         }
 
+        function altoNavTienda() {
+            const nav = document.getElementById('main-nav');
+            if (!nav) return 72;
+            return Math.ceil(nav.getBoundingClientRect().height) || 72;
+        }
+
+        function resultadosEnVista() {
+            const grid = document.getElementById('grid-productos');
+            if (!grid) return false;
+            const rect = grid.getBoundingClientRect();
+            const limite = altoNavTienda() + 8;
+            return rect.top >= limite - 80 && rect.bottom > limite + 80 && rect.top < window.innerHeight * 0.85;
+        }
+
+        function scrollAResultados() {
+            const grid = document.getElementById('grid-productos');
+            const bar = document.getElementById('sticky-cat-bar');
+            const ancla = grid || document.getElementById('titulo-principal');
+            if (!ancla) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+            const barH = grid && bar ? bar.offsetHeight : 0;
+            const top = ancla.getBoundingClientRect().top + window.scrollY - altoNavTienda() - barH - 8;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }
+
+        function scrollAEncabezado() {
+            const ancla = document.getElementById('titulo-principal');
+            if (!ancla) {
+                scrollAResultados();
+                return;
+            }
+            const top = ancla.getBoundingClientRect().top + window.scrollY - altoNavTienda() - 12;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }
+
+        function solicitarScrollResultados(forzar) {
+            if (scrollResultadosTimer) clearTimeout(scrollResultadosTimer);
+            scrollResultadosTimer = setTimeout(() => {
+                scrollResultadosTimer = null;
+                if (forzar || !resultadosEnVista()) scrollAResultados();
+            }, forzar ? 30 : 160);
+        }
+
         function scrollToProductInGrid(identificador) {
             if (!identificador) return;
             const grid = document.getElementById('grid-productos');
@@ -300,8 +358,14 @@
         document.addEventListener('DOMContentLoaded', async () => {
             try {
                 const v = Date.now();
-                const catP = fetch('catalogo.json?v=' + v).then(r => r.ok ? r.json() : []).catch(() => []);
-                const rankP = fetch(improgypApiUrl('api_ranking.php?v=' + v)).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+                const catP = fetch('catalogo.json?v=' + v).then(r => r.ok ? r.json() : []).then((data) => {
+                    if (typeof window.improgypCatalogoGuardar === 'function') window.improgypCatalogoGuardar(data);
+                    return data;
+                }).catch(() => []);
+                const rankP = fetch(improgypApiUrl('api_ranking.php?v=' + v)).then(r => r.ok ? r.json() : {}).then((data) => {
+                    if (typeof window.improgypRankingGuardar === 'function') window.improgypRankingGuardar(data);
+                    return data;
+                }).catch(() => ({}));
                 const adsP = fetch('ads.json?v=' + v).then(r => r.ok ? r.json() : {}).catch(() => ({}));
                 const textosP = fetch('textos_tienda.json?v=' + v).then(r => r.ok ? r.json() : {}).catch(() => ({}));
                 const checkoutCfgP = typeof window.improgypCargarConfigCheckout === 'function'
@@ -330,41 +394,10 @@
 
                 initLocales();
 
-                const urlParams = new URLSearchParams(window.location.search);
-                const prodName = urlParams.get('p');
-                const catDeep = urlParams.get('cat');
-                const qDeep = urlParams.get('q');
-                const iaqDeep = urlParams.get('iaq') || sessionStorage.getItem('improgyp_pending_ia');
-                const isWishlistDeep = urlParams.get('wishlist');
-
                 if (Array.isArray(catalogoCompleto) && catalogoCompleto.length > 0) {
+                    try { localStorage.removeItem('improgyp_ai_cat'); } catch (e) {}
                     inicializarCategoriasYMarcas();
-                    const productoDeep = prodName ? findProductByIdent(decodeURIComponent(prodName)) : null;
-                    if (isWishlistDeep === '1' && typeof mostrarWishlistCompleta === 'function') {
-                        mostrarWishlistCompleta();
-                    } else if (qDeep) {
-                        const qDec = decodeURIComponent(qDeep);
-                        document.querySelectorAll('.omni-input-field').forEach(el => { el.value = qDec; });
-                        filtrarPorTexto(qDec);
-                    } else if (catDeep) {
-                        filtrarCategoria(decodeURIComponent(catDeep), { scroll: false });
-                    } else if (productoDeep && productoDeep.categoria && productoDeep.categoria !== 'Todos') {
-                        filtrarCategoria(productoDeep.categoria, { scroll: false });
-                    } else {
-                        const catMemoria = localStorage.getItem('improgyp_ai_cat') || localStorage.getItem('improgyp_memoria_cat') || 'Todos';
-                        filtrarCategoria(catMemoria, { scroll: false });
-                    }
-
-                    if (productoDeep && isWishlistDeep !== '1' && !qDeep) {
-                        const prodIdentDeep = productIdent(productoDeep);
-                        scrollToProductInGrid(prodIdentDeep);
-                        abrirModalProducto(prodIdentDeep);
-                    }
-                }
-
-                if (iaqDeep) {
-                    sessionStorage.removeItem('improgyp_pending_ia');
-                    buscarConIA(decodeURIComponent(iaqDeep));
+                    aplicarDestinoDeLaUrl({ ia: true });
                 }
 
                 if (rankRes === null) {
@@ -384,12 +417,127 @@
             }
         });
 
+        function normDivisionId(value) {
+            return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+        }
+
+        function resolverIdDivision(divId) {
+            const mapa = window.categoryDivisionMap || {};
+            const pedido = String(divId || '').trim();
+            if (!pedido) return '';
+            if (Object.prototype.hasOwnProperty.call(mapa, pedido)) return pedido;
+            const alias = window.improgypAliasDivision || {};
+            if (alias[pedido] && Object.prototype.hasOwnProperty.call(mapa, alias[pedido])) return alias[pedido];
+            const norm = normDivisionId(pedido);
+            const keys = Object.keys(mapa);
+            const exacto = keys.find((key) => normDivisionId(key) === norm);
+            if (exacto) return exacto;
+            const porTitulo = keys.filter((key) => {
+                const titulo = normDivisionId((mapa[key] || {}).title);
+                return titulo === norm || (norm && titulo.indexOf(norm + '_') === 0);
+            });
+            return porTitulo.length === 1 ? porTitulo[0] : '';
+        }
+
+        function mostrarDivisionDesconocida() {
+            const grid = document.getElementById('grid-productos');
+            const titulo = document.getElementById('titulo-principal');
+            const sub = document.getElementById('subtitulo-principal');
+            if (titulo) titulo.textContent = 'División';
+            if (sub) sub.textContent = 'No encontramos esta división en el catálogo.';
+            if (grid) grid.innerHTML = '<div class="col-span-full text-center py-16 text-slate-500 font-medium">No hay productos para esta división.</div>';
+        }
+
+        function aplicarDivisionDesdeUrl(divId, opciones) {
+            if (divisionPendienteTimer) {
+                clearTimeout(divisionPendienteTimer);
+                divisionPendienteTimer = null;
+            }
+            const canonico = resolverIdDivision(divId);
+            const hacerScroll = !(opciones && opciones.scroll === false) && divisionUrlAplicada !== canonico;
+            if (canonico && filtrarDivision(canonico, { scroll: hacerScroll })) {
+                if (canonico !== divId) {
+                    try {
+                        const url = new URL(window.location.href);
+                        url.searchParams.set('div', canonico);
+                        history.replaceState(null, '', url.pathname + url.search + url.hash);
+                    } catch (e) {}
+                }
+                return;
+            }
+            if (!window.improgypDivisionesListas) {
+                divisionPendienteTimer = setTimeout(() => {
+                    divisionPendienteTimer = null;
+                    window.improgypDivisionesListas = true;
+                    aplicarDivisionDesdeUrl(divId, { scroll: true });
+                }, 4000);
+                return;
+            }
+            const escribiendo = Array.from(document.querySelectorAll('.omni-input-field')).some((el) => (el.value || '').trim() !== '');
+            if (escribiendo) return;
+            mostrarDivisionDesconocida();
+        }
+
+        function aplicarDestinoDeLaUrl(opciones) {
+            const relanzarIa = !opciones || opciones.ia !== false;
+            const urlParams = new URLSearchParams(window.location.search);
+            const prodName = urlParams.get('p');
+            const catDeep = urlParams.get('cat');
+            const divDeep = urlParams.get('div');
+            const qDeep = urlParams.get('q');
+            const iaqDeep = urlParams.get('iaq') || (relanzarIa ? sessionStorage.getItem('improgyp_pending_ia') : '');
+            const isWishlistDeep = urlParams.get('wishlist');
+            const productoDeep = prodName ? findProductByIdent(decodeURIComponent(prodName)) : null;
+
+            if (isWishlistDeep === '1' && typeof mostrarWishlistCompleta === 'function') {
+                mostrarWishlistCompleta();
+            } else if (divDeep) {
+                aplicarDivisionDesdeUrl(decodeURIComponent(divDeep), { scroll: true });
+            } else if (qDeep) {
+                filtrarPorTexto(decodeURIComponent(qDeep), { confirmar: true });
+            } else if (catDeep) {
+                filtrarCategoria(decodeURIComponent(catDeep), { scroll: true });
+            } else if (productoDeep && productoDeep.categoria && productoDeep.categoria !== 'Todos') {
+                filtrarCategoria(productoDeep.categoria, { scroll: false });
+            } else if (!iaqDeep) {
+                const catMemoria = localStorage.getItem('improgyp_memoria_cat') || 'Todos';
+                filtrarCategoria(catMemoria, { scroll: false });
+            }
+
+            if (productoDeep && isWishlistDeep !== '1' && !qDeep && !divDeep) {
+                const prodIdentDeep = productIdent(productoDeep);
+                scrollToProductInGrid(prodIdentDeep);
+                abrirModalProducto(prodIdentDeep);
+            }
+
+            if (relanzarIa && iaqDeep) {
+                sessionStorage.removeItem('improgyp_pending_ia');
+                buscarConIA(decodeURIComponent(iaqDeep));
+            }
+        }
+
+        function alActualizarDivisiones() {
+            if (!Array.isArray(catalogoCompleto) || catalogoCompleto.length === 0) return;
+            const div = new URLSearchParams(window.location.search).get('div');
+            if (!div) return;
+            const escribiendo = Array.from(document.querySelectorAll('.omni-input-field')).some((el) => (el.value || '').trim() !== '');
+            if (escribiendo) return;
+            aplicarDivisionDesdeUrl(decodeURIComponent(div), { scroll: true });
+        }
+
+        window.addEventListener('improgyp:divisiones', alActualizarDivisiones);
+        window.addEventListener('pageshow', (ev) => {
+            if (!ev.persisted) return;
+            if (!Array.isArray(catalogoCompleto) || !catalogoCompleto.length) return;
+            aplicarDestinoDeLaUrl({ ia: false });
+        });
+
         function inicializarCategoriasYMarcas() {
             const categoriasUnicas = [...new Set(catalogoCompleto.map(item => item.categoria))].filter(Boolean)
                 .sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
             const pillsContainer = document.getElementById('category-pills'); 
             const sheetContainer = document.getElementById('mobile-category-list');
-            const catMemoria = localStorage.getItem('improgyp_ai_cat') || localStorage.getItem('improgyp_memoria_cat') || 'Todos';
+            const catMemoria = localStorage.getItem('improgyp_memoria_cat') || 'Todos';
 
             let pillsHTML = `<button data-cat="Todos" class="cat-pill ${catMemoria==='Todos'?'active':''} px-4 py-1.5 rounded-full text-[13px] font-bold cursor-pointer transition-all border border-transparent bg-white text-slate-500 hover:border-[#1B263B] hover:text-[#1B263B] whitespace-nowrap" onclick="filtrarCategoria('Todos')">Todos</button>`;
             let sheetHTML = `<button data-cat="Todos" class="bs-cat-btn ${catMemoria==='Todos'?'active':''}" onclick="filtrarCategoria('Todos')"><span>Todos los productos</span><i class="fa-solid fa-check bs-icon"></i></button>`;
@@ -732,23 +880,25 @@
             }
         }
 
-        function filtrarPorTexto(query) {
+        function filtrarPorTexto(query, opciones) {
             improgypGridMode = 'catalog';
+            const texto = String(query || '');
             const normalize = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-            const q = normalize(query.trim());
+            const q = normalize(texto.trim());
+            const mantenerBurbuja = !!(opciones && opciones.mantenerBurbuja);
+            const confirmar = !!(opciones && opciones.confirmar);
             
-            // Sincronizar el valor en el otro buscador
-            document.querySelectorAll('.omni-input-field').forEach(el => { if(el.value !== query) el.value = query; });
+            document.querySelectorAll('.omni-input-field').forEach(el => { if(el.value !== texto) el.value = texto; });
             
             if (q.length === 0) {
                 const catActiva = localStorage.getItem('improgyp_memoria_cat') || 'Todos';
                 let base = catActiva === 'Todos' ? catalogoCompleto : catalogoCompleto.filter(p => p.categoria === catActiva);
                 renderizarGrid(base);
-                cerrarBurbujaIA();
+                if (!mantenerBurbuja) cerrarBurbujaIA();
+                solicitarScrollResultados(confirmar);
                 return;
             }
 
-            // Filtrado en vivo insensible a tildes
             const filtrados = catalogoCompleto.filter(p => 
                 normalize(p.nombre).includes(q) || 
                 normalize(p.categoria).includes(q) ||
@@ -758,56 +908,79 @@
             
             renderizarGrid(filtrados);
             if(q.length > 2) {
-                // Sensor Ninja: Búsqueda Live (Throttled)
                 if(window.liveSearchTimer) clearTimeout(window.liveSearchTimer);
                 window.liveSearchTimer = setTimeout(() => {
-                    radarNinja('Búsqueda Live', query, 'Live');
+                    radarNinja('Búsqueda Live', texto, 'Live');
                 }, 1500);
             }
-            if(q.length > 2) cerrarBurbujaIA(); 
+            if(q.length > 2 && !mantenerBurbuja) cerrarBurbujaIA();
+            solicitarScrollResultados(confirmar);
         }
 
         async function buscarConIA(queryDirecto = null, specificInput = null) {
-            const inputField = specificInput || document.querySelector('.omni-input-field'); 
-            const mensajeUsuario = queryDirecto || inputField.value.trim(); if(!mensajeUsuario) return;
+            const inputField = specificInput || document.querySelector('.omni-input-field');
+            const mensajeUsuario = String(queryDirecto || (inputField && inputField.value) || '').trim();
+            if (!mensajeUsuario) return;
             window.lastSearchSource = 'IA: ' + mensajeUsuario;
-            radarNinja('Búsqueda IA', mensajeUsuario, 'AI'); 
-            
-            // Sincronizar todos los inputs con el mismo valor (opcional pero recomendado)
-            document.querySelectorAll('.omni-input-field').forEach(el => el.value = ''); 
+            radarNinja('Búsqueda IA', mensajeUsuario, 'AI');
 
-            const iconBtns = document.querySelectorAll('.btn-send-icon'); 
-            const bubble = document.getElementById('ai-bubble'); 
+            document.querySelectorAll('.omni-input-field').forEach(el => { if (el.value !== mensajeUsuario) el.value = mensajeUsuario; });
+
+            const iconBtns = document.querySelectorAll('.btn-send-icon');
+            const bubble = document.getElementById('ai-bubble');
             const bubbleText = document.getElementById('ai-bubble-text');
-            
-            inputField.disabled = true; 
-            iconBtns.forEach(btn => btn.className = 'fa-solid fa-circle-notch fa-spin'); 
-            bubble.classList.add('show');
-            bubble.setAttribute('aria-hidden', 'false');
-            bubbleText.innerHTML = '<span class="text-slate-400"><i class="fa-solid fa-brain fa-pulse mr-2"></i>Analizando el catálogo...</span>';
+            if (inputField) inputField.disabled = true;
+            iconBtns.forEach(btn => {
+                const size = btn.classList.contains('text-xs') ? 'text-xs' : 'text-sm';
+                btn.className = 'btn-send-icon fa-solid fa-circle-notch fa-spin ' + size;
+            });
+            if (bubble && bubbleText) {
+                bubble.classList.add('show');
+                bubble.setAttribute('aria-hidden', 'false');
+                bubbleText.innerHTML = '<span class="text-slate-400"><i class="fa-solid fa-brain fa-pulse mr-2"></i>Analizando el catálogo...</span>';
+            }
+            const dejarCoincidencias = (nota) => {
+                filtrarPorTexto(mensajeUsuario, { confirmar: true, mantenerBurbuja: true });
+                if (bubbleText && nota) bubbleText.innerHTML += nota;
+            };
             try {
-                const catalogoLigero = catalogoCompleto.map(p => ({ nombre: p.nombre, categoria: p.categoria }));
                 const response = await fetch(improgypApiUrl('api_tienda.php'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mensaje: mensajeUsuario }) });
-                const data = await response.json(); 
-                // Sanitizar respuesta de la IA antes de renderizar (Seguridad Fase 1)
-                const mensajeLimpio = DOMPurify.sanitize(data.mensaje_voz, { ALLOWED_TAGS: ['b', 'i', 'strong', 'br', 'span'], ALLOWED_ATTR: ['class'] });
-                bubbleText.innerHTML = mensajeLimpio;
-                if(data.skus_recomendados && data.skus_recomendados.length > 0) {
+                const data = await response.json();
+                const mensajeLimpio = DOMPurify.sanitize(data.mensaje_voz || '', { ALLOWED_TAGS: ['b', 'i', 'strong', 'br', 'span'], ALLOWED_ATTR: ['class'] });
+                if (bubbleText) bubbleText.innerHTML = mensajeLimpio;
+                const skus = Array.isArray(data.skus_recomendados) ? data.skus_recomendados : [];
+                const productosRecomendados = skus.length ? catalogoCompleto.filter(p =>
+                    skus.includes(p.nombre)
+                    || (p.codigo && skus.includes(p.codigo))
+                    || (isProductVariable(p) && p.variantes.some((v) => skus.includes(v.codigo)))
+                ) : [];
+                if (productosRecomendados.length > 0) {
                     improgypGridMode = 'ai';
-                    const productosRecomendados = catalogoCompleto.filter(p =>
-                        data.skus_recomendados.includes(p.nombre)
-                        || (p.codigo && data.skus_recomendados.includes(p.codigo))
-                        || (isProductVariable(p) && p.variantes.some((v) => data.skus_recomendados.includes(v.codigo)))
-                    );
-                    const tituloH1 = document.getElementById('titulo-principal'); tituloH1.classList.remove('fade-in'); void tituloH1.offsetWidth; tituloH1.classList.add('fade-in');
-                    tituloH1.innerHTML = `Selección <br class="hidden md:block"> <span class="laser-text">Inteligente.</span>`; document.getElementById('subtitulo-principal').innerHTML = `Resultados recomendados específicamente para ti.`;
-                    document.querySelectorAll('.cat-pill').forEach(btn => { btn.classList.remove('active', 'border-transparent'); btn.classList.add('border-slate-200'); }); document.querySelectorAll('.bs-cat-btn').forEach(btn => btn.classList.remove('active')); document.getElementById('mobile-cat-label').innerText = "Selección de la IA";
-                    if(productosRecomendados.length > 0) {
-                        localStorage.setItem('improgyp_ai_cat', productosRecomendados[0].categoria);
-                    }
-                    renderizarGrid(productosRecomendados); window.scrollTo({ top: 0, behavior: 'smooth' });
-                } else if (data.skus_recomendados && data.skus_recomendados.length === 0) { bubbleText.innerHTML += "<br><span class='text-[11px] text-rose-500 font-bold mt-2 block'>No encontré productos exactos para esto, intenta otra búsqueda.</span>"; }
-            } catch(error) { bubbleText.innerHTML = "Hubo una desconexión temporal. Intenta de nuevo."; } finally { iconBtns.forEach(btn => btn.className = (btn.classList.contains('text-[10px]') ? 'fa-solid fa-paper-plane text-[10px]' : 'fa-solid fa-paper-plane text-sm')); inputField.disabled = false; inputField.focus(); }
+                    const tituloH1 = document.getElementById('titulo-principal');
+                    tituloH1.classList.remove('fade-in'); void tituloH1.offsetWidth; tituloH1.classList.add('fade-in');
+                    tituloH1.innerHTML = `Selección <br class="hidden md:block"> <span class="laser-text">Inteligente.</span>`;
+                    document.getElementById('subtitulo-principal').innerHTML = `Resultados recomendados específicamente para ti.`;
+                    document.querySelectorAll('.cat-pill').forEach(btn => { btn.classList.remove('active', 'border-transparent'); btn.classList.add('border-slate-200'); });
+                    document.querySelectorAll('.bs-cat-btn').forEach(btn => btn.classList.remove('active'));
+                    document.getElementById('mobile-cat-label').innerText = "Selección de la IA";
+                    renderizarGrid(productosRecomendados);
+                    scrollAResultados();
+                } else {
+                    dejarCoincidencias("<br><span class='text-[11px] text-slate-500 font-bold mt-2 block'>Te dejo lo que coincide con tu búsqueda en el catálogo.</span>");
+                }
+            } catch(error) {
+                if (bubbleText) bubbleText.innerHTML = "Hubo una desconexión temporal. Intenta de nuevo.";
+                dejarCoincidencias('');
+            } finally {
+                iconBtns.forEach(btn => {
+                    const size = btn.classList.contains('text-xs') ? 'text-xs' : 'text-sm';
+                    btn.className = 'btn-send-icon fa-solid fa-wand-magic-sparkles ' + size;
+                });
+                if (inputField) {
+                    inputField.disabled = false;
+                    inputField.focus();
+                }
+            }
         }
         function cerrarBurbujaIA() {
             const bubble = document.getElementById('ai-bubble');
@@ -1086,6 +1259,10 @@
             let prodFilt = catalogoCompleto;
             if (improgypGridMode === 'wishlist') {
                 prodFilt = wishlist;
+            } else if (divisionUrlAplicada) {
+                const info = categoriasDeDivision(divisionUrlAplicada);
+                const permitidas = new Set(info.cats);
+                prodFilt = catalogoCompleto.filter((p) => permitidas.has(String(p.categoria || '').trim()));
             } else {
                 const catActiva = document.querySelector('.cat-pill.active') ? document.querySelector('.cat-pill.active').getAttribute('data-cat') : 'Todos';
                 if (catActiva !== 'Todos') prodFilt = catalogoCompleto.filter(p => p.categoria === catActiva);
@@ -1115,8 +1292,62 @@
             renderizarGrid(wishlist); window.scrollTo({ top: 0, behavior: 'smooth' }); cerrarBurbujaIA();
         }
 
+        function categoriasDeDivision(divId) {
+            const mapping = (window.categoryDivisionMap || {})[divId] || {};
+            const links = [].concat(mapping.linksLeft || [], mapping.linksRight || []);
+            const cats = [];
+            links.forEach((item) => {
+                const link = typeof item === 'string' ? { linkType: 'category', linkValue: item } : item;
+                if (!link || link.linkType === 'search') return;
+                if (String(link.name || '').trim().toLowerCase() === 'nuevo enlace') return;
+                const cat = String(link.linkValue || link.name || '').trim();
+                if (cat && cats.indexOf(cat) === -1) cats.push(cat);
+            });
+            return { title: String(mapping.title || '').trim(), cats: cats };
+        }
+
+        function filtrarDivision(divId, opciones) {
+            const mapa = window.categoryDivisionMap || {};
+            if (!Object.prototype.hasOwnProperty.call(mapa, divId)) return false;
+            const hacerScroll = !opciones || opciones.scroll !== false;
+            const info = categoriasDeDivision(divId);
+            const titulo = info.title || 'División';
+            improgypGridMode = 'catalog';
+            cerrarBurbujaIA();
+            try { localStorage.removeItem('improgyp_ai_cat'); } catch (e) {}
+            divisionUrlAplicada = divId;
+            document.querySelectorAll('.omni-input-field').forEach(el => { el.value = ''; });
+            const permitidas = new Set(info.cats);
+            document.querySelectorAll('.cat-pill, .bs-cat-btn').forEach((btn) => {
+                const activa = permitidas.has(btn.getAttribute('data-cat'));
+                btn.classList.toggle('active', activa);
+                if (btn.classList.contains('cat-pill')) {
+                    btn.classList.toggle('border-transparent', activa);
+                    btn.classList.toggle('border-slate-200', !activa);
+                }
+            });
+            const etiqueta = document.getElementById('mobile-cat-label');
+            if (etiqueta) {
+                if (info.cats.length === 1) etiqueta.innerText = info.cats[0];
+                else if (info.cats.length > 1) etiqueta.innerText = info.cats.length + ' categorías';
+                else etiqueta.innerText = 'Todos';
+            }
+            marcaActiva = 'Todas';
+            document.querySelectorAll('.brand-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-brand') === 'Todas');
+            });
+            const tituloH1 = document.getElementById('titulo-principal');
+            const subtitulo = document.getElementById('subtitulo-principal');
+            if (tituloH1) tituloH1.textContent = titulo;
+            if (subtitulo) subtitulo.textContent = 'Productos de esta división.';
+            renderizarGrid(catalogoCompleto.filter((p) => permitidas.has(String(p.categoria || '').trim())));
+            if (hacerScroll) scrollAEncabezado();
+            return true;
+        }
+
         function filtrarCategoria(categoriaSeleccionada, opciones) {
             const hacerScroll = !opciones || opciones.scroll !== false;
+            divisionUrlAplicada = '';
             improgypGridMode = 'catalog';
             cerrarBurbujaIA(); localStorage.setItem('improgyp_memoria_cat', categoriaSeleccionada); 
             // Limpiar buscadores al cambiar de categoría
@@ -1145,7 +1376,7 @@
             }
             let prodFilt = categoriaSeleccionada !== 'Todos' ? catalogoCompleto.filter(p => p.categoria === categoriaSeleccionada) : catalogoCompleto;
             renderizarGrid(prodFilt);
-            if (hacerScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (hacerScroll) scrollAEncabezado();
         }
 
         function filtrarMarca(marca) {
@@ -1278,11 +1509,10 @@
             const grid = document.getElementById('grid-productos');
             if (productosUnicos.length === 0) { grid.innerHTML = `<div class="col-span-full text-center py-16 text-slate-500 font-medium">No hay productos para mostrar.</div>`; return; }
 
-            // POOL DE ANUNCIOS ACTIVOS (Videos + Banners)
+            // POOL DE ANUNCIOS (videos + B2B por posición de card)
             let activeVideos = (adData.videos || []).filter(v => v.activo && v.pos);
             let b2bInyectado = false;
             const posB2b = (adData && adData.b2b_pos) ? parseInt(adData.b2b_pos) : 0;
-            const ROMPETRAFICO_COOLDOWN_FILAS = 2;
 
             let htmlBuffer = '';
             if (grid.classList.contains('demo-movil-horizontal') || grid.classList.contains('demo-movil-una')) {
@@ -1291,67 +1521,7 @@
                     : 'Demo móvil: una columna. El modal y el escritorio siguen igual.';
                 htmlBuffer += `<p class="demo-movil-nota col-span-full text-[12px] font-bold text-[#1B263B] bg-white border border-slate-200 rounded-xl px-3 py-2">${textoDemo}</p>`;
             }
-            let totalItemsEnGrid = 0; // Productos + Videos + B2B
-            let productosEnGrid = 0;
-            let ultimaFilaRompet = 0;
-
-            const getCols = () => {
-                const w = window.innerWidth;
-                if (w >= 1024) return 3;
-                if (w >= 768) return 2;
-                if (grid.classList.contains('demo-movil-horizontal') || grid.classList.contains('demo-movil-una')) return 1;
-                return 2; 
-            };
-            const currentCols = getCols();
-
-            const initRompetraficoBanners = (list, cols) => {
-                const estilosValidos = ['respiracion'];
-                return (list || []).filter(b => {
-                    if (!b.activo) return false;
-                    const est = b.estilo || 'respiracion';
-                    return est !== 'glass' && est !== 'split' && est !== 'marquee';
-                }).map((b, idx) => {
-                    let cadaNFilas = parseInt(b.cada_n_filas, 10);
-                    if (!cadaNFilas || cadaNFilas < 1) {
-                        const legacyCadaN = parseInt(b.cada_n, 10);
-                        const legacyPos = parseInt(b.pos, 10);
-                        if (legacyCadaN >= 1) cadaNFilas = Math.max(1, Math.ceil(legacyCadaN / cols));
-                        else if (legacyPos >= 1) cadaNFilas = legacyPos;
-                        else cadaNFilas = 4;
-                    }
-                    cadaNFilas = Math.min(20, Math.max(1, cadaNFilas));
-                    const stagger = idx * 2;
-                    let estilo = estilosValidos.includes(b.estilo) ? b.estilo : 'respiracion';
-                    return {
-                        ...b,
-                        estilo,
-                        cada_n_filas: cadaNFilas,
-                        _nextAtFilas: cadaNFilas + stagger,
-                        _pendingEnd: true,
-                        _priority: idx
-                    };
-                });
-            };
-            let activeBanners = initRompetraficoBanners(adData.banners || [], currentCols);
-            let activeSplits = (adData.splits || [])
-                .filter(s => s.activo)
-                .map((s, idx) => {
-                    let n = parseInt(s.cada_n_filas, 10);
-                    if (!n || n < 1) {
-                        const legacyPos = parseInt(s.pos, 10);
-                        n = legacyPos >= 1 ? Math.max(1, Math.ceil(legacyPos / currentCols)) : 4;
-                    }
-                    n = Math.min(20, Math.max(1, n));
-                    return {
-                        ...s,
-                        cada_n_filas: n,
-                        _atFila: n,
-                        _placed: false,
-                        _waitingRow: false,
-                        _priority: idx
-                    };
-                })
-                .sort((a, b) => a._atFila - b._atFila || a._priority - b._priority);
+            let totalItemsEnGrid = 0;
 
             const renderVideoCard = (data) => {
                 const textoDestino = data.link ? "Ver Promoción" : "Saber Más";
@@ -1369,144 +1539,6 @@
                         </button>
                     </div>
                 </article>`;
-            };
-
-            const renderRompetrafico = (data) => {
-                const etiqueta = escapeHtml(data.etiqueta || 'PROMO');
-                const titulo = escapeHtml(data.titulo || '');
-                const desc = escapeHtml(data.desc || '');
-                const link = data.link || '';
-                const onclickAttr = link ? `onclick="window.open('${escapeJsString(link)}', '_blank')"` : '';
-                const estilo = data.estilo || 'respiracion';
-                const imgUrl = data.img_url ? getAbsoluteImgUrl(data.img_url) : '';
-                const ctaLabel = escapeHtml((data.extra && String(data.extra).trim()) ? String(data.extra).trim() : 'Ver más');
-                const ctaHtml = link ? `<span class="rt-cta">${ctaLabel} <i class="fa-solid fa-arrow-right text-[10px]"></i></span>` : '';
-                const pillIconForRespiracion = () => {
-                    const hay = `${data.etiqueta || ''} ${data.titulo || ''} ${data.desc || ''}`.toLowerCase();
-                    if (/env[ií]o|entrega|cobertura|nacional|log[ií]stica/.test(hay)) return 'fa-truck-fast';
-                    if (/calidad|premium|certif/.test(hay)) return 'fa-award';
-                    return 'fa-bolt';
-                };
-
-                let inner = '';
-                if (estilo === 'split') {
-                    const bgStyle = imgUrl ? `style="background-image:url('${imgUrl.replace(/'/g, "%27")}')"` : 'style="background:linear-gradient(135deg,#1B263B,#334155)"';
-                    inner = `<div class="rt-wrap rt-split cursor-pointer" ${onclickAttr}>
-                        <div class="rt-split-text">
-                            <span class="rt-pill"><i class="fa-solid fa-bolt"></i> ${etiqueta}</span>
-                            <h3 class="rt-title">${titulo}</h3>
-                            ${desc ? `<p class="rt-desc">${desc}</p>` : ''}
-                            ${ctaHtml}
-                        </div>
-                        <div class="rt-split-img" ${bgStyle} role="presentation"></div>
-                    </div>`;
-                } else {
-                    const heroIcon = pillIconForRespiracion();
-                    inner = `<div class="rt-wrap rt-respiracion rt-respiracion--slot cursor-pointer h-full" ${onclickAttr}>
-                        <span class="rt-slot-icon" aria-hidden="true"><i class="fa-solid ${heroIcon}"></i></span>
-                        <span class="rt-pill">${etiqueta}</span>
-                        <h3 class="rt-title">${titulo}</h3>
-                        ${desc ? `<p class="rt-desc">${desc}</p>` : ''}
-                        ${ctaHtml}
-                    </div>`;
-                }
-                if (estilo === 'respiracion') {
-                    return `<article class="rt-slot-card min-h-[320px] h-full">${inner}</article>`;
-                }
-                return `<div class="col-span-full mt-6 mb-6">${inner}</div>`;
-            };
-
-            const isSlotBanner = (b) => ((b.estilo || 'respiracion') === 'respiracion');
-            const filaVisualCompleta = () => totalItemsEnGrid > 0 && (totalItemsEnGrid % currentCols === 0);
-            const filaProductosActual = () => Math.floor(productosEnGrid / currentCols);
-
-            const colocarRompetBanner = (winner, filaActual) => {
-                htmlBuffer += renderRompetrafico(winner);
-                if (isSlotBanner(winner)) totalItemsEnGrid++;
-                winner._nextAtFilas = filaActual + winner.cada_n_filas;
-                winner._pendingEnd = false;
-                winner._waitingRow = false;
-                ultimaFilaRompet = filaActual;
-            };
-
-            const colocarSplit = (split) => {
-                htmlBuffer += renderRompetrafico({ ...split, estilo: 'split' });
-                split._placed = true;
-                split._waitingRow = false;
-            };
-
-            const flushWaitingSplits = () => {
-                if (!filaVisualCompleta()) return;
-                const waiting = activeSplits
-                    .filter(s => s._waitingRow && !s._placed)
-                    .sort((a, b) => a._atFila - b._atFila || a._priority - b._priority);
-                if (!waiting.length) return;
-                colocarSplit(waiting[0]);
-            };
-
-            /** Split único: una vez al llegar a la fila N (espera fila visual llena). */
-            const tryInjectSplitsOnFila = (filaActual) => {
-                const due = activeSplits.filter(s => !s._placed && !s._waitingRow && filaActual >= s._atFila);
-                if (!due.length) return;
-                due.sort((a, b) => a._atFila - b._atFila || a._priority - b._priority);
-                const winner = due[0];
-                if (filaVisualCompleta()) {
-                    colocarSplit(winner);
-                    due.slice(1).forEach(s => { s._waitingRow = true; });
-                } else {
-                    due.forEach(s => { s._waitingRow = true; });
-                }
-            };
-
-            /** Marquee: espera fila visual llena. Respiración: 1 card. */
-            const inyectarRompetraficosEnFila = (filaActual) => {
-                const candidatos = activeBanners.filter(b => filaActual >= b._nextAtFilas);
-                if (!candidatos.length) return;
-                if (ultimaFilaRompet > 0 && (filaActual - ultimaFilaRompet) < ROMPETRAFICO_COOLDOWN_FILAS) {
-                    candidatos.forEach(b => { b._nextAtFilas = filaActual + ROMPETRAFICO_COOLDOWN_FILAS; });
-                    return;
-                }
-                candidatos.sort((a, b) => a._priority - b._priority);
-
-                let winner = null;
-                for (const c of candidatos) {
-                    if (isSlotBanner(c) || filaVisualCompleta()) {
-                        winner = c;
-                        break;
-                    }
-                }
-                if (!winner) {
-                    candidatos.forEach(b => {
-                        if (!isSlotBanner(b)) b._waitingRow = true;
-                    });
-                    return;
-                }
-
-                colocarRompetBanner(winner, filaActual);
-                candidatos.filter(b => b !== winner).forEach(b => {
-                    b._nextAtFilas = filaActual + ROMPETRAFICO_COOLDOWN_FILAS;
-                    if (!isSlotBanner(b)) b._waitingRow = true;
-                    else b._waitingRow = false;
-                });
-                if (isSlotBanner(winner)) {
-                    flushFullWidthSiFilaCompleta();
-                    flushWaitingSplits();
-                }
-            };
-
-            const flushFullWidthSiFilaCompleta = () => {
-                if (!filaVisualCompleta()) return;
-                const waiting = activeBanners
-                    .filter(b => b._waitingRow && !isSlotBanner(b))
-                    .sort((a, b) => a._priority - b._priority);
-                if (!waiting.length) return;
-                const filaActual = Math.max(filaProductosActual(), waiting[0]._nextAtFilas, ultimaFilaRompet + ROMPETRAFICO_COOLDOWN_FILAS);
-                if (ultimaFilaRompet > 0 && (filaActual - ultimaFilaRompet) < ROMPETRAFICO_COOLDOWN_FILAS) return;
-                const winner = waiting[0];
-                colocarRompetBanner(winner, filaActual);
-                waiting.slice(1).forEach(b => {
-                    b._nextAtFilas = filaActual + ROMPETRAFICO_COOLDOWN_FILAS;
-                });
             };
 
             const renderB2BCard = () => {
@@ -1540,16 +1572,12 @@
                         totalItemsEnGrid++;
                         adInyectadoEnEsteSlot = true;
                         activeVideos = activeVideos.filter(v => v !== vAd);
-                        flushFullWidthSiFilaCompleta();
-                        flushWaitingSplits();
                     }
                     if (adData && adData.b2b_activo && window.IMPROGYP_B2B_PUBLICO !== false && !b2bInyectado && posB2b === cardActual) {
                         htmlBuffer += renderB2BCard();
                         totalItemsEnGrid++;
                         b2bInyectado = true;
                         adInyectadoEnEsteSlot = true;
-                        flushFullWidthSiFilaCompleta();
-                        flushWaitingSplits();
                     }
                 } while (adInyectadoEnEsteSlot);
 
@@ -1593,45 +1621,20 @@
                     </article>`;
                 
                 totalItemsEnGrid++;
-                productosEnGrid++;
-                flushFullWidthSiFilaCompleta();
-                flushWaitingSplits();
-                if (productosEnGrid % currentCols === 0) {
-                    const filaActual = productosEnGrid / currentCols;
-                    tryInjectSplitsOnFila(filaActual);
-                    inyectarRompetraficosEnFila(filaActual);
-                }
             });
 
-            // 4. Fallback B2B / videos / rompetráfico / splits pendientes (sin huecos vacíos)
+            // 4. Fallback B2B / videos pendientes
             if (adData && adData.b2b_activo && window.IMPROGYP_B2B_PUBLICO !== false && !b2bInyectado) {
                 htmlBuffer += renderB2BCard();
                 totalItemsEnGrid++;
-                flushFullWidthSiFilaCompleta();
-                flushWaitingSplits();
             }
             if (activeVideos.length > 0) {
                 activeVideos.sort((a, b) => (parseInt(a.pos, 10) || 999) - (parseInt(b.pos, 10) || 999));
                 htmlBuffer += renderVideoCard(activeVideos[0]);
                 totalItemsEnGrid++;
-                flushFullWidthSiFilaCompleta();
-                flushWaitingSplits();
-            }
-            const pendientesRt = activeBanners.filter(b => b._pendingEnd).sort((a, b) => a._priority - b._priority);
-            if (pendientesRt.length > 0 && productosEnGrid > 0) {
-                const pending = pendientesRt[0];
-                if (isSlotBanner(pending) || filaVisualCompleta()) {
-                    const filaActual = Math.max(filaProductosActual(), pending._nextAtFilas, 1);
-                    colocarRompetBanner(pending, filaActual);
-                }
-            }
-            // Splits no colocados: máx. 1 al cierre si la fila está completa
-            const pendingSplits = activeSplits.filter(s => !s._placed).sort((a, b) => a._atFila - b._atFila || a._priority - b._priority);
-            if (pendingSplits.length > 0 && (filaVisualCompleta() || totalItemsEnGrid === 0)) {
-                colocarSplit(pendingSplits[0]);
             }
 
-            // 5. BANNER IA AL FINAL (Estado Original)
+            // 5. BANNER IA AL FINAL
             if (adData && adData.ia_activo) {
                 const etiqueta = adData.ia_etiqueta || 'Asesoría Gratuita';
                 const titulo = adData.ia_titulo || '¿No encuentras lo que buscas?';

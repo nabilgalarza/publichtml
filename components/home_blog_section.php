@@ -20,7 +20,7 @@ if ($_bl_pdo) {
 $hBlog = improgyp_landing_section_heading($sec ?? []);
 $blogNorm = $hBlog['normal'] !== '' ? htmlspecialchars($hBlog['normal']) : 'Desde el';
 $blogRes = $hBlog['resalt'] !== '' ? htmlspecialchars($hBlog['resalt']) : 'Blog';
-$headingHtml = $blogNorm . ' <span>' . $blogRes . '</span>';
+$headingHtml = '<span data-landing-title="normal">' . $blogNorm . '</span> <span data-landing-title="resalt">' . $blogRes . '</span>';
 
 $bl_prep = blog_layout_prepare($_bl_articulos, $base_url ?? '', [
     'heading_html' => $headingHtml,
@@ -48,5 +48,7 @@ $bl_js_cfg = $bl_prep['js_cfg'];
 $bl_open_in_modal = $bl_prep['open_in_modal'];
 $bl_stage_id = 'bl-stage';
 $bl_pagination_id = 'bl-pagination';
+$bl_omit_font_link = true;
+$bl_font_css = "'Inter', sans-serif";
 
 include __DIR__ . '/blog_layout_shell.php';

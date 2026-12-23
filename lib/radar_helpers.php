@@ -29,15 +29,24 @@ function improgyp_radar_periodo_label(string $periodo): string
     };
 }
 
-/** Productos publicados sin Ver Producto / carrito / wishlist (histórico). */
-const IMPROGYP_FANTASMA_RADAR_LIMIT = 25;
+/** Productos publicados sin Ver Producto, carrito ni wishlist en el periodo del Radar. */
 const IMPROGYP_FANTASMA_PAGE_SIZE = 50;
 
-function improgyp_productos_fantasma_from_sql(): string
+function improgyp_fantasma_periodo_texto(string $periodo): string
 {
+    return match (improgyp_radar_periodo_valido($periodo)) {
+        '30d' => 'sin ficha, carrito ni wishlist en 30 días',
+        'todo' => 'sin ficha, carrito ni wishlist nunca',
+        default => 'sin ficha, carrito ni wishlist en 7 días',
+    };
+}
+
+function improgyp_productos_fantasma_from_sql(string $periodo = '7d'): string
+{
+    $df = improgyp_radar_sql_fecha(improgyp_radar_periodo_valido($periodo), 'm');
     return ' FROM improgyp_catalogo c
              LEFT JOIN metricas_b2c m ON c.nombre = m.valor
-                 AND m.evento IN (\'Ver Producto\', \'Añadir a Carrito\', \'Añadir a Wishlist\')';
+                 AND m.evento IN (\'Ver Producto\', \'Añadir a Carrito\', \'Añadir a Wishlist\')' . $df;
 }
 
 function improgyp_productos_fantasma_where_sql(string $busqueda, array &$params): string
@@ -45,8 +54,18 @@ function improgyp_productos_fantasma_where_sql(string $busqueda, array &$params)
     $where = ' WHERE c.publicado = 1 AND m.id IS NULL';
     $busqueda = trim($busqueda);
     if ($busqueda !== '') {
-        $where .= ' AND (c.nombre LIKE ? OR c.categoria LIKE ?)';
+        $where .= ' AND (
+            c.nombre LIKE ?
+            OR c.categoria LIKE ?
+            OR c.codigo LIKE ?
+            OR EXISTS (
+                SELECT 1 FROM improgyp_catalogo_variantes v
+                WHERE v.parent_id = c.id AND v.codigo LIKE ?
+            )
+        )';
         $like = '%' . $busqueda . '%';
+        $params[] = $like;
+        $params[] = $like;
         $params[] = $like;
         $params[] = $like;
     }
@@ -56,11 +75,11 @@ function improgyp_productos_fantasma_where_sql(string $busqueda, array &$params)
 /**
  * @return array{items: list<array<string, mixed>>, total: int}
  */
-function improgyp_productos_fantasma_fetch(PDO $pdo, int $limit, int $offset, string $busqueda = ''): array
+function improgyp_productos_fantasma_fetch(PDO $pdo, int $limit, int $offset, string $busqueda = '', string $periodo = '7d'): array
 {
     $params = [];
     $where = improgyp_productos_fantasma_where_sql($busqueda, $params);
-    $from = improgyp_productos_fantasma_from_sql();
+    $from = improgyp_productos_fantasma_from_sql($periodo);
 
     $stmtCount = $pdo->prepare('SELECT COUNT(*)' . $from . $where);
     $stmtCount->execute($params);
@@ -69,7 +88,7 @@ function improgyp_productos_fantasma_fetch(PDO $pdo, int $limit, int $offset, st
     $limit = max(1, min(500, $limit));
     $offset = max(0, $offset);
 
-    $sql = 'SELECT c.id, c.nombre, c.categoria, c.imagen_url' . $from . $where
+    $sql = 'SELECT c.id, c.nombre, c.codigo, c.categoria, c.imagen_url' . $from . $where
         . ' ORDER BY c.id DESC LIMIT ' . (int) $limit . ' OFFSET ' . (int) $offset;
     $stmt = $pdo->prepare($sql);
     $stmt->execute($params);
@@ -200,14 +219,11 @@ function improgyp_radar_load(PDO $pdo, string $periodo): array
         unset($tr);
         $out['top_regiones'] = $top_regiones;
 
-        $fantasmaResumen = improgyp_productos_fantasma_fetch(
-            $pdo,
-            IMPROGYP_FANTASMA_RADAR_LIMIT,
-            0,
-            ''
-        );
-        $out['productos_fantasma'] = $fantasmaResumen['items'];
-        $out['productos_fantasma_total'] = $fantasmaResumen['total'];
+        $fantasmaCountParams = [];
+        $fantasmaCountWhere = improgyp_productos_fantasma_where_sql('', $fantasmaCountParams);
+        $stmtFantasma = $pdo->prepare('SELECT COUNT(*)' . improgyp_productos_fantasma_from_sql($periodo) . $fantasmaCountWhere);
+        $stmtFantasma->execute($fantasmaCountParams);
+        $out['productos_fantasma_total'] = (int) $stmtFantasma->fetchColumn();
 
         $heatmap_raw = $pdo->query(
             "SELECT HOUR(fecha) as hora, COUNT(*) as total FROM metricas_b2c WHERE 1=1{$df} GROUP BY hora ORDER BY hora ASC"

@@ -1,19 +1,19 @@
 <?php
 /** @var array $sec */
 /** @var string $base_url */
-$cats = improgyp_landing_categorias($sec);
+$cats = improgyp_landing_categorias_vitrina($sec);
 if (empty($cats)) {
     return;
 }
 ?>
 <section class="max-w-[1200px] mx-auto px-6 pb-16">
     <?php include __DIR__ . '/landing_section_heading.php'; ?>
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4" data-landing-cats>
         <?php foreach ($cats as $cat): ?>
-        <a href="<?= htmlspecialchars($cat['href']) ?>" class="glass-card-landing cat-tile group">
-            <i class="fa-solid <?= htmlspecialchars($cat['icon']) ?> group-hover:scale-110 transition-transform"></i>
-            <span class="text-[14px] md:text-[15px] font-black text-slate-800 leading-tight line-clamp-2"><?= htmlspecialchars($cat['nombre']) ?></span>
-            <span class="text-xs md:text-[13px] font-bold text-slate-400 mt-1"><?= (int) $cat['count'] ?> productos</span>
+        <a href="<?= htmlspecialchars($cat['href']) ?>" class="glass-card-landing cat-tile group" data-cat="<?= htmlspecialchars($cat['nombre_canonico'], ENT_QUOTES, 'UTF-8') ?>" data-count="<?= (int) $cat['count'] ?>"<?= empty($cat['en_vitrina']) ? ' hidden' : '' ?>>
+            <i class="fa-solid <?= htmlspecialchars($cat['icon']) ?> group-hover:scale-110 transition-transform" data-landing-cat="icon"></i>
+            <span class="text-[14px] md:text-[15px] font-black text-slate-800 leading-tight line-clamp-2" data-landing-cat="nombre"><?= htmlspecialchars($cat['nombre']) ?></span>
+            <span class="text-xs md:text-[13px] font-bold text-slate-400 mt-1" data-landing-cat="count"><?= (int) $cat['count'] ?> productos</span>
         </a>
         <?php endforeach; ?>
     </div>

@@ -9,38 +9,20 @@ $h = improgyp_landing_section_heading($sec);
         <div class="locales-premium-shell">
             <div class="locales-premium-grid">
                 <div class="locales-premium-locations locales-showroom">
-                    <?php if ($h['normal'] !== '' || $h['resalt'] !== ''): ?>
-                    <div class="locales-premium-heading mb-8">
+                    <div class="locales-premium-heading mb-8" data-landing-heading>
                         <p class="locales-premium-eyebrow">Cerca de ti</p>
                         <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                            <?= htmlspecialchars($h['normal']) ?>
-                            <?php if ($h['resalt'] !== ''): ?>
-                            <span class="laser-text block sm:inline"><?= htmlspecialchars($h['resalt']) ?></span>
-                            <?php endif; ?>
+                            <span data-landing-title="normal"><?= htmlspecialchars($h['normal'] !== '' ? $h['normal'] : $titulo) ?></span>
+                            <span class="laser-text block sm:inline" data-landing-title="resalt"<?= $h['resalt'] === '' ? ' hidden' : '' ?>><?= htmlspecialchars($h['resalt']) ?></span>
                         </h2>
-                        <?php if ($h['sub'] !== ''): ?>
-                        <p class="text-slate-500 text-base md:text-lg mt-3 leading-relaxed"><?= htmlspecialchars($h['sub']) ?></p>
-                        <?php endif; ?>
+                        <p class="text-slate-500 text-base md:text-lg mt-3 leading-relaxed" data-landing-title="sub"<?= ($h['sub'] !== '' ? $h['sub'] : $sub) === '' ? ' hidden' : '' ?>><?= htmlspecialchars($h['sub'] !== '' ? $h['sub'] : $sub) ?></p>
                     </div>
-                    <?php else: ?>
-                    <div class="locales-premium-heading mb-8">
-                        <p class="locales-premium-eyebrow">Cerca de ti</p>
-                        <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight"><?= htmlspecialchars($titulo) ?></h2>
-                        <?php if ($sub): ?>
-                        <p class="text-slate-500 text-base md:text-lg mt-3 leading-relaxed"><?= htmlspecialchars($sub) ?></p>
-                        <?php endif; ?>
-                    </div>
-                    <?php endif; ?>
 
                     <div id="home-nearest-location-widget" class="locales-premium-widget locales-showroom-widget min-h-[120px]">
                         <p class="text-base text-slate-400 font-medium">Cargando sucursal más cercana…</p>
                     </div>
 
-                    <button type="button" onclick="typeof abrirModalLocales==='function'&&abrirModalLocales()" class="locales-premium-ghost-btn w-full locales-home-cta locales-home-cta--mobile">
-                        <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
-                        <span>Ver todas las sucursales</span>
-                    </button>
-                    <button type="button" onclick="typeof abrirModalLocales==='function'&&abrirModalLocales()" class="locales-showroom-cta locales-home-cta locales-home-cta--desktop">
+                    <button type="button" onclick="typeof abrirModalLocales==='function'&&abrirModalLocales()" class="locales-showroom-cta locales-home-cta">
                         <i class="fa-solid fa-images" aria-hidden="true"></i>
                         <span>Ver todas las sucursales</span>
                     </button>

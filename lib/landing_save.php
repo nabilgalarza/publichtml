@@ -3,6 +3,7 @@
  * Persistencia de config_landing.json desde el dashboard.
  */
 require_once __DIR__ . '/landing_helpers.php';
+require_once __DIR__ . '/catalogo_variantes.php';
 
 /**
  * Sube imagen a ads_media/ como WebP. Devuelve la ruta relativa o $currentUrl si no hay archivo nuevo.
@@ -25,15 +26,13 @@ function improgyp_landing_upload_webp_image(array $fileEntry, string $prefix, st
         mkdir($dir, 0755, true);
     }
     $nombreArchivo = $prefix . '_' . time() . '.webp';
-    if (imagewebp($imgGd, $dir . '/' . $nombreArchivo, 85)) {
-        if ($currentUrl !== '' && function_exists('borrarFotoFisica')) {
-            borrarFotoFisica($currentUrl);
-        }
-        imagedestroy($imgGd);
-        return 'ads_media/' . $nombreArchivo;
+    if (!improgyp_gd_guardar_webp($imgGd, $dir . '/' . $nombreArchivo)) {
+        return $currentUrl;
     }
-    imagedestroy($imgGd);
-    return $currentUrl;
+    if ($currentUrl !== '' && function_exists('borrarFotoFisica')) {
+        borrarFotoFisica($currentUrl);
+    }
+    return 'ads_media/' . $nombreArchivo;
 }
 
 /**
@@ -144,23 +143,8 @@ function improgyp_landing_build_payload_from_post(array $post, array $files, boo
 
     if (isset($post['sec_cta_activo'])) {
         $ctaImgUrl = trim($post['sec_cta_img_url_actual'] ?? '');
-        if (isset($files['sec_cta_imagen']) && ($files['sec_cta_imagen']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
-            $tmpName = $files['sec_cta_imagen']['tmp_name'];
-            $imgGd = @imagecreatefromstring(file_get_contents($tmpName));
-            if ($imgGd !== false) {
-                $dir = dirname(__DIR__) . '/ads_media';
-                if (!is_dir($dir)) {
-                    mkdir($dir, 0755, true);
-                }
-                $nombreArchivo = 'cta_' . time() . '.webp';
-                if (imagewebp($imgGd, $dir . '/' . $nombreArchivo, 85)) {
-                    if ($ctaImgUrl !== '' && function_exists('borrarFotoFisica')) {
-                        borrarFotoFisica($ctaImgUrl);
-                    }
-                    $ctaImgUrl = 'ads_media/' . $nombreArchivo;
-                }
-                imagedestroy($imgGd);
-            }
+        if (isset($files['sec_cta_imagen'])) {
+            $ctaImgUrl = improgyp_landing_upload_webp_image($files['sec_cta_imagen'], 'cta', $ctaImgUrl);
         }
         $secciones[] = [
             'tipo' => 'cta',
@@ -176,23 +160,8 @@ function improgyp_landing_build_payload_from_post(array $post, array $files, boo
 
     $nosPrev = improgyp_landing_find_section($prevSecciones, 'nosotros') ?? ['tipo' => 'nosotros'];
     $nosImgUrl = trim($post['sec_nosotros_img_url_actual'] ?? ($nosPrev['imagen'] ?? ''));
-    if (isset($files['sec_nosotros_imagen']) && ($files['sec_nosotros_imagen']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
-        $tmpName = $files['sec_nosotros_imagen']['tmp_name'];
-        $imgGd = @imagecreatefromstring(file_get_contents($tmpName));
-        if ($imgGd !== false) {
-            $dir = dirname(__DIR__) . '/ads_media';
-            if (!is_dir($dir)) {
-                mkdir($dir, 0755, true);
-            }
-            $nombreArchivo = 'nosotros_' . time() . '.webp';
-            if (imagewebp($imgGd, $dir . '/' . $nombreArchivo, 85)) {
-                if ($nosImgUrl !== '' && function_exists('borrarFotoFisica')) {
-                    borrarFotoFisica($nosImgUrl);
-                }
-                $nosImgUrl = 'ads_media/' . $nombreArchivo;
-            }
-            imagedestroy($imgGd);
-        }
+    if (isset($files['sec_nosotros_imagen'])) {
+        $nosImgUrl = improgyp_landing_upload_webp_image($files['sec_nosotros_imagen'], 'nosotros', $nosImgUrl);
     }
     $secciones[] = [
         'tipo' => 'nosotros',
